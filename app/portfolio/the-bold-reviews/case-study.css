@@ -1,0 +1,327 @@
+/* Scoped portfolio styles for the-bold-reviews */
+.portfolio-the-bold-reviews {
+  min-height: 100vh;
+  font-family: var(--font-inter), sans-serif;
+}
+
+
+    .portfolio-the-bold-reviews {
+      --pine: #091A14;
+      --alabaster: #FAF9F5;
+      --page-bg: #FFFFFF;
+      --surface-bg: #F6F7F9;
+      --border: #E2E5EA;
+      --text-main: #0B1623;
+      --text-muted: #4B5563;
+      --brand-accent: #B91C1C;
+      --brand-accent-fg: #FFFFFF;
+    }
+    .portfolio-the-bold-reviews * { box-sizing: border-box; margin: 0; padding: 0; }
+    .portfolio-the-bold-reviews { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+ .portfolio-the-bold-reviews { scroll-behavior: auto; } 
+}
+    .portfolio-the-bold-reviews {
+      background: var(--page-bg);
+      color: var(--text-main);
+      font-family: var(--font-inter), sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .portfolio-the-bold-reviews .studio-topbar {
+      background: var(--pine);
+      color: var(--alabaster);
+      padding: 14px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .portfolio-the-bold-reviews .topbar-left { display: inline-flex; align-items: center; gap: 18px; }
+    .portfolio-the-bold-reviews .studio-topbar a {
+      color: var(--alabaster);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+    .portfolio-the-bold-reviews .studio-topbar a.topbar-home {
+      color: #A7B7B0;
+      font-size: 12px;
+      border-left: 1px solid rgba(250, 249, 245, 0.18);
+      padding-left: 16px;
+    }
+    .portfolio-the-bold-reviews .studio-topbar a.topbar-home:hover { color: var(--alabaster); }
+    .portfolio-the-bold-reviews .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .portfolio-the-bold-reviews .meta-cell small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 4px;
+    }
+    .portfolio-the-bold-reviews .meta-cell strong { font-size: 13.5px; font-weight: 600; color: var(--text-main); }
+    .portfolio-the-bold-reviews .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.72fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 32px;
+    }
+    .portfolio-the-bold-reviews .device-frame {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 40px rgba(11, 22, 35, 0.08);
+    }
+    .portfolio-the-bold-reviews .device-bar {
+      height: 34px;
+      padding: 0 14px;
+      background: #F4F5F7;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .portfolio-the-bold-reviews .device-dots { display: flex; gap: 6px; }
+    .portfolio-the-bold-reviews .device-dots span { width: 8px; height: 8px; border-radius: 50%; background: #D1D5DB; }
+    .portfolio-the-bold-reviews .device-caption {
+      padding: 12px 18px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #FAFAFB;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .portfolio-the-bold-reviews .container { max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 36px); }
+
+    .portfolio-the-bold-reviews .hero-band {
+      padding: clamp(38px, 4.5vw, 52px) 0 clamp(32px, 3.8vw, 42px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .portfolio-the-bold-reviews .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .portfolio-the-bold-reviews .kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .portfolio-the-bold-reviews .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+    }
+
+    .portfolio-the-bold-reviews .status-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: #FEF2F2;
+      color: #B91C1C;
+    }
+
+    .portfolio-the-bold-reviews .hero-band h1 {
+      font-family: var(--font-sora), sans-serif;
+      font-size: clamp(28px, 3vw, 38px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .portfolio-the-bold-reviews .hero-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 24px;
+    }
+
+    .portfolio-the-bold-reviews .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .portfolio-the-bold-reviews .btn-brand {
+      background: var(--brand-accent);
+      color: var(--brand-accent-fg);
+      padding: 11px 22px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.15s ease;
+    }
+    .portfolio-the-bold-reviews .btn-brand:hover { transform: translateY(-1px); }
+
+    .portfolio-the-bold-reviews .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 20px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .portfolio-the-bold-reviews .brand-logo-stage {
+      background: #FFFFFF;
+      color: #0B1623;
+      border-radius: 18px;
+      min-height: 240px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
+    }
+
+    .portfolio-the-bold-reviews .section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .portfolio-the-bold-reviews .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .portfolio-the-bold-reviews .info-card {
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+    }
+
+    .portfolio-the-bold-reviews .info-card small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 10px;
+    }
+
+    .portfolio-the-bold-reviews .info-card h2 {
+      font-family: var(--font-sora), sans-serif;
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    .portfolio-the-bold-reviews .info-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .portfolio-the-bold-reviews .deliv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .portfolio-the-bold-reviews .deliv-item {
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .portfolio-the-bold-reviews .deliv-item strong {
+      font-family: var(--font-sora), sans-serif;
+      font-size: 13px;
+      color: var(--brand-accent);
+    }
+
+    .portfolio-the-bold-reviews .deliv-item h4 {
+      font-family: var(--font-sora), sans-serif;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-the-bold-reviews .deliv-item p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .portfolio-the-bold-reviews .h-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .portfolio-the-bold-reviews .h-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 100px;
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .portfolio-the-bold-reviews .case-cta-footer {
+      background: var(--pine);
+      color: var(--alabaster);
+      padding: 54px 32px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+
+      .portfolio-the-bold-reviews .hero-grid, .portfolio-the-bold-reviews .two-col, .portfolio-the-bold-reviews .deliv-grid, .portfolio-the-bold-reviews .showcase-grid { grid-template-columns: 1fr; }
+      .portfolio-the-bold-reviews .meta-strip { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-the-bold-reviews .hero-band h1 { font-size: 34px; }
+      .portfolio-the-bold-reviews .container { padding: 0 20px; }
+      .portfolio-the-bold-reviews .studio-topbar { padding: 14px 20px; }
+    
+}
+  
+    /* Accessible keyboard focus states */
+    .portfolio-the-bold-reviews a:focus-visible, .portfolio-the-bold-reviews button:focus-visible, .portfolio-the-bold-reviews input:focus-visible, .portfolio-the-bold-reviews select:focus-visible, .portfolio-the-bold-reviews textarea:focus-visible, .portfolio-the-bold-reviews summary:focus-visible {
+      outline: 2px solid #C9B28B;
+      outline-offset: 2px;
+    }
+  

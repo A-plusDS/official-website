@@ -1,22 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Sora, Playfair_Display, Cormorant_Garamond, Montserrat } from "next/font/google";
-import ScrollEffects from "@/components/ScrollEffects";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
 
 const sora = Sora({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sora",
   display: "swap",
 });
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-playfair",
   display: "swap",
 });
@@ -24,6 +27,7 @@ const playfair = Playfair_Display({
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
 });
@@ -50,6 +54,10 @@ const getSiteUrl = () => {
 
 const siteUrl = getSiteUrl();
 
+export const viewport: Viewport = {
+  themeColor: "#091A14",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -57,7 +65,7 @@ export const metadata: Metadata = {
     template: "%s | A+ Digital Solutions",
   },
   description:
-    "A creative digital partner shaping strategy, brand identity, product design, and custom software for ambitious teams.",
+    "A+ Digital Solutions is an independent digital studio bringing strategy, brand identity, product design, web engineering, and custom software together.",
   keywords: [
     "A+ Digital Solutions",
     "brand strategy",
@@ -82,19 +90,19 @@ export const metadata: Metadata = {
   openGraph: {
     title: "A+ Digital Solutions | Strategy, Brand Design & Software Studio",
     description:
-      "A creative digital partner shaping strategy, brand identity, product design, and custom software for ambitious teams.",
+      "A+ Digital Solutions is an independent digital studio bringing strategy, brand identity, product design, web engineering, and custom software together.",
     url: siteUrl,
     siteName: "A+ Digital Solutions",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/assets/hero_billboard_official.jpg",
-        secureUrl: `${siteUrl}/assets/hero_billboard_official.jpg`,
-        width: 1200,
-        height: 630,
+        url: "/assets/hero_architectural_courtyard.jpg",
+        secureUrl: `${siteUrl}/assets/hero_architectural_courtyard.jpg`,
+        width: 1376,
+        height: 768,
         type: "image/jpeg",
-        alt: "A+ Digital Solutions Studio billboard",
+        alt: "A+ Digital Solutions architectural courtyard studio",
       },
     ],
   },
@@ -102,8 +110,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "A+ Digital Solutions | Strategy, Brand Design & Software Studio",
     description:
-      "A creative digital partner shaping strategy, brand identity, product design, and custom software for ambitious teams.",
-    images: ["/assets/hero_billboard_official.jpg"],
+      "A+ Digital Solutions is an independent digital studio bringing strategy, brand identity, product design, web engineering, and custom software together.",
+    images: ["/assets/hero_architectural_courtyard.jpg"],
   },
   robots: {
     index: true,
@@ -117,9 +125,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/assets/logos/aplus_mark_dark.svg",
-    shortcut: "/assets/logos/aplus_mark_dark.svg",
-    apple: "/assets/logos/aplus_mark_dark.svg",
+    icon: "/assets/favicon.svg",
+    shortcut: "/assets/favicon.svg",
+    apple: "/assets/favicon.svg",
   },
 };
 
@@ -223,10 +231,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>
-        <ScrollEffects />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

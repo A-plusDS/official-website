@@ -1,80 +1,205 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
-import Link from "next/link";
+import { Suspense, useEffect, useRef, useState, FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import BrandLogo from "@/components/BrandLogo";
 import SubpageReturn from "@/components/SubpageReturn";
+import "./contact.css";
 
-function ContactContent() {
+/* --- CONTACT CONFIGURATION (SINGLE SOURCE OF TRUTH) --- */
+const CONTACT_CONFIG = {
+  email: "Aplusdigitalsolutions.tech@gmail.com",
+  formEndpoint: "https://formsubmit.co/ajax/Aplusdigitalsolutions.tech@gmail.com",
+  // DEMO PLACEHOLDER ONLY — Replace with verified A+ phone number and set isPhoneDemoPlaceholder: false before launch
+  phoneDisplay: "+234 800 000 0000",
+  phoneTelHref: "tel:+2348000000000",
+  phoneWhatsAppHref: "https://wa.me/2348000000000",
+  isPhoneDemoPlaceholder: true,
+};
+
+const TOPIC_OPTIONS = [
+  { value: "brand-graphic-design", label: "Brand & Graphic Design" },
+  { value: "ui-ux-design", label: "UI/UX & Product Design" },
+  { value: "website-development", label: "Website Development" },
+  { value: "wordpress-studio", label: "WordPress Studio" },
+  { value: "web-mobile-apps", label: "Web & Mobile Applications" },
+  { value: "saas-custom-software", label: "SaaS & Custom Software" },
+  { value: "consulting-qa", label: "Consulting & QA" },
+  { value: "not-sure-yet", label: "Not Sure Yet" },
+];
+
+const TOPIC_ALIAS_MAP: Record<string, string> = {
+  "brand-graphic-design": "brand-graphic-design",
+  branding: "brand-graphic-design",
+  "brand-design": "brand-graphic-design",
+  "ui-ux-design": "ui-ux-design",
+  design: "ui-ux-design",
+  "website-development": "website-development",
+  web: "website-development",
+  websites: "website-development",
+  "start-project": "website-development",
+  "wordpress-studio": "wordpress-studio",
+  wordpress: "wordpress-studio",
+  "web-mobile-apps": "web-mobile-apps",
+  "saas-custom-software": "saas-custom-software",
+  software: "saas-custom-software",
+  "co-build": "saas-custom-software",
+  partnership: "saas-custom-software",
+  partnerships: "saas-custom-software",
+  "digital-products": "saas-custom-software",
+  "consulting-qa": "consulting-qa",
+  consulting: "consulting-qa",
+  discovery: "consulting-qa",
+  qa: "consulting-qa",
+  "not-sure-yet": "not-sure-yet",
+  general: "not-sure-yet",
+  private: "not-sure-yet",
+  "private-portfolio": "not-sure-yet",
+};
+
+function ContactFormContent() {
   const searchParams = useSearchParams();
-  const [activePathway, setActivePathway] = useState<string>("branding");
-  const [copied, setCopied] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [mailtoLink, setMailtoLink] = useState("");
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    topic: "branding",
-    timeline: "Exploring / Flexible",
-    message: "",
-  });
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [topic, setTopic] = useState("");
+  const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<{
+    name?: boolean;
+    email?: boolean;
+    topic?: boolean;
+    msg?: boolean;
+  }>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState<{
+    type: "success" | "error" | null;
+    text?: string;
+    mailtoHref?: string;
+  }>({ type: null });
+  const [demoNotice, setDemoNotice] = useState("");
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const topicRef = useRef<HTMLSelectElement>(null);
+  const msgRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    const topic = searchParams.get("topic");
-    if (topic) {
-      setFormData((prev) => ({ ...prev, topic }));
-      if (topic === "partnership" || topic === "discovery" || topic === "branding") {
-        setActivePathway(topic);
-      } else {
-        setActivePathway("");
+    const rawTopic = searchParams.get("topic");
+    if (rawTopic) {
+      const mapped = TOPIC_ALIAS_MAP[rawTopic] || rawTopic;
+      if (TOPIC_OPTIONS.some((opt) => opt.value === mapped)) {
+        setTopic(mapped);
       }
     }
   }, [searchParams]);
 
-  const selectPathway = (topic: string) => {
-    setActivePathway(topic);
-    setFormData((prev) => ({ ...prev, topic }));
-    const formEl = document.getElementById("contact-form");
-    if (formEl && window.innerWidth <= 900) {
-      formEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  };
-
-  const copyEmail = () => {
-    const email = "Aplusdigitalsolutions.tech@gmail.com";
-    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2200);
-      });
-    }
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleDemoPhoneClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    channel: "call" | "whatsapp"
+  ) => {
+    if (!CONTACT_CONFIG.isPhoneDemoPlaceholder) return;
     e.preventDefault();
-    const topicLabels: Record<string, string> = {
-      branding: "Brand Strategy & Graphic Design",
-      partnership: "Partner With Us / Co-Build Product",
-      discovery: "Discovery Call / Consulting",
-      design: "UI/UX & Product Design",
-      web: "Web Engineering (Company, Portfolio, Shop)",
-      wordpress: "WordPress Studio",
-      software: "Web App, Mobile App or SaaS",
-      private: "Request Access to Private Projects",
-      general: "General Inquiry",
-    };
-    const topicText = topicLabels[formData.topic] || formData.topic;
-    const subject = encodeURIComponent(`A+ Partnership / Inquiry (${topicText}) | ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nReply Email: ${formData.email}\nFocus: ${topicText}\nTimeline: ${formData.timeline}\n\n${formData.message}`
+    const label = channel === "whatsapp" ? "WhatsApp" : "Call";
+    setDemoNotice(
+      `${label} link is inactive while ${CONTACT_CONFIG.phoneDisplay} is a demo placeholder. Please use the enquiry form above or email ${CONTACT_CONFIG.email}.`
     );
-    const link = `mailto:Aplusdigitalsolutions.tech@gmail.com?subject=${subject}&body=${body}`;
-    setMailtoLink(link);
-    setSubmitted(true);
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    const cleanMsg = message.trim();
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail);
+
+    const nextErrors = {
+      name: !cleanName,
+      email: !cleanEmail || !emailValid,
+      topic: !topic,
+      msg: !cleanMsg,
+    };
+    setErrors(nextErrors);
+
+    if (nextErrors.name || nextErrors.email || nextErrors.topic || nextErrors.msg) {
+      setFeedback({
+        type: "error",
+        text: "Please complete all required fields highlighted above before sending.",
+      });
+      if (nextErrors.name) nameRef.current?.focus();
+      else if (nextErrors.email) emailRef.current?.focus();
+      else if (nextErrors.topic) topicRef.current?.focus();
+      else if (nextErrors.msg) msgRef.current?.focus();
+      return;
+    }
+
+    const topicText =
+      TOPIC_OPTIONS.find((opt) => opt.value === topic)?.label || topic;
+    const subject = `A+ Enquiry (${topicText}) | ${cleanName}`;
+    const mailtoFallback = `mailto:${CONTACT_CONFIG.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(
+      `Name: ${cleanName}\nEmail: ${cleanEmail}\nService: ${topicText}\n\n${cleanMsg}`
+    )}`;
+
+    setSubmitting(true);
+    setFeedback({ type: null });
+
+    const controller =
+      typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId = controller
+      ? setTimeout(() => controller.abort(), 8000)
+      : null;
+
+    try {
+      const res = await fetch(CONTACT_CONFIG.formEndpoint, {
+        method: "POST",
+        signal: controller ? controller.signal : undefined,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          service: topicText,
+          message: cleanMsg,
+          _subject: subject,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+
+      let data: { success?: boolean | string; message?: string } | null = null;
+      try {
+        data = await res.json();
+      } catch {
+        data = null;
+      }
+
+      if (res.ok && data && (data.success === true || data.success === "true")) {
+        setFeedback({
+          type: "success",
+          text: `Thank you, ${cleanName}. Your enquiry has been sent to ${CONTACT_CONFIG.email}. Our team will reply shortly.`,
+        });
+        setName("");
+        setEmail("");
+        setTopic("");
+        setMessage("");
+      } else {
+        const reason = data?.message ? ` (${data.message})` : "";
+        throw new Error(`Delivery endpoint returned status ${res.status}${reason}`);
+      }
+    } catch {
+      setFeedback({
+        type: "error",
+        mailtoHref: mailtoFallback,
+      });
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -84,242 +209,280 @@ function ContactContent() {
 
         <div className="contact-hero-head">
           <div className="eyebrow-dark">
-            <BrandLogo mode="dark" variant="mark" className="h-3 w-auto flex-shrink-0" />
-            <span>Partner With Us</span>
+            <svg
+              viewBox="0 0 100 84"
+              style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
+              aria-hidden="true"
+            >
+              <path
+                d="M 10 76 L 42 8 L 74 76"
+                fill="none"
+                stroke="#091A14"
+                strokeWidth={3.8}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <line
+                x1="24"
+                y1="48"
+                x2="92"
+                y2="48"
+                stroke="#091A14"
+                strokeWidth={3.8}
+                strokeLinecap="round"
+              />
+              <line
+                x1="78"
+                y1="34"
+                x2="78"
+                y2="62"
+                stroke="#091A14"
+                strokeWidth={3.8}
+                strokeLinecap="round"
+              />
+            </svg>
+            <span>A+ DIGITAL SOLUTIONS · LET’S TALK</span>
           </div>
-          <h1>Bring the vision. We shape the brand and build.</h1>
-          <p>
-            Choose a pathway below, reach us by email, or share your project brief.
-          </p>
+          <h1>Have something in mind?</h1>
+          <p>Tell us a little about it. We’ll take it from there.</p>
         </div>
 
-        <div className="contact-pathways-grid" role="tablist" aria-label="Choose how to engage A+ Digital Solutions">
-          <button
-            type="button"
-            onClick={() => selectPathway("branding")}
-            className={`pathway-card ${activePathway === "branding" ? "active" : ""}`}
-          >
-            <small>01 · Brand &amp; Web</small>
-            <h3>Start a Project</h3>
-            <p>Brand identity, UI/UX, custom websites, or WordPress.</p>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => selectPathway("partnership")}
-            className={`pathway-card ${activePathway === "partnership" ? "active" : ""}`}
-          >
-            <small>02 · Co-Creation</small>
-            <h3>Partner / Co-Build</h3>
-            <p>Long-term brand and custom software collaboration.</p>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => selectPathway("discovery")}
-            className={`pathway-card ${activePathway === "discovery" ? "active" : ""}`}
-          >
-            <small>03 · Advisory</small>
-            <h3>Discovery &amp; Consulting</h3>
-            <p>Focused scoping session, product review, or QA audit.</p>
-          </button>
-        </div>
-
-        <div className="contact-bento-grid">
-          <div className="bento-left-stack">
-            <div className="bento-desk-card">
-              <div className="eyebrow-dark" style={{ color: "#9BB0A8" }}>
-                <span>Direct Studio Desk</span>
-              </div>
-              <h2>Prefer to write directly?</h2>
-              <p>
-                Reach our strategy, design, and engineering desk by email anytime.
-              </p>
-              <div className="copy-email-box">
-                <strong>Aplusdigitalsolutions.tech@gmail.com</strong>
-                <button
-                  type="button"
-                  className="copy-btn"
-                  id="copy-email-btn"
-                  onClick={copyEmail}
-                >
-                  {copied ? "✓ Copied" : "Copy Email"}
-                </button>
-              </div>
-              <div className="direct-channels" style={{ marginTop: "12px" }}>
-                <a href="mailto:Aplusdigitalsolutions.tech@gmail.com" className="channel-row-dark">
-                  <strong>Open in Mail App</strong>
-                  <span>Send Email →</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="bento-steps-card">
-              <h3>What Happens Next</h3>
-              <div className="next-step-item">
-                <b>01</b>
-                <div>
-                  <strong>Brief Review</strong>
-                  <span>We review your goals, scope, and timeline.</span>
-                </div>
-              </div>
-              <div className="next-step-item">
-                <b>02</b>
-                <div>
-                  <strong>Discovery Call</strong>
-                  <span>Short alignment session on direction and fit.</span>
-                </div>
-              </div>
-              <div className="next-step-item">
-                <b>03</b>
-                <div>
-                  <strong>Scope &amp; Kickoff</strong>
-                  <span>Clear deliverables and roadmap before build begins.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="contact-form-card"
-            id="contact-form"
-            style={{
-              padding: "clamp(24px, 3vw, 34px)",
-              border: "1px solid var(--border-light)",
-              boxShadow: "0 14px 36px rgba(9, 26, 20, 0.06)",
-            }}
-          >
-            <div style={{ marginBottom: "18px" }}>
-              <small
-                style={{
-                  display: "block",
-                  fontSize: "10px",
-                  fontWeight: 700,
-                  letterSpacing: "1.4px",
-                  textTransform: "uppercase",
-                  color: "var(--slate-light)",
-                  marginBottom: "4px",
-                }}
-              >
-                Project Brief
-              </small>
-              <h3
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "20px",
-                  fontWeight: 700,
-                  color: "var(--pine)",
-                }}
-              >
-                Tell us what you are building next.
-              </h3>
-            </div>
-
-            <form onSubmit={handleSubmit}>
+        <div className="contact-two-col-grid">
+          {/* LEFT COLUMN (~60%): ENQUIRY FORM */}
+          <div className="contact-form-card" id="contact-form">
+            <form id="contactForm" noValidate onSubmit={handleSubmit}>
               <div className="form-grid">
                 <div className="form-field">
                   <label htmlFor="c-name">Your Name</label>
                   <input
+                    ref={nameRef}
                     id="c-name"
+                    name="name"
                     type="text"
-                    placeholder="Jane Doe"
+                    placeholder="Your full name"
+                    autoComplete="name"
+                    value={name}
+                    aria-invalid={errors.name ? "true" : "false"}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (errors.name) setErrors((p) => ({ ...p, name: false }));
+                    }}
                     required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />
+                  <span
+                    className={`field-error-text${errors.name ? " visible" : ""}`}
+                    id="err-name"
+                  >
+                    Please enter your name.
+                  </span>
                 </div>
                 <div className="form-field">
                   <label htmlFor="c-email">Email Address</label>
                   <input
+                    ref={emailRef}
                     id="c-email"
+                    name="email"
                     type="email"
-                    placeholder="jane@company.com"
+                    placeholder="you@company.com"
+                    autoComplete="email"
+                    value={email}
+                    aria-invalid={errors.email ? "true" : "false"}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errors.email) setErrors((p) => ({ ...p, email: false }));
+                    }}
                     required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   />
-                </div>
-              </div>
-
-              <div className="form-grid">
-                <div className="form-field">
-                  <label htmlFor="c-topic">How Can We Partner?</label>
-                  <select
-                    id="c-topic"
-                    value={formData.topic}
-                    onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
+                  <span
+                    className={`field-error-text${errors.email ? " visible" : ""}`}
+                    id="err-email"
                   >
-                    <option value="branding">Brand Strategy &amp; Graphic Design</option>
-                    <option value="partnership">Partner With Us / Co-Build Product</option>
-                    <option value="discovery">Discovery Call / Consulting</option>
-                    <option value="design">UI/UX &amp; Product Design</option>
-                    <option value="web">Web Engineering (Company, Portfolio, Shop)</option>
-                    <option value="wordpress">WordPress Studio</option>
-                    <option value="software">Web App, Mobile App or SaaS</option>
-                    <option value="private">Request Access to Private Projects</option>
-                    <option value="general">General Inquiry</option>
-                  </select>
-                </div>
-                <div className="form-field">
-                  <label htmlFor="c-timeline">Target Timeline</label>
-                  <select
-                    id="c-timeline"
-                    value={formData.timeline}
-                    onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                  >
-                    <option value="Exploring / Flexible">Exploring / Flexible</option>
-                    <option value="Within 2-4 Weeks">Within 2 to 4 Weeks</option>
-                    <option value="1-2 Months">1 to 2 Months</option>
-                    <option value="Immediate Kickoff">Immediate Kickoff</option>
-                  </select>
+                    Please enter a valid email address.
+                  </span>
                 </div>
               </div>
 
               <div className="form-field">
-                <label htmlFor="c-msg">Project Vision &amp; Brief</label>
+                <label htmlFor="c-topic">What Do You Need Help With?</label>
+                <select
+                  ref={topicRef}
+                  id="c-topic"
+                  name="service"
+                  value={topic}
+                  aria-invalid={errors.topic ? "true" : "false"}
+                  onChange={(e) => {
+                    setTopic(e.target.value);
+                    if (errors.topic) setErrors((p) => ({ ...p, topic: false }));
+                  }}
+                  required
+                >
+                  <option value="" disabled>
+                    Select an option
+                  </option>
+                  {TOPIC_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+                <span
+                  className={`field-error-text${errors.topic ? " visible" : ""}`}
+                  id="err-topic"
+                >
+                  Please select what you need help with.
+                </span>
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="c-msg">Tell Us About Your Project</label>
                 <textarea
+                  ref={msgRef}
                   id="c-msg"
-                  rows={5}
-                  placeholder="Tell us about your brand, product idea, or goals..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  name="message"
+                  rows={4}
+                  placeholder="A few words about what you’re looking to build…"
+                  value={message}
+                  aria-invalid={errors.msg ? "true" : "false"}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (errors.msg) setErrors((p) => ({ ...p, msg: false }));
+                  }}
+                  required
                 />
+                <span
+                  className={`field-error-text${errors.msg ? " visible" : ""}`}
+                  id="err-msg"
+                >
+                  Please tell us a little about your project.
+                </span>
               </div>
 
               <button
                 type="submit"
-                className="btn-pill-dark"
-                style={{ width: "100%", justifyContent: "center" }}
+                id="c-submit"
+                className="btn-pill-dark form-submit-btn"
+                disabled={submitting}
+                aria-busy={submitting ? "true" : undefined}
               >
-                Bring Your Vision to Life →
+                {submitting ? "Sending Enquiry…" : "Send Your Enquiry →"}
               </button>
 
-              {submitted && (
-                <div
-                  className="form-success"
-                  style={{
-                    display: "block",
-                    marginTop: "10px",
-                    padding: "10px 13px",
-                    borderRadius: "8px",
-                    background: "#E2EAE5",
-                    color: "var(--pine)",
-                    fontSize: "12.5px",
-                    fontWeight: 500,
-                  }}
-                >
-                  ✓ Ready to send!{" "}
-                  <a
-                    href={mailtoLink}
-                    style={{ color: "var(--pine)", fontWeight: "bold", textDecoration: "underline" }}
-                  >
-                    Open in email app →
-                  </a>{" "}
-                  (Aplusdigitalsolutions.tech@gmail.com)
-                </div>
-              )}
+              <div
+                className={`form-feedback${
+                  feedback.type === "success"
+                    ? " is-success"
+                    : feedback.type === "error"
+                    ? " is-error"
+                    : ""
+                }`}
+                id="c-feedback"
+                role="status"
+                aria-live="polite"
+              >
+                {feedback.text}
+                {feedback.mailtoHref && (
+                  <>
+                    We couldn’t send your enquiry automatically right now.{" "}
+                    <a href={feedback.mailtoHref}>
+                      Send directly via your email app →
+                    </a>{" "}
+                    or write to{" "}
+                    <a href={`mailto:${CONTACT_CONFIG.email}`}>
+                      {CONTACT_CONFIG.email}
+                    </a>
+                    .
+                  </>
+                )}
+              </div>
             </form>
           </div>
+
+          {/* RIGHT COLUMN (~40%): DIRECT CONTACT OPTIONS */}
+          <aside
+            className="direct-contact-card"
+            aria-label="Direct contact options"
+          >
+            <h2 className="direct-contact-heading">
+              Prefer to reach us directly?
+            </h2>
+
+            <div className="direct-contact-stack">
+              <div className="direct-method-box">
+                <div>
+                  <div className="direct-method-top">
+                    <span className="direct-method-label">Email</span>
+                  </div>
+                  <a
+                    href={`mailto:${CONTACT_CONFIG.email}`}
+                    className="direct-method-value"
+                  >
+                    {CONTACT_CONFIG.email}
+                  </a>
+                </div>
+                <div className="direct-action-row">
+                  <a
+                    href={`mailto:${CONTACT_CONFIG.email}`}
+                    className="direct-action-link"
+                  >
+                    Send Email →
+                  </a>
+                </div>
+              </div>
+
+              {/* DEMO PLACEHOLDER PHONE: Replace +234 800 000 0000 and set CONTACT_CONFIG.isPhoneDemoPlaceholder = false before launch */}
+              <div className="direct-method-box" data-demo-placeholder="true">
+                <div>
+                  <div className="direct-method-top">
+                    <span className="direct-method-label">
+                      Call or WhatsApp
+                    </span>
+                    <span className="demo-placeholder-tag">
+                      Demo Placeholder
+                    </span>
+                  </div>
+                  <span
+                    className="direct-method-value"
+                    id="direct-phone-display"
+                  >
+                    {CONTACT_CONFIG.phoneDisplay}
+                  </span>
+                  <p className="demo-phone-caption">
+                    Placeholder number only — replace with verified A+ business number before launch.
+                  </p>
+                </div>
+                <div className="direct-action-row">
+                  <a
+                    id="direct-call-link"
+                    href={CONTACT_CONFIG.phoneTelHref}
+                    data-placeholder-phone="true"
+                    onClick={(e) => handleDemoPhoneClick(e, "call")}
+                    className="direct-action-link"
+                  >
+                    Call
+                  </a>
+                  <a
+                    id="direct-whatsapp-link"
+                    href={CONTACT_CONFIG.phoneWhatsAppHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-placeholder-phone="true"
+                    onClick={(e) => handleDemoPhoneClick(e, "whatsapp")}
+                    className="direct-action-link"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+                <div
+                  className={`demo-phone-notice${demoNotice ? " visible" : ""}`}
+                  id="demo-phone-notice"
+                  role="status"
+                  aria-live="polite"
+                >
+                  {demoNotice}
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -328,12 +491,12 @@ function ContactContent() {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-[#FAF9F5]">
+    <div id="top" className="contact-page">
       <Header />
-      <Suspense fallback={<div className="p-12 text-center text-[#091A14]">Loading contact desk...</div>}>
-        <ContactContent />
+      <Suspense fallback={null}>
+        <ContactFormContent />
       </Suspense>
       <Footer />
-    </main>
+    </div>
   );
 }

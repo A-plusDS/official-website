@@ -8,11 +8,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
       : "https://aplusdigitalsolutions.com");
+
   const now = new Date();
 
-  return [
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}`,
+      url: baseUrl,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1.0,
@@ -20,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/services`,
       lastModified: now,
-      changeFrequency: "weekly",
+      changeFrequency: "monthly",
       priority: 0.9,
     },
     {
@@ -30,10 +31,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/portfolio/the-last-page`,
+      url: `${baseUrl}/insights`,
       lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
+      changeFrequency: "weekly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/about`,
@@ -54,4 +55,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
   ];
+
+  const insightSlugs = [
+    "why-brand-clarity-matters-before-code",
+    "bridging-figma-systems-to-production",
+    "designing-websites-coherent-beyond-launch",
+    "building-connected-digital-products",
+  ];
+
+  const insightRoutes: MetadataRoute.Sitemap = insightSlugs.map((slug) => ({
+    url: `${baseUrl}/insights/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
+
+  const portfolioSlugs = [
+    "the-last-page",
+    "native-crate",
+    "vd-autos",
+    "breed-perfumes",
+    "the-bold-reviews",
+    "event-ai",
+    "griggs-hospital",
+  ];
+
+  const portfolioRoutes: MetadataRoute.Sitemap = portfolioSlugs.map((slug) => ({
+    url: `${baseUrl}/portfolio/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...insightRoutes, ...portfolioRoutes];
 }

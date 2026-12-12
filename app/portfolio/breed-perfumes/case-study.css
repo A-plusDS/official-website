@@ -1,0 +1,327 @@
+/* Scoped portfolio styles for breed-perfumes */
+.portfolio-breed-perfumes {
+  min-height: 100vh;
+  font-family: var(--font-inter), sans-serif;
+}
+
+
+    .portfolio-breed-perfumes {
+      --pine: #091A14;
+      --alabaster: #FAF9F5;
+      --page-bg: #14100E;
+      --surface-bg: #1E1815;
+      --border: #332924;
+      --text-main: #FAF6F0;
+      --text-muted: #BFAEA0;
+      --brand-accent: #D4B483;
+      --brand-accent-fg: #14100E;
+    }
+    .portfolio-breed-perfumes * { box-sizing: border-box; margin: 0; padding: 0; }
+    .portfolio-breed-perfumes { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+ .portfolio-breed-perfumes { scroll-behavior: auto; } 
+}
+    .portfolio-breed-perfumes {
+      background: var(--page-bg);
+      color: var(--text-main);
+      font-family: var(--font-inter), sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .portfolio-breed-perfumes .studio-topbar {
+      background: var(--pine);
+      color: var(--alabaster);
+      padding: 14px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .portfolio-breed-perfumes .topbar-left { display: inline-flex; align-items: center; gap: 18px; }
+    .portfolio-breed-perfumes .studio-topbar a {
+      color: var(--alabaster);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+    .portfolio-breed-perfumes .studio-topbar a.topbar-home {
+      color: #A7B7B0;
+      font-size: 12px;
+      border-left: 1px solid rgba(250, 249, 245, 0.18);
+      padding-left: 16px;
+    }
+    .portfolio-breed-perfumes .studio-topbar a.topbar-home:hover { color: var(--alabaster); }
+    .portfolio-breed-perfumes .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .portfolio-breed-perfumes .meta-cell small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 4px;
+    }
+    .portfolio-breed-perfumes .meta-cell strong { font-size: 13.5px; font-weight: 600; color: var(--text-main); }
+    .portfolio-breed-perfumes .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.72fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 32px;
+    }
+    .portfolio-breed-perfumes .device-frame {
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.32);
+    }
+    .portfolio-breed-perfumes .device-bar {
+      height: 34px;
+      padding: 0 14px;
+      background: #1A1411;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .portfolio-breed-perfumes .device-dots { display: flex; gap: 6px; }
+    .portfolio-breed-perfumes .device-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(212, 180, 131, 0.35); }
+    .portfolio-breed-perfumes .device-caption {
+      padding: 12px 18px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #14100E;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .portfolio-breed-perfumes .container { max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 36px); }
+
+    .portfolio-breed-perfumes .hero-band {
+      padding: clamp(38px, 4.5vw, 52px) 0 clamp(32px, 3.8vw, 42px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .portfolio-breed-perfumes .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .portfolio-breed-perfumes .kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .portfolio-breed-perfumes .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+    }
+
+    .portfolio-breed-perfumes .status-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: rgba(212, 180, 131, 0.16);
+      color: #D4B483;
+    }
+
+    .portfolio-breed-perfumes .hero-band h1 {
+      font-family: var(--font-sora), sans-serif;
+      font-size: clamp(28px, 3vw, 38px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .portfolio-breed-perfumes .hero-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 24px;
+    }
+
+    .portfolio-breed-perfumes .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .portfolio-breed-perfumes .btn-brand {
+      background: var(--brand-accent);
+      color: var(--brand-accent-fg);
+      padding: 11px 22px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.15s ease;
+    }
+    .portfolio-breed-perfumes .btn-brand:hover { transform: translateY(-1px); }
+
+    .portfolio-breed-perfumes .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 20px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .portfolio-breed-perfumes .brand-logo-stage {
+      background: radial-gradient(circle at center, #221B17 0%, #120E0C 100%);
+      color: #FAF9F5;
+      border-radius: 18px;
+      min-height: 240px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
+    }
+
+    .portfolio-breed-perfumes .section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .portfolio-breed-perfumes .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .portfolio-breed-perfumes .info-card {
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+    }
+
+    .portfolio-breed-perfumes .info-card small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 10px;
+    }
+
+    .portfolio-breed-perfumes .info-card h2 {
+      font-family: var(--font-sora), sans-serif;
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    .portfolio-breed-perfumes .info-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .portfolio-breed-perfumes .deliv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .portfolio-breed-perfumes .deliv-item {
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .portfolio-breed-perfumes .deliv-item strong {
+      font-family: var(--font-sora), sans-serif;
+      font-size: 13px;
+      color: var(--brand-accent);
+    }
+
+    .portfolio-breed-perfumes .deliv-item h4 {
+      font-family: var(--font-sora), sans-serif;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-breed-perfumes .deliv-item p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .portfolio-breed-perfumes .h-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .portfolio-breed-perfumes .h-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 100px;
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .portfolio-breed-perfumes .case-cta-footer {
+      background: var(--pine);
+      color: var(--alabaster);
+      padding: 54px 32px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+
+      .portfolio-breed-perfumes .hero-grid, .portfolio-breed-perfumes .two-col, .portfolio-breed-perfumes .deliv-grid, .portfolio-breed-perfumes .showcase-grid { grid-template-columns: 1fr; }
+      .portfolio-breed-perfumes .meta-strip { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-breed-perfumes .hero-band h1 { font-size: 34px; }
+      .portfolio-breed-perfumes .container { padding: 0 20px; }
+      .portfolio-breed-perfumes .studio-topbar { padding: 14px 20px; }
+    
+}
+  
+    /* Accessible keyboard focus states */
+    .portfolio-breed-perfumes a:focus-visible, .portfolio-breed-perfumes button:focus-visible, .portfolio-breed-perfumes input:focus-visible, .portfolio-breed-perfumes select:focus-visible, .portfolio-breed-perfumes textarea:focus-visible, .portfolio-breed-perfumes summary:focus-visible {
+      outline: 2px solid #C9B28B;
+      outline-offset: 2px;
+    }
+  

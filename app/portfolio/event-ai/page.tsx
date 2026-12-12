@@ -1,214 +1,193 @@
-import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import BrandLogo from "@/components/BrandLogo";
+import "./case-study.css";
 
-export const metadata = {
-  title: "Evently AI | Case Study | A+ Digital Solutions",
-  description:
-    "An ongoing luxury AI-powered event microsite and digital invitation platform enabling hosts to craft animated event experiences.",
+export const metadata: Metadata = {
+  title: 'Evently AI | Case Study',
+  description: 'Case study: AI-powered luxury digital invitation and animated event microsite platform for weddings, traditional marriages, and birthdays.',
+  alternates: {
+    canonical: "/portfolio/event-ai",
+  },
+  openGraph: {
+    title: 'Evently AI | Case Study | A+ Digital Solutions',
+    description: 'Case study: AI-powered luxury digital invitation and animated event microsite platform for weddings, traditional marriages, and birthdays.',
+    url: "/portfolio/event-ai",
+  },
 };
 
-export default function EventlyAiCaseStudy() {
+export default function PortfolioCaseStudyPage() {
   return (
-    <main className="min-h-screen bg-[#0A0A0A] text-[#F5F0E6] font-sans">
-      {/* Studio Topbar */}
-      <div className="bg-[#091A14] text-[#FAF9F5] py-3.5 px-6 sm:px-12 flex justify-between items-center text-xs sm:text-[13px] border-b border-[rgba(250,249,245,0.12)]">
-        <Link href="/#case-studies" className="inline-flex items-center gap-2.5 font-medium hover:text-[#F3F1EA]">
-          <BrandLogo mode="light" variant="mark" className="h-4 w-auto" />
-          <span>← Back to A+ Selected Work</span>
-        </Link>
-        <span className="text-[11px] tracking-[1.4px] uppercase text-[#9FB0A8]">
-          Web Applications · Web & Software
-        </span>
-      </div>
+    <div className="portfolio-event-ai">
 
-      <div className="max-w-[1100px] mx-auto px-5 sm:px-9">
-        {/* Hero */}
-        <section className="py-12 sm:py-16 border-b border-[#2A261E]">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-10 items-center">
-            <div>
-              <div className="flex items-center gap-3 mb-3.5 flex-wrap">
-                <span className="text-[11px] font-bold tracking-[1.8px] uppercase text-[#C5A26F]">
-                  Web Applications · Web & Software
-                </span>
-                <span className="text-[10px] font-bold tracking-[1px] uppercase py-1 px-2.5 rounded-full bg-[rgba(197,162,111,0.14)] text-[#C5A26F]">
-                  ● Ongoing
-                </span>
-              </div>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] leading-[1.12] mb-3.5 text-[#F5F0E6]">
-                Evently AI
-              </h1>
-              <p className="text-[15px] text-[#BFB6A4] max-w-[500px] mb-6 leading-relaxed">
-                An ongoing luxury AI-powered event microsite and digital invitation platform enabling hosts to craft animated event experiences in minutes.
-              </p>
-              <div className="flex gap-3 flex-wrap">
-                <a
-                  href="https://event-ai-three.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#C5A26F] text-[#0A0A0A] py-2.5 px-7 rounded-full text-[13px] font-bold transition-transform hover:-translate-y-0.5"
-                >
-                  Visit Live Website ↗
-                </a>
-                <Link
-                  href="/contact?topic=software"
-                  className="border border-[#2A261E] hover:border-[#C5A26F] text-[#F5F0E6] py-2.5 px-5 rounded-full text-[13px] font-semibold transition-colors"
-                >
-                  Build Something Similar →
-                </Link>
-              </div>
-            </div>
 
-            {/* Stage Mockup */}
-            <div className="bg-[radial-gradient(circle_at_top_right,rgba(197,162,111,0.16),transparent_60%),#111111] rounded-[18px] min-h-[240px] p-8 flex flex-col items-center justify-center text-center border border-[#2A261E] shadow-sm">
-              <div className="inline-flex items-baseline gap-2 mb-2.5">
-                <span className="font-editorial text-4xl sm:text-5xl font-semibold text-[#C5A26F] tracking-[-0.5px]">
-                  Evently
-                </span>
-                <span className="font-sans text-sm sm:text-[15px] font-medium tracking-[3px] text-[rgba(197,162,111,0.78)]">
-                  AI
-                </span>
-              </div>
-              <div className="w-11 h-px bg-[rgba(197,162,111,0.45)] mx-auto mb-3" />
-              <div className="text-[11px] tracking-[2px] uppercase text-[#BFB6A4]">
-                Your Story, Beautifully Told
-              </div>
-            </div>
+  <div className="studio-topbar">
+    <div className="topbar-left">
+      <Link href="/case-studies">
+        <svg viewBox="0 0 100 84" style={{height: '20px', width: 'auto', display: 'block'}}>
+        <path d="M 10 76 L 42 8 L 74 76" fill="none" stroke="#FAF9F5" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round"/>
+        <line x1="24" y1="48" x2="92" y2="48" stroke="#FAF9F5" strokeWidth="3.8" strokeLinecap="round"/>
+        <line x1="78" y1="34" x2="78" y2="62" stroke="#FAF9F5" strokeWidth="3.8" strokeLinecap="round"/>
+      </svg>
+        <span>← Back to Selected Work</span>
+      </Link>
+      <Link href="/" className="topbar-home">Home</Link>
+    </div>
+    <span style={{fontSize: '11px', letterSpacing: '1.4px', textTransform: 'uppercase', color: '#9FB0A8'}}>Digital Products · Web &amp; Software</span>
+  </div>
+
+  <div className="container">
+    <section className="hero-band">
+      <div className="hero-grid">
+        <div>
+          <div className="kicker-row">
+            <span className="kicker">Digital Products · Web &amp; Software</span>
+            <span className="status-tag">● Ongoing</span>
           </div>
-        </section>
-
-        {/* Info Cards */}
-        <section className="py-14 sm:py-16 border-b border-[#2A261E]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            <div className="bg-[#141414] border border-[#2A261E] rounded-2xl p-7 sm:p-9">
-              <small className="block text-[11px] font-bold tracking-[1.8px] uppercase text-[#C5A26F] mb-2.5">
-                01 / About Evently AI
-              </small>
-              <h2 className="font-display text-xl sm:text-2xl font-bold mb-3.5 text-[#F5F0E6]">
-                The Client & Mission
-              </h2>
-              <p className="text-[15px] text-[#BFB6A4] leading-relaxed">
-                Evently AI transforms how event hosts, planners, and celebrations share their story, generating refined, animated event microsites and digital invitations in minutes with zero code required.
-              </p>
-            </div>
-            <div className="bg-[#141414] border border-[#2A261E] rounded-2xl p-7 sm:p-9">
-              <small className="block text-[11px] font-bold tracking-[1.8px] uppercase text-[#C5A26F] mb-2.5">
-                02 / Project Scope
-              </small>
-              <h2 className="font-display text-xl sm:text-2xl font-bold mb-3.5 text-[#F5F0E6]">
-                What We Worked On
-              </h2>
-              <p className="text-[15px] text-[#BFB6A4] leading-relaxed">
-                Currently in active ongoing development, designing and engineering the luxury dark-mode web application combining Cormorant Garamond editorial typography, AI-assisted microsite generation, templates, and streamlined pricing flows.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Deliverables */}
-        <section className="py-14 sm:py-16">
-          <div className="flex justify-between items-baseline flex-wrap gap-3 mb-8">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F0E6]">
-              What We Delivered
-            </h2>
-            <span className="text-xs text-[#BFB6A4] uppercase tracking-[1.2px]">
-              End-to-End Execution
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#141414] border border-[#2A261E] rounded-xl p-7 flex flex-col gap-3">
-              <strong className="font-display text-[13px] text-[#C5A26F]">01</strong>
-              <div>
-                <h4 className="font-display text-lg font-bold mb-1.5 text-[#F5F0E6]">
-                  AI Microsite Generator
-                </h4>
-                <p className="text-[13.5px] text-[#BFB6A4] leading-relaxed">
-                  Guided event story creation and customizable luxury digital invitation layouts.
-                </p>
-              </div>
-            </div>
-            <div className="bg-[#141414] border border-[#2A261E] rounded-xl p-7 flex flex-col gap-3">
-              <strong className="font-display text-[13px] text-[#C5A26F]">02</strong>
-              <div>
-                <h4 className="font-display text-lg font-bold mb-1.5 text-[#F5F0E6]">
-                  Editorial Design System
-                </h4>
-                <p className="text-[13.5px] text-[#BFB6A4] leading-relaxed">
-                  Cohesive Obsidian (#0A0A0A), Warm Ivory (#F5F0E6), and Muted Custard Gold (#C5A26F) visual language.
-                </p>
-              </div>
-            </div>
-            <div className="bg-[#141414] border border-[#2A261E] rounded-xl p-7 flex flex-col gap-3">
-              <strong className="font-display text-[13px] text-[#C5A26F]">03</strong>
-              <div>
-                <h4 className="font-display text-lg font-bold mb-1.5 text-[#F5F0E6]">
-                  Interactive Web Application
-                </h4>
-                <p className="text-[13.5px] text-[#BFB6A4] leading-relaxed">
-                  Responsive Next.js frontend and Vercel deployment engineered for smooth animations.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex gap-2.5 flex-wrap mt-7">
-            <span className="text-xs font-semibold py-1.5 px-3.5 rounded-full bg-[#141414] border border-[#2A261E] text-[#F5F0E6]">
-              Web Application
-            </span>
-            <span className="text-xs font-semibold py-1.5 px-3.5 rounded-full bg-[#141414] border border-[#2A261E] text-[#F5F0E6]">
-              Product Design
-            </span>
-            <span className="text-xs font-semibold py-1.5 px-3.5 rounded-full bg-[#141414] border border-[#2A261E] text-[#F5F0E6]">
-              Next.js Engineering
-            </span>
-            <span className="text-xs font-semibold py-1.5 px-3.5 rounded-full bg-[#141414] border border-[#2A261E] text-[#F5F0E6]">
-              Ongoing Build
-            </span>
-          </div>
-        </section>
-      </div>
-
-      {/* Case CTA Footer */}
-      <footer className="bg-[#091A14] text-[#FAF9F5] py-14 sm:py-20 px-6 sm:px-10 text-center font-sans border-t border-[#2A261E]">
-        <div className="max-w-[680px] mx-auto">
-          <h2 className="font-display text-2xl sm:text-3xl leading-[1.2] mb-3 text-[#FAF9F5]">
-            Building a custom web app or AI product?
-          </h2>
-          <p className="text-[#A7B7B0] text-[15px] mb-7 leading-relaxed">
-            Tell us about your website, app, or platform goals and let&apos;s map out the build.
-          </p>
-          <div className="flex justify-center items-center gap-4 flex-wrap">
-            <Link
-              href="/contact?topic=software"
-              className="bg-[#FAF9F5] text-[#091A14] py-3.5 px-7 rounded-full font-semibold text-[13.5px] hover:bg-[#F3F1EA] transition-colors"
-            >
-              Start a Project / Message Us →
-            </Link>
-            <a
-              href="mailto:Aplusdigitalsolutions.tech@gmail.com"
-              className="text-[#FAF9F5] border border-[rgba(250,249,245,0.35)] hover:border-[#FAF9F5] py-3 px-6 rounded-full font-medium text-[13.5px] transition-colors"
-            >
-              Aplusdigitalsolutions.tech@gmail.com
-            </a>
-          </div>
-          <div className="mt-7 flex justify-center gap-5 flex-wrap">
-            <Link
-              href="/#case-studies"
-              className="text-[#7C8A84] hover:text-[#FAF9F5] text-[13px] border-b border-[rgba(124,138,132,0.4)] pb-0.5 transition-colors"
-            >
-              ← Back to Home
-            </Link>
-            <Link
-              href="/case-studies"
-              className="text-[#7C8A84] hover:text-[#FAF9F5] text-[13px] border-b border-[rgba(124,138,132,0.4)] pb-0.5 transition-colors"
-            >
-              All Case Studies ↗
-            </Link>
+          <h1>Evently AI</h1>
+          <p className="hero-sub">AI-powered luxury digital invitation platform enabling hosts to turn Weddings, Traditional Marriages, and Birthdays into animated event microsites with built-in QR sharing and RSVP tracking in minutes.</p>
+          <div className="hero-actions">
+            <a href="https://event-ai-three.vercel.app/" target="_blank" rel="noopener" className="btn-brand">Visit Live Website ↗</a>
+            <Link href="/contact?topic=saas-custom-software" className="btn-outline">Build Something Similar →</Link>
           </div>
         </div>
-      </footer>
-    </main>
+
+        <div className="brand-logo-stage">
+          <div style={{display: 'inline-flex', alignItems: 'baseline', gap: '8px', marginBottom: '10px'}}>
+            <span style={{fontFamily: 'var(--font-cormorant), Georgia, serif', fontSize: '40px', fontWeight: '600', color: '#C5A26F', letterSpacing: '-0.5px'}}>Evently</span>
+            <span style={{fontFamily: 'var(--font-inter), sans-serif', fontSize: '15px', fontWeight: '500', letterSpacing: '3px', color: 'rgba(197, 162, 111, 0.78)'}}>AI</span>
+          </div>
+          <div style={{width: '44px', height: '1px', background: 'rgba(197, 162, 111, 0.45)', margin: '0 auto 12px'}}></div>
+          <div style={{fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', color: '#BFB6A4'}}>Your Story, Beautifully Told</div>
+        </div>
+      </div>
+
+      <div className="meta-strip">
+        <div className="meta-cell"><small>Product</small><strong>Evently AI</strong></div>
+        <div className="meta-cell"><small>Category</small><strong>AI Digital Invitations · SaaS MVP</strong></div>
+        <div className="meta-cell"><small>Services</small><strong>Product Design &amp; Full-Stack Next.js Build</strong></div>
+        <div className="meta-cell"><small>Status</small><strong>Live MVP · Active Ongoing Build</strong></div>
+      </div>
+    </section>
+
+    <section className="section">
+      <div className="two-col">
+        <div className="info-card">
+          <small>01 / About Evently AI</small>
+          <h2>The Product &amp; Mission</h2>
+          <p>Evently AI reimagines celebration invitations for Weddings, Traditional Marriages, and Birthdays—helping hosts enter event details and upload up to six photos while AI generates culturally resonant copy, a tailored palette, and typography with zero code or guest app downloads required.</p>
+        </div>
+        <div className="info-card">
+          <small>02 / Project Scope</small>
+          <h2>What We Built</h2>
+          <p>Built as a live dark-luxury web application featuring animated floating-gold hero visuals, six curated visual themes (including Luxury Gold and African Heritage), real-time text/photo/music customization, QR code links, built-in RSVP and CSV analytics, user auth/dashboard flows, and Free (₦0) to Premium tiers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section className="section">
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '12px'}}>
+        <h2 style={{fontFamily: 'var(--font-sora), sans-serif', fontSize: '30px'}}>Interface &amp; Responsive Experience</h2>
+        <span style={{fontSize: '12px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1.2px'}}>03 / Desktop Platform &amp; Mobile Guest View</span>
+      </div>
+      <div className="showcase-grid">
+        <div className="device-frame">
+          <div className="device-bar">
+            <div className="device-dots"><span></span><span></span><span></span></div>
+            <span>event-ai-three.vercel.app</span>
+            <span style={{color: '#C5A26F'}}>Desktop</span>
+          </div>
+          <div style={{padding: '36px 32px', background: 'radial-gradient(circle at top right, rgba(197, 162, 111, 0.14), transparent 58%), #0A0A0A', flex: '1', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '24px'}}>
+            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(197, 162, 111, 0.16)', paddingBottom: '14px'}}>
+              <div style={{display: 'inline-flex', alignItems: 'baseline', gap: '6px'}}>
+                <span style={{fontFamily: 'var(--font-cormorant), serif', fontSize: '22px', fontWeight: '600', color: '#C5A26F'}}>Evently</span>
+                <span style={{fontSize: '9px', letterSpacing: '2px', color: 'rgba(197, 162, 111, 0.8)'}}>AI</span>
+              </div>
+              <div style={{display: 'flex', gap: '14px', fontSize: '11px', color: '#BFB6A4'}}>
+                <span>How it Works</span><span>Templates</span><span>Pricing</span>
+              </div>
+            </div>
+            <div style={{textAlign: 'center', padding: '12px 0'}}>
+              <div style={{fontSize: '10px', letterSpacing: '2.2px', textTransform: 'uppercase', color: '#C5A26F', marginBottom: '10px'}}>AI-Powered Luxury Invitations</div>
+              <div style={{fontFamily: 'var(--font-cormorant), serif', fontSize: '38px', lineHeight: '1.08', color: '#F5F0E6', marginBottom: '12px'}}>Your Story, Beautifully Told.</div>
+              <p style={{fontSize: '13px', color: '#BFB6A4', maxWidth: '420px', margin: '0 auto 18px'}}>Create stunning, animated event microsites in minutes across Weddings, Traditional Marriages &amp; Birthdays. No code. Just your story.</p>
+              <div style={{display: 'inline-flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center'}}>
+                <span style={{background: '#C5A26F', color: '#0A0A0A', fontSize: '11.5px', fontWeight: '700', padding: '8px 18px', borderRadius: '999px'}}>Create Your Invitation →</span>
+                <span style={{border: '1px solid rgba(197, 162, 111, 0.4)', color: '#F5F0E6', fontSize: '11.5px', padding: '8px 16px', borderRadius: '999px'}}>See how it works</span>
+              </div>
+            </div>
+            <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px'}}>
+              <div style={{background: '#141414', border: '1px solid #2A261E', borderRadius: '10px', padding: '12px'}}>
+                <div style={{fontSize: '9.5px', textTransform: 'uppercase', letterSpacing: '1px', color: '#C5A26F', marginBottom: '4px'}}>01 · Details &amp; Photos</div>
+                <div style={{fontSize: '11.5px', color: '#F5F0E6'}}>Event type + up to 6 photos</div>
+              </div>
+              <div style={{background: '#141414', border: '1px solid #2A261E', borderRadius: '10px', padding: '12px'}}>
+                <div style={{fontSize: '9.5px', textTransform: 'uppercase', letterSpacing: '1px', color: '#C5A26F', marginBottom: '4px'}}>02 · AI &amp; Templates</div>
+                <div style={{fontSize: '11.5px', color: '#F5F0E6'}}>Culturally tailored copy &amp; 6 styles</div>
+              </div>
+              <div style={{background: '#141414', border: '1px solid #2A261E', borderRadius: '10px', padding: '12px'}}>
+                <div style={{fontSize: '9.5px', textTransform: 'uppercase', letterSpacing: '1px', color: '#C5A26F', marginBottom: '4px'}}>03 · Share &amp; Track</div>
+                <div style={{fontSize: '11.5px', color: '#F5F0E6'}}>Animated link, QR code &amp; RSVPs</div>
+              </div>
+            </div>
+          </div>
+          <div className="device-caption"><span>Desktop Product Experience</span><span>Next.js · Vercel</span></div>
+        </div>
+
+        <div className="device-frame">
+          <div className="device-bar">
+            <div className="device-dots"><span></span><span></span></div>
+            <span>Mobile Invitation</span>
+            <span style={{color: '#C5A26F'}}>390px</span>
+          </div>
+          <div style={{padding: '26px 22px', background: 'linear-gradient(180deg, #151310 0%, #0A0A0A 100%)', flex: '1', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '18px'}}>
+            <div style={{textAlign: 'center', paddingTop: '8px'}}>
+              <div style={{fontSize: '9px', letterSpacing: '2px', textTransform: 'uppercase', color: '#C5A26F', marginBottom: '8px'}}>Traditional Marriage · Lagos</div>
+              <div style={{fontFamily: 'var(--font-cormorant), serif', fontSize: '30px', lineHeight: '1.1', color: '#F5F0E6', marginBottom: '8px'}}>Amara &amp; Chinedu</div>
+              <div style={{width: '34px', height: '1px', background: 'rgba(197, 162, 111, 0.5)', margin: '0 auto 12px'}}></div>
+              <p style={{fontSize: '11.5px', color: '#BFB6A4', lineHeight: '1.55'}}>Browser-native animated invitation with background music, story timeline, QR pass, and one-tap RSVP—no app install required.</p>
+            </div>
+            <div style={{background: '#141414', border: '1px solid #2A261E', borderRadius: '12px', padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px'}}>
+              <div style={{display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#BFB6A4'}}><span>Style &amp; Audio</span><strong style={{color: '#F5F0E6'}}>African Heritage</strong></div>
+              <div style={{height: '1px', background: '#2A261E'}}></div>
+              <div style={{display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#BFB6A4'}}><span>Guest Attendance</span><strong style={{color: '#C5A26F'}}>Confirm RSVP →</strong></div>
+            </div>
+          </div>
+          <div className="device-caption"><span>Mobile Guest Flow</span><span>Responsive</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section className="section" style={{borderBottom: 'none'}}>
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '12px'}}>
+        <h2 style={{fontFamily: 'var(--font-sora), sans-serif', fontSize: '30px'}}>What We Delivered</h2>
+        <span style={{fontSize: '12px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1.2px'}}>04 / End-to-End Execution</span>
+      </div>
+      <div className="deliv-grid">
+        <div className="deliv-item"><strong>01</strong><div><h4>AI Story &amp; Style Generation</h4><p>Generates culturally appropriate copy, palettes, and typography across six signature styles (Luxury Gold, African Heritage, Floral, Modern Minimal) for weddings, traditional marriages, and birthdays.</p></div></div><div className="deliv-item"><strong>02</strong><div><h4>Real-Time Editor &amp; Music</h4><p>Interactive editing for text, colors, fonts, section toggles, up to 6 photos, background music library/uploads, and Free (₦0) to Premium account tiers.</p></div></div><div className="deliv-item"><strong>03</strong><div><h4>QR Sharing, RSVP &amp; Analytics</h4><p>Zero-app animated microsites with instant share links, QR codes, built-in RSVP tracking, CSV export, and authenticated /dashboard workflows.</p></div></div>
+      </div>
+      <div className="h-pills">
+        <span className="h-pill">Web Application</span><span className="h-pill">AI Digital Invitations</span><span className="h-pill">Next.js Engineering</span><span className="h-pill">Live MVP</span>
+      </div>
+    </section>
+  </div>
+
+  
+  <footer className="case-cta-footer">
+    <div style={{maxWidth: '680px', margin: '0 auto'}}>
+      <h2 style={{fontFamily: 'var(--font-sora), sans-serif', fontSize: '30px', lineHeight: '1.2', marginBottom: '12px', color: '#FAF9F5'}}>Building a custom web app or digital product?</h2>
+      <p style={{color: '#A7B7B0', fontSize: '15px', marginBottom: '28px'}}>Tell us about your website, app, or platform goals and let’s map out the build.</p>
+      <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', flexWrap: 'wrap'}}>
+        <Link href="/contact?topic=saas-custom-software" style={{background: '#FAF9F5', color: '#091A14', padding: '13px 28px', borderRadius: '100px', textDecoration: 'none', fontWeight: '600', fontSize: '13.5px'}}>Start a Project →</Link>
+        <a href="mailto:Aplusdigitalsolutions.tech@gmail.com" style={{color: '#FAF9F5', border: '1px solid rgba(250,249,245,0.35)', padding: '12px 24px', borderRadius: '100px', textDecoration: 'none', fontWeight: '500', fontSize: '13.5px'}}>Email Us</a>
+      </div>
+      <div style={{marginTop: '26px', display: 'flex', justifyContent: 'center', gap: '22px', flexWrap: 'wrap'}}>
+        <Link href="/case-studies" style={{color: '#B7C5BF', fontSize: '13px', textDecoration: 'none', borderBottom: '1px solid rgba(183,197,191,0.4)', paddingBottom: '2px'}}>← Back to Selected Work</Link>
+        <Link href="/" style={{color: '#7C8A84', fontSize: '13px', textDecoration: 'none', borderBottom: '1px solid rgba(124,138,132,0.4)', paddingBottom: '2px'}}>Home</Link>
+      </div>
+    </div>
+  </footer>
+    
+
+    </div>
   );
 }
-

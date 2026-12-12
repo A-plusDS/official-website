@@ -1,247 +1,415 @@
-import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SubpageReturn from "@/components/SubpageReturn";
+import "./about.css";
 
 export const metadata: Metadata = {
   title: "About & Standards",
   description:
-    "Learn about A+ Digital Solutions: our studio philosophy, standards of craft, integrated team structure, and commitment to bridging brand strategy with software engineering.",
+    "Good ideas deserve more than disconnected solutions. Learn how A+ Digital Solutions brings strategy, creative craft, and engineering under one roof.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About & Standards | A+ Digital Solutions",
     description:
-      "A creative digital partner shaping strategy, brand identity, product design, and custom software for ambitious teams.",
+      "Good ideas deserve more than disconnected solutions. Learn how A+ Digital Solutions brings strategy, creative craft, and engineering under one roof.",
     url: "/about",
-    images: ["/assets/about_studio_identity.jpg"],
   },
 };
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#091A14]">
+    <div id="top" className="about-page">
       <Header />
 
-      {/* Subpage Hero */}
-      <section className="subpage-hero reveal-up">
-        <div className="container-wide ">
+      {/* SECTION 1: OPENING / STUDIO POSITIONING */}
+      <section className="about-opening">
+        <div className="container-wide">
           <SubpageReturn theme="dark" />
 
-          <div className="eyebrow-dark" style={{ color: "#9BB0A8" }}>
-            <svg
-              viewBox="0 0 100 84"
-              style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
-            >
-              <path
-                d="M 10 76 L 42 8 L 74 76"
-                fill="none"
-                stroke="#FAF9F5"
-                strokeWidth="3.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <line x1="24" y1="48" x2="92" y2="48" stroke="#FAF9F5" strokeWidth="3.8" strokeLinecap="round" />
-              <line x1="78" y1="34" x2="78" y2="62" stroke="#FAF9F5" strokeWidth="3.8" strokeLinecap="round" />
-            </svg>
-            <span>About A+ Digital Solutions</span>
-          </div>
-          <h1>Strategy before design. Craft before code.</h1>
-          <p>
-            We are a multidisciplinary brand, UI/UX, and software studio helping ambitious organizations bridge clear brand storytelling with dependable digital engineering.
-          </p>
-        </div>
-      </section>
-
-      {/* Split Visual Section (Who We Are) - Overlapping Sheet Alabaster */}
-      <section className="sheet-alabaster reveal-up">
-        <div className="container-wide">
-          <div className="split-visual-grid">
-            {/* Image Frame */}
-            <div className="visual-showcase-card">
-              <Image
-                src="/assets/about_studio_identity.jpg"
-                alt="A+ Digital Solutions studio philosophy uniting brand craft, UI/UX systems, and technology"
-                width={600}
-                height={450}
-                className="w-full h-full object-cover block"
-                priority
-              />
-            </div>
-
-            {/* Who We Are Text */}
-            <div>
-              <div className="eyebrow-dark">
+          <div className="about-opening-grid">
+            <div className="about-opening-inner">
+              <div
+                className="eyebrow-dark"
+                style={{ color: "#9BB0A8", marginBottom: "16px" }}
+              >
                 <svg
                   viewBox="0 0 100 84"
                   style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 10 76 L 42 8 L 74 76"
+                    fill="none"
+                    stroke="#FAF9F5"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <line
+                    x1="24"
+                    y1="48"
+                    x2="92"
+                    y2="48"
+                    stroke="#FAF9F5"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1="78"
+                    y1="34"
+                    x2="78"
+                    y2="62"
+                    stroke="#FAF9F5"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>About A+ Digital Solutions</span>
+              </div>
+              <h1>Good ideas deserve more than disconnected solutions.</h1>
+              <div className="about-opening-copy">
+                <p>
+                  A+ Digital Solutions is an independent digital studio bringing strategy, creative thinking and technology together.
+                </p>
+                <p>
+                  We help businesses make better decisions, build stronger brands and create digital products that move them forward.
+                </p>
+              </div>
+            </div>
+
+            <aside
+              className="about-opening-aside"
+              aria-label="A+ Studio disciplines"
+            >
+              <div className="about-aside-mark">
+                <span>Independent Digital Studio</span>
+                <svg
+                  viewBox="0 0 100 84"
+                  style={{ height: "22px", width: "auto", display: "block", opacity: 0.78 }}
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 10 76 L 42 8 L 74 76"
+                    fill="none"
+                    stroke="#FAF9F5"
+                    strokeWidth={3.6}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <line
+                    x1="24"
+                    y1="48"
+                    x2="92"
+                    y2="48"
+                    stroke="#FAF9F5"
+                    strokeWidth={3.6}
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1="78"
+                    y1="34"
+                    x2="78"
+                    y2="62"
+                    stroke="#FAF9F5"
+                    strokeWidth={3.6}
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+              <div className="about-aside-pillars">
+                <div className="about-aside-row">
+                  <small>01 · Strategy</small>
+                  <span>Clarity &amp; Direction</span>
+                </div>
+                <div className="about-aside-row">
+                  <small>02 · Design</small>
+                  <span>Brand &amp; Product Craft</span>
+                </div>
+                <div className="about-aside-row">
+                  <small>03 · Technology</small>
+                  <span>Web &amp; Custom Software</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: WHY WE EXIST */}
+      <section className="about-section about-sheet-top">
+        <div className="container-wide">
+          <div className="about-gap-grid">
+            <div>
+              <div className="eyebrow-dark" style={{ marginBottom: "12px" }}>
+                <svg
+                  viewBox="0 0 100 84"
+                  style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
+                  aria-hidden="true"
                 >
                   <path
                     d="M 10 76 L 42 8 L 74 76"
                     fill="none"
                     stroke="#091A14"
-                    strokeWidth="3.8"
+                    strokeWidth={3.8}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  <line x1="24" y1="48" x2="92" y2="48" stroke="#091A14" strokeWidth="3.8" strokeLinecap="round" />
-                  <line x1="78" y1="34" x2="78" y2="62" stroke="#091A14" strokeWidth="3.8" strokeLinecap="round" />
+                  <line
+                    x1="24"
+                    y1="48"
+                    x2="92"
+                    y2="48"
+                    stroke="#091A14"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1="78"
+                    y1="34"
+                    x2="78"
+                    y2="62"
+                    stroke="#091A14"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                  />
                 </svg>
-                <span>Who We Are</span>
+                <span>Why We Exist</span>
               </div>
-              <h2 className="section-heading">
-                One cohesive studio uniting strategy, brand design, and software execution.
+              <h2 className="about-h2">
+                We saw a gap. We decided to build differently.
               </h2>
-              <p style={{ fontSize: "13.5px", color: "var(--slate-light)", lineHeight: "1.65", marginBottom: "14px" }}>
-                A+ Digital Solutions was built to eliminate the common divide between creative branding teams and technical software builders. When brand identity, user experience, and engineering happen in disconnected silos, products lose coherence before they ever launch.
-              </p>
-              <p style={{ fontSize: "13.5px", color: "var(--slate-light)", lineHeight: "1.65", marginBottom: "20px" }}>
-                We keep positioning, visual craft, and software development inside one integrated team. Alongside bespoke client engagements, we also design and develop our own in-house digital products with the exact same care.
-              </p>
-              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-                <Link href="/contact?topic=partnership" className="btn-pill-dark">
-                  Partner With Us →
-                </Link>
-                <Link
-                  href="/case-studies"
-                  className="btn-pill-cream"
-                  style={{ background: "var(--cream)", color: "var(--pine)", border: "1px solid var(--border-light)" }}
-                >
-                  Explore Case Studies ↗
-                </Link>
+              <div className="about-prose">
+                <p>
+                  Working across different organisations and projects, we recognised a recurring problem: the people shaping a business’s brand, designing its digital experience and building its technology often worked in isolation.
+                </p>
+                <p className="about-disconnect-callout">
+                  The result was a disconnect between the original idea and the final solution.
+                </p>
+                <p>
+                  We started A+ to bring those disciplines closer together — creating a more considered, connected approach to building digital solutions.
+                </p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Philosophy Section - Sheet Cream */}
-      <section className="sheet-cream reveal-up">
-        <div className="container-wide">
-          <div className="eyebrow-dark">
-            <svg
-              viewBox="0 0 100 84"
-              style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
+            <div
+              className="about-work-collage"
+              aria-label="Selected A+ Digital Solutions work across brand identity and digital products"
             >
-              <path
-                d="M 10 76 L 42 8 L 74 76"
-                fill="none"
-                stroke="#091A14"
-                strokeWidth="3.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <line x1="24" y1="48" x2="92" y2="48" stroke="#091A14" strokeWidth="3.8" strokeLinecap="round" />
-              <line x1="78" y1="34" x2="78" y2="62" stroke="#091A14" strokeWidth="3.8" strokeLinecap="round" />
-            </svg>
-            <span>What We Do &amp; Our Philosophy</span>
-          </div>
-          <h2 className="section-heading">
-            Thoughtful thinking behind every mark, screen, and system.
-          </h2>
-
-          <div className="three-col-grid">
-            <div className="soft-card">
-              <small>01 · Identity &amp; Voice</small>
-              <h3 style={{ margin: "6px 0 8px" }}>Brand Strategy &amp; Graphic Craft</h3>
-              <p>
-                Positioning, naming, logo systems, guidelines books, and graphic design collateral structured so your business speaks with clarity everywhere.
-              </p>
-            </div>
-            <div className="soft-card">
-              <small>02 · Experience &amp; Flow</small>
-              <h3 style={{ margin: "6px 0 8px" }}>UI/UX &amp; Design Systems</h3>
-              <p>
-                User research, intuitive user flows, modular Figma component libraries, and refined interfaces built for readability across desktop and mobile.
-              </p>
-            </div>
-            <div className="soft-card">
-              <small>03 · Engineering &amp; Care</small>
-              <h3 style={{ margin: "6px 0 8px" }}>Web, WordPress &amp; Software</h3>
-              <p>
-                Custom company sites, e-commerce stores, tailored WordPress platforms, full-stack web apps, mobile apps, and structured QA testing.
-              </p>
+              <figure className="about-collage-figure is-primary">
+                <img
+                  src="/assets/clients/native_crate/jars_turmeric_ginger_approved.jpg"
+                  alt="Native Crate brand identity and spice packaging designed by A+ Digital Solutions"
+                />
+                <figcaption className="about-collage-cap">
+                  Brand Identity · Native Crate
+                </figcaption>
+              </figure>
+              <figure className="about-collage-figure is-secondary">
+                <img
+                  src="/assets/clients/tlp/tlp_reading_scene.jpg"
+                  alt="The Last Page literary brand identity by A+ Digital Solutions"
+                />
+                <figcaption className="about-collage-cap">
+                  The Last Page
+                </figcaption>
+              </figure>
+              <figure className="about-collage-figure is-secondary">
+                <img
+                  src="/assets/clients/breed/breed_perfume_bottle.jpg"
+                  alt="Breed Perfumes e-commerce storefront experience by A+ Digital Solutions"
+                />
+                <figcaption className="about-collage-cap">
+                  Breed Perfumes
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
       </section>
 
-      {/* What Sets Us Apart - Sheet Alabaster flat */}
-      <section className="sheet-alabaster reveal-up" style={{ marginTop: 0, borderRadius: 0 }}>
+      {/* SECTION 3: HOW WE WORK */}
+      <section className="about-section about-section-cream">
         <div className="container-wide">
-          <div className="eyebrow-dark">
-            <svg
-              viewBox="0 0 100 84"
-              style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
-            >
-              <path
-                d="M 10 76 L 42 8 L 74 76"
-                fill="none"
-                stroke="#091A14"
-                strokeWidth="3.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <line x1="24" y1="48" x2="92" y2="48" stroke="#091A14" strokeWidth="3.8" strokeLinecap="round" />
-              <line x1="78" y1="34" x2="78" y2="62" stroke="#091A14" strokeWidth="3.8" strokeLinecap="round" />
-            </svg>
-            <span>What Sets Us Apart</span>
-          </div>
-          <h2 className="section-heading">
-            What we stand for on every build.
-          </h2>
-
-          <div className="process-grid">
-            <div className="process-step">
-              <span>01 · Clarity First</span>
-              <h3>Aligned Before Building</h3>
-              <p>
-                Every engagement starts with clear strategy and visual direction before production begins.
-              </p>
+          <div className="about-work-head">
+            <div className="eyebrow-dark" style={{ marginBottom: "12px" }}>
+              <svg
+                viewBox="0 0 100 84"
+                style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
+                aria-hidden="true"
+              >
+                <path
+                  d="M 10 76 L 42 8 L 74 76"
+                  fill="none"
+                  stroke="#091A14"
+                  strokeWidth={3.8}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <line
+                  x1="24"
+                  y1="48"
+                  x2="92"
+                  y2="48"
+                  stroke="#091A14"
+                  strokeWidth={3.8}
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="78"
+                  y1="34"
+                  x2="78"
+                  y2="62"
+                  stroke="#091A14"
+                  strokeWidth={3.8}
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span>How We Work</span>
             </div>
-            <div className="process-step">
-              <span>02 · Integrated</span>
-              <h3>Zero Handoff Friction</h3>
-              <p>
-                Brand designers and software engineers work side by side from concept to launch.
-              </p>
-            </div>
-            <div className="process-step">
-              <span>03 · Makers</span>
-              <h3>In-House Product Mindset</h3>
-              <p>
-                Building our own studio software sharpens how we think about usability and durability.
-              </p>
-            </div>
-            <div className="process-step">
-              <span>04 · Craft</span>
-              <h3>Built for Lasting Value</h3>
-              <p>
-                Attention to typography, responsive polish, and clean code ensures work holds up over time.
-              </p>
-            </div>
+            <h2 className="about-h2">
+              One partner. From the first idea to the finished product.
+            </h2>
           </div>
 
-          <div style={{ marginTop: "26px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <Link href="/services" className="btn-pill-dark">
-              Explore All Services →
-            </Link>
-            <Link
-              href="/contact?topic=partnership"
-              className="btn-pill-cream"
-              style={{ background: "var(--cream)", color: "var(--pine)", border: "1px solid var(--border-light)" }}
-            >
-              Start a Conversation ↗
-            </Link>
+          <div className="about-stages">
+            <div className="about-stage-item">
+              <span className="about-stage-num">01 — THINK</span>
+              <h3>Think</h3>
+              <p>
+                We understand the business, identify the real problem and establish what success should look like.
+              </p>
+            </div>
+            <div className="about-stage-item">
+              <span className="about-stage-num">02 — CREATE</span>
+              <h3>Create</h3>
+              <p>
+                We bring the right creative and technical disciplines together to shape and build the solution.
+              </p>
+            </div>
+            <div className="about-stage-item">
+              <span className="about-stage-num">03 — DELIVER</span>
+              <h3>Deliver</h3>
+              <p>
+                We coordinate the work, manage quality and bring the finished solution to life.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: OUR STUDIO MODEL */}
+      <section className="about-section about-section-alabaster">
+        <div className="container-wide">
+          <div className="about-model-header">
+            <div>
+              <div className="eyebrow-dark" style={{ marginBottom: "12px" }}>
+                <svg
+                  viewBox="0 0 100 84"
+                  style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 10 76 L 42 8 L 74 76"
+                    fill="none"
+                    stroke="#091A14"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <line
+                    x1="24"
+                    y1="48"
+                    x2="92"
+                    y2="48"
+                    stroke="#091A14"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1="78"
+                    y1="34"
+                    x2="78"
+                    y2="62"
+                    stroke="#091A14"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>Our Studio Model</span>
+              </div>
+              <h2 className="about-h2">
+                Focused minds. Complementary expertise.
+              </h2>
+            </div>
+            <div className="about-prose">
+              <p>
+                A+ is built around a close-knit core team and a wider network of carefully selected professionals. From product and design to engineering and specialist disciplines, we bring the right people together around the work.
+              </p>
+              <p className="about-lead-emphasis">
+                One connected approach. A shared standard of quality. A clear sense of responsibility.
+              </p>
+            </div>
+          </div>
+
+          <div
+            className="about-model-connected"
+            aria-label="How A+ brings its core studio and specialist network together under one shared standard"
+          >
+            <div className="about-model-node">
+              <small>01 — CORE STUDIO</small>
+              <strong>Core Studio</strong>
+              <span>Strategy, product thinking, design and engineering.</span>
+            </div>
+            <div className="about-model-connector" aria-hidden="true">
+              +
+            </div>
+            <div className="about-model-node">
+              <small>02 — SPECIALIST NETWORK</small>
+              <strong>Specialist Network</strong>
+              <span>
+                Carefully selected professionals brought in according to project needs.
+              </span>
+            </div>
+            <div className="about-model-connector" aria-hidden="true">
+              →
+            </div>
+            <div className="about-model-node is-anchor">
+              <small>03 — SHARED STANDARD</small>
+              <strong>Shared Standard</strong>
+              <span>
+                A+ coordinates the work and remains responsible for quality and delivery.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: CLOSING CTA */}
+      <section className="about-cta-wrap">
+        <div className="container-wide">
+          <div className="about-cta-panel">
+            <div className="about-cta-copy">
+              <h2>Have something worth building?</h2>
+              <p>
+                Let’s bring the right thinking, creativity and expertise together to make it happen.
+              </p>
+            </div>
+            <div className="about-cta-actions">
+              <Link href="/contact" className="btn-pill-light">
+                Partner With Us →
+              </Link>
+              <Link href="/case-studies" className="btn-pill-outline-light">
+                Explore Case Studies ↗
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       <Footer />
-    </main>
+    </div>
   );
 }

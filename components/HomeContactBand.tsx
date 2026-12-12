@@ -1,232 +1,209 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import BrandLogo from "./BrandLogo";
 
-export default function HomeContactBand() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    topic: "general",
-    timeline: "Exploring / Flexible",
-    message: "",
-  });
+const TOPIC_LABELS: Record<string, string> = {
+  "start-project": "Start a Project",
+  "co-build": "Product / Technology Co-Build",
+  "brand-design": "Brand & Design",
+  consulting: "Consulting & Product Advisory",
+  "private-portfolio": "Private Portfolio Access",
+  general: "General Enquiry",
+};
+
+const TOPIC_ALIAS_MAP: Record<string, string> = {
+  "start-project": "start-project",
+  web: "start-project",
+  wordpress: "start-project",
+  websites: "start-project",
+  "co-build": "co-build",
+  partnership: "co-build",
+  partnerships: "co-build",
+  software: "co-build",
+  "digital-products": "co-build",
+  "brand-design": "brand-design",
+  branding: "brand-design",
+  design: "brand-design",
+  consulting: "consulting",
+  discovery: "consulting",
+  qa: "consulting",
+  "private-portfolio": "private-portfolio",
+  private: "private-portfolio",
+  general: "general",
+};
+
+function ContactFormInner() {
+  const searchParams = useSearchParams();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [topic, setTopic] = useState("");
+  const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [mailtoUrl, setMailtoUrl] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    const rawTopic = searchParams.get("topic");
+    if (rawTopic) {
+      const mapped = TOPIC_ALIAS_MAP[rawTopic] || rawTopic;
+      if (TOPIC_LABELS[mapped]) {
+        setTopic(mapped);
+      }
+    }
+  }, [searchParams]);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const topicLabels: Record<string, string> = {
-      general: "General Inquiry",
-      partnership: "Partner With Us / Co-Build Product",
-      branding: "Brand Strategy & Graphic Design",
-      design: "UI/UX & Product Design",
-      web: "Web Engineering (Company, Portfolio, Shop)",
-      wordpress: "WordPress Studio",
-      software: "Web App, Mobile App or SaaS",
-      private: "Request Access to Private Projects",
-      discovery: "Discovery Call / Consulting",
-    };
-    const topicText = topicLabels[formData.topic] || formData.topic;
-    const subject = encodeURIComponent(
-      `A+ Partnership / Inquiry (${topicText}) | ${formData.name}`
-    );
+    const form = e.currentTarget;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMsg = message.trim();
+    if (!trimmedName || !trimmedEmail || !topic || !trimmedMsg) {
+      form.reportValidity();
+      return;
+    }
+
+    const topicText = TOPIC_LABELS[topic] || "Project Enquiry";
+    const subject = encodeURIComponent(`A+ Enquiry (${topicText}) | ${trimmedName}`);
     const body = encodeURIComponent(
-      `Name: ${formData.name}\nReply Email: ${formData.email}\nFocus: ${topicText}\nTimeline: ${formData.timeline}\n\n${formData.message}`
+      `Name: ${trimmedName}\nReply Email: ${trimmedEmail}\nEnquiry Type: ${topicText}\n\n${trimmedMsg}`
     );
-    const link = `mailto:Aplusdigitalsolutions.tech@gmail.com?subject=${subject}&body=${body}`;
-    setMailtoUrl(link);
+    setMailtoUrl(
+      `mailto:Aplusdigitalsolutions.tech@gmail.com?subject=${subject}&body=${body}`
+    );
     setSubmitted(true);
   };
 
   return (
-    <section className="bg-[#F3F1EA] border-t border-[#E4E1D7] py-10 sm:py-[46px] pb-14 sm:pb-[60px] relative z-30" id="contact">
+    <form id="contactForm" onSubmit={handleSubmit}>
+      <div className="form-grid">
+        <div className="form-field">
+          <label htmlFor="c-name">Your Name</label>
+          <input
+            id="c-name"
+            name="name"
+            type="text"
+            placeholder="Your full name"
+            autoComplete="name"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </div>
+        <div className="form-field">
+          <label htmlFor="c-email">Email Address</label>
+          <input
+            id="c-email"
+            name="email"
+            type="email"
+            placeholder="you@company.com"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+      </div>
+
+      <div className="form-field">
+        <label htmlFor="c-topic">What are you looking to do?</label>
+        <select
+          id="c-topic"
+          name="topic"
+          required
+          value={topic}
+          onChange={(e) => setTopic(e.target.value)}
+        >
+          <option value="" disabled>
+            Select an option
+          </option>
+          <option value="start-project">Start a Project</option>
+          <option value="co-build">Product / Technology Co-Build</option>
+          <option value="brand-design">Brand &amp; Design</option>
+          <option value="consulting">Consulting &amp; Product Advisory</option>
+          <option value="private-portfolio">Private Portfolio Access</option>
+          <option value="general">General Enquiry</option>
+        </select>
+      </div>
+
+      <div className="form-field">
+        <label htmlFor="c-msg">Tell us about your project</label>
+        <textarea
+          id="c-msg"
+          name="message"
+          rows={4}
+          placeholder="A few words about what you’re looking to build…"
+          required
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+        />
+      </div>
+
+      <button
+        type="submit"
+        className="btn-pill-dark"
+        style={{ width: "100%", justifyContent: "center" }}
+      >
+        Send Your Enquiry →
+      </button>
+
+      {submitted && (
+        <div className="form-success" id="c-success" role="status" aria-live="polite">
+          ✓ Ready to send!{" "}
+          <a
+            href={mailtoUrl}
+            style={{ color: "#091A14", fontWeight: 700, textDecoration: "underline" }}
+          >
+            Open in email app →
+          </a>{" "}
+          (Aplusdigitalsolutions.tech@gmail.com)
+        </div>
+      )}
+    </form>
+  );
+}
+
+export default function HomeContactBand() {
+  return (
+    <section className="conversation-band" id="contact">
       <div className="container-wide">
-        <div className="bg-[#091A14] text-[#FAF9F5] border border-[#1A3328] rounded-[18px] sm:rounded-[24px] p-4 sm:p-6 lg:p-[clamp(24px,3.8vw,42px)] shadow-[0_20px_50px_rgba(9,26,20,0.13)]">
-          <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-7 sm:gap-[34px] items-start min-w-0 reveal-up">
-            {/* Left Column */}
-            <div className="min-w-0 w-full">
-              <div className="inline-flex items-center gap-[7px] text-[10px] font-bold tracking-[1.8px] uppercase text-[#9FB0A8] mb-2">
+        <div className="conversation-card">
+          <div className="contact-grid">
+            <div className="contact-left">
+              <div className="eyebrow-dark" style={{ color: "#9BB0A8" }}>
                 <BrandLogo mode="light" variant="mark" className="h-3 w-auto" />
                 <span>Start a Conversation</span>
               </div>
-              <h2 className="font-display text-[clamp(22px,2.5vw,30px)] leading-[1.15] font-bold tracking-[-0.02em] text-[#FAF9F5] mb-2.5">
-                Bring the vision. We shape the brand and build.
-              </h2>
-              <p className="text-[13.5px] text-[#B7C5BF] max-w-[390px] mb-4 leading-[1.6]">
-                Whether you need a fresh brand identity, a custom site or portfolio, a software product, or an idea-stage partner, reach our leads directly.
+              <h2>Bring the vision. We shape the brand and build.</h2>
+              <p>
+                Tell us what you’re looking to build. Our team will take it from there.
               </p>
-              <div className="inline-flex items-center gap-2 text-[11.5px] text-[#DCE3E0] py-1.5 px-3 rounded-full bg-[rgba(250,249,245,0.06)] border border-[#1A3328] mb-4">
-                <span className="text-emerald-400">●</span>
+              <div className="response-promise">
+                <span>●</span>
                 <span>Direct response from our studio leads</span>
               </div>
 
-              <div className="border-t border-[#1A3328] pt-3.5 flex flex-col gap-2">
+              <div className="direct-channels">
                 <a
                   href="mailto:Aplusdigitalsolutions.tech@gmail.com"
-                  className="flex flex-col sm:flex-row justify-between items-start sm:items-center py-2.5 px-3.5 bg-[#0D241C] hover:bg-[#122E24] border border-[#1E3B30] hover:border-[#F3F1EA] rounded-[10px] text-[#FAF9F5] text-[13px] font-medium gap-1 sm:gap-2.5 min-h-[42px] transition-all"
+                  className="channel-row-dark"
                 >
-                  <strong className="break-all font-semibold">
-                    Aplusdigitalsolutions.tech@gmail.com
-                  </strong>
-                  <span className="text-[10px] uppercase tracking-[0.9px] text-[#9BB0A8] font-semibold whitespace-nowrap">
-                    Email Directly →
-                  </span>
+                  <strong>Aplusdigitalsolutions.tech@gmail.com</strong>
+                  <span>Email Directly →</span>
                 </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFormData((prev) => ({ ...prev, topic: "discovery" }));
-                    const el = document.getElementById("c-topic");
-                    if (el) el.focus();
-                  }}
-                  className="flex flex-col sm:flex-row justify-between items-start sm:items-center py-2.5 px-3.5 bg-[#0D241C] hover:bg-[#122E24] border border-[#1E3B30] hover:border-[#F3F1EA] rounded-[10px] text-[#FAF9F5] text-[13px] font-medium gap-1 sm:gap-2.5 min-h-[42px] transition-all cursor-pointer text-left w-full"
-                >
-                  <strong className="font-semibold">Book a 20-Min Discovery Call</strong>
-                  <span className="text-[10px] uppercase tracking-[0.9px] text-[#9BB0A8] font-semibold whitespace-nowrap">
-                    Scope & Fit →
-                  </span>
-                </button>
               </div>
             </div>
 
-            {/* Right Form */}
-            <div className="bg-[#FAF9F5] text-[#091A14] rounded-[16px] sm:rounded-[20px] p-4 sm:p-6 w-full min-w-0 shadow-sm">
-              <form onSubmit={handleSubmit} className="w-full min-w-0">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 min-w-0">
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <label htmlFor="c-name" className="text-[10.5px] font-semibold uppercase tracking-[0.8px] text-[#5C6A64]">
-                      Your Name
-                    </label>
-                    <input
-                      id="c-name"
-                      type="text"
-                      placeholder="Jane Doe"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full min-w-0 py-2.5 px-3.5 rounded-lg border border-[#D8D3C6] focus:border-[#091A14] focus:ring-1 focus:ring-[#091A14] bg-white text-[#091A14] text-[16px] sm:text-[13px] outline-none min-h-[40px] transition-colors"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <label htmlFor="c-email" className="text-[10.5px] font-semibold uppercase tracking-[0.8px] text-[#5C6A64]">
-                      Email Address
-                    </label>
-                    <input
-                      id="c-email"
-                      type="email"
-                      placeholder="jane@company.com"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full min-w-0 py-2.5 px-3.5 rounded-lg border border-[#D8D3C6] focus:border-[#091A14] focus:ring-1 focus:ring-[#091A14] bg-white text-[#091A14] text-[16px] sm:text-[13px] outline-none min-h-[40px] transition-colors"
-                    />
-                  </div>
-                </div>
-
-                {/* Quick-Select Intake Pathways (Farmily-style instant action) */}
-                <div className="mb-3.5">
-                  <span className="block text-[10px] font-mono uppercase tracking-[1.2px] text-[#7C8A84] mb-1.5 font-bold">
-                    SELECT PROJECT FOCUS:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {[
-                      { id: "branding", label: "Brand Identity" },
-                      { id: "design", label: "UI/UX & App" },
-                      { id: "web", label: "Custom Web" },
-                      { id: "wordpress", label: "WordPress" },
-                      { id: "discovery", label: "Discovery Call" },
-                    ].map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setFormData((prev) => ({ ...prev, topic: item.id }))}
-                        className={`text-[11px] font-mono py-1 px-2.5 rounded-md border transition-all cursor-pointer ${
-                          formData.topic === item.id
-                            ? "bg-[#091A14] text-[#FAF9F5] border-[#091A14] font-bold shadow-sm"
-                            : "bg-white text-[#5C6A64] border-[#D8D3C6] hover:border-[#091A14] hover:text-[#091A14]"
-                        }`}
-                      >
-                        ✦ {item.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 min-w-0">
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <label htmlFor="c-topic" className="text-[10.5px] font-semibold uppercase tracking-[0.8px] text-[#5C6A64]">
-                      How Can We Partner?
-                    </label>
-                    <select
-                      id="c-topic"
-                      value={formData.topic}
-                      onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
-                      className="w-full min-w-0 max-w-full py-2.5 px-3.5 rounded-lg border border-[#D8D3C6] focus:border-[#091A14] focus:ring-1 focus:ring-[#091A14] bg-white text-[#091A14] text-[16px] sm:text-[13px] outline-none min-h-[40px] transition-colors"
-                    >
-                      <option value="general">General Inquiry</option>
-                      <option value="partnership">Partner With Us / Co-Build Product</option>
-                      <option value="branding">Brand Strategy & Graphic Design</option>
-                      <option value="design">UI/UX & Product Design</option>
-                      <option value="web">Web Engineering (Company, Portfolio, Shop)</option>
-                      <option value="wordpress">WordPress Studio</option>
-                      <option value="software">Web App, Mobile App or SaaS</option>
-                      <option value="private">Request Access to Private Projects</option>
-                      <option value="discovery">Discovery Call / Consulting</option>
-                    </select>
-                  </div>
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <label htmlFor="c-timeline" className="text-[10.5px] font-semibold uppercase tracking-[0.8px] text-[#5C6A64]">
-                      Timeline
-                    </label>
-                    <select
-                      id="c-timeline"
-                      value={formData.timeline}
-                      onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                      className="w-full min-w-0 max-w-full py-2.5 px-3.5 rounded-lg border border-[#D8D3C6] focus:border-[#091A14] focus:ring-1 focus:ring-[#091A14] bg-white text-[#091A14] text-[16px] sm:text-[13px] outline-none min-h-[40px] transition-colors"
-                    >
-                      <option value="Exploring / Flexible">Exploring / Flexible</option>
-                      <option value="Within 2-4 Weeks">Within 2 to 4 Weeks</option>
-                      <option value="1-2 Months">1 to 2 Months</option>
-                      <option value="Immediate Kickoff">Immediate Kickoff</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1 mb-4 min-w-0">
-                  <label htmlFor="c-msg" className="text-[10.5px] font-semibold uppercase tracking-[0.8px] text-[#5C6A64]">
-                    Project Vision & Goals
-                  </label>
-                  <textarea
-                    id="c-msg"
-                    rows={3}
-                    placeholder="Tell us about your idea, product, or brand goals..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full min-w-0 py-2.5 px-3.5 rounded-lg border border-[#D8D3C6] focus:border-[#091A14] focus:ring-1 focus:ring-[#091A14] bg-white text-[#091A14] text-[16px] sm:text-[13px] outline-none transition-colors resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="btn-pill-dark w-full justify-center text-center cursor-pointer min-h-[42px]"
-                >
-                  Bring Your Vision to Life →
-                </button>
-
-                {submitted && (
-                  <div className="mt-3 p-3 rounded-lg bg-[#E2EAE5] text-[#091A14] text-[12.5px] font-medium border border-[#C5D7CE]">
-                    ✓ Ready to send!{" "}
-                    <a
-                      href={mailtoUrl}
-                      className="text-[#091A14] font-bold underline"
-                    >
-                      Open in email app →
-                    </a>{" "}
-                    (Aplusdigitalsolutions.tech@gmail.com)
-                  </div>
-                )}
-              </form>
+            <div className="contact-form-card">
+              <Suspense fallback={null}>
+                <ContactFormInner />
+              </Suspense>
             </div>
           </div>
         </div>
@@ -234,4 +211,3 @@ export default function HomeContactBand() {
     </section>
   );
 }
-

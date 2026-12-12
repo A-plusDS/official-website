@@ -1,210 +1,171 @@
-import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import BrandLogo from "@/components/BrandLogo";
+import "./case-study.css";
 
-export const metadata = {
-  title: "The Bold Reviews | Case Study | A+ Digital Solutions",
-  description:
-    "Independent editorial publishing platform structured around crisp consumer buying guides, wellness articles, and everyday product comparisons.",
+export const metadata: Metadata = {
+  title: 'The Bold Reviews | Case Study',
+  description: 'Case study: Custom WordPress editorial publishing platform designed and engineered for independent consumer review site The Bold Reviews.',
+  alternates: {
+    canonical: "/portfolio/the-bold-reviews",
+  },
+  openGraph: {
+    title: 'The Bold Reviews | Case Study | A+ Digital Solutions',
+    description: 'Case study: Custom WordPress editorial publishing platform designed and engineered for independent consumer review site The Bold Reviews.',
+    url: "/portfolio/the-bold-reviews",
+  },
 };
 
-export default function TheBoldReviewsCaseStudy() {
+export default function PortfolioCaseStudyPage() {
   return (
-    <main className="min-h-screen bg-white text-[#0B1623] font-sans">
-      {/* Studio Topbar */}
-      <div className="bg-[#091A14] text-[#FAF9F5] py-3.5 px-6 sm:px-12 flex justify-between items-center text-xs sm:text-[13px] border-b border-[rgba(250,249,245,0.12)]">
-        <Link href="/#case-studies" className="inline-flex items-center gap-2.5 font-medium hover:text-[#F3F1EA]">
-          <BrandLogo mode="light" variant="mark" className="h-4 w-auto" />
-          <span>← Back to A+ Selected Work</span>
-        </Link>
-        <span className="text-[11px] tracking-[1.4px] uppercase text-[#9FB0A8]">
-          Web & Software · Editorial Publishing
-        </span>
-      </div>
+    <div className="portfolio-the-bold-reviews">
 
-      <div className="max-w-[1100px] mx-auto px-5 sm:px-9">
-        {/* Hero */}
-        <section className="py-12 sm:py-16 border-b border-[#E4E1D7]">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-10 items-center">
-            <div>
-              <div className="flex items-center gap-3 mb-3.5 flex-wrap">
-                <span className="text-[11px] font-bold tracking-[1.8px] uppercase text-[#B91C1C]">
-                  Web & Software · Editorial Publishing
-                </span>
-                <span className="text-[10px] font-bold tracking-[1px] uppercase py-1 px-2.5 rounded-full bg-[#FEF2F2] text-[#B91C1C]">
-                  Live Website
-                </span>
-              </div>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] leading-[1.12] mb-3.5 text-[#0B1623]">
-                The Bold Reviews
-              </h1>
-              <p className="text-[15px] text-[#5C6A64] max-w-[500px] mb-6 leading-relaxed">
-                Independent editorial publishing platform structured around crisp consumer buying guides, wellness articles, and everyday product comparisons.
-              </p>
-              <div className="flex gap-3 flex-wrap">
-                <a
-                  href="https://theboldreviews.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#B91C1C] text-white py-2.5 px-7 rounded-full text-[13px] font-bold transition-transform hover:-translate-y-0.5"
-                >
-                  Visit Live Website ↗
-                </a>
-                <Link
-                  href="/contact?topic=wordpress"
-                  className="border border-[#E4E1D7] hover:border-[#B91C1C] text-[#0B1623] py-2.5 px-5 rounded-full text-[13px] font-semibold transition-colors"
-                >
-                  Build Something Similar →
-                </Link>
-              </div>
-            </div>
 
-            {/* Stage Mockup */}
-            <div className="bg-white rounded-[18px] min-h-[240px] p-8 flex flex-col items-center justify-center text-center border border-[#E4E1D7] shadow-sm">
-              <Image
-                src="/assets/clients/the_bold_reviews/tbr_logo_official.jpg"
-                alt="The Bold Reviews Official Logo"
-                width={250}
-                height={155}
-                className="max-w-[250px] max-h-[155px] object-contain"
-              />
-            </div>
+  <div className="studio-topbar">
+    <div className="topbar-left">
+      <Link href="/case-studies">
+        <svg viewBox="0 0 100 84" style={{height: '20px', width: 'auto', display: 'block'}}>
+        <path d="M 10 76 L 42 8 L 74 76" fill="none" stroke="#FAF9F5" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round"/>
+        <line x1="24" y1="48" x2="92" y2="48" stroke="#FAF9F5" strokeWidth="3.8" strokeLinecap="round"/>
+        <line x1="78" y1="34" x2="78" y2="62" stroke="#FAF9F5" strokeWidth="3.8" strokeLinecap="round"/>
+      </svg>
+        <span>← Back to Selected Work</span>
+      </Link>
+      <Link href="/" className="topbar-home">Home</Link>
+    </div>
+    <span style={{fontSize: '11px', letterSpacing: '1.4px', textTransform: 'uppercase', color: '#9FB0A8'}}>Web &amp; Software · WordPress Publishing</span>
+  </div>
+
+  <div className="container">
+    <section className="hero-band">
+      <div className="hero-grid">
+        <div>
+          <div className="kicker-row">
+            <span className="kicker">Web &amp; Software · Editorial Publishing</span>
+            <span className="status-tag">Live Website</span>
           </div>
-        </section>
-
-        {/* Info Cards */}
-        <section className="py-14 sm:py-16 border-b border-[#E4E1D7]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            <div className="bg-[#FAF9F5] border border-[#E4E1D7] rounded-2xl p-7 sm:p-9">
-              <small className="block text-[11px] font-bold tracking-[1.8px] uppercase text-[#B91C1C] mb-2.5">
-                01 / About The Bold Reviews
-              </small>
-              <h2 className="font-display text-xl sm:text-2xl font-bold mb-3.5 text-[#0B1623]">
-                The Client & Mission
-              </h2>
-              <p className="text-[15px] text-[#5C6A64] leading-relaxed">
-                The Bold Reviews is an independent consumer-focused review publication covering practical product guides and honest analysis across Fashion, Health & Wellness, Home & Living, and Kitchen & Dining.
-              </p>
-            </div>
-            <div className="bg-[#FAF9F5] border border-[#E4E1D7] rounded-2xl p-7 sm:p-9">
-              <small className="block text-[11px] font-bold tracking-[1.8px] uppercase text-[#B91C1C] mb-2.5">
-                02 / Project Scope
-              </small>
-              <h2 className="font-display text-xl sm:text-2xl font-bold mb-3.5 text-[#0B1623]">
-                What We Worked On
-              </h2>
-              <p className="text-[15px] text-[#5C6A64] leading-relaxed">
-                Delivered a fast, readable WordPress publishing platform tailored for editorial clarity, combining curated plugins, clean category layouts, readable long-form formatting, and reliable site maintenance.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Deliverables */}
-        <section className="py-14 sm:py-16">
-          <div className="flex justify-between items-baseline flex-wrap gap-3 mb-8">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B1623]">
-              What We Delivered
-            </h2>
-            <span className="text-xs text-[#5C6A64] uppercase tracking-[1.2px]">
-              End-to-End Execution
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#FAF9F5] border border-[#E4E1D7] rounded-xl p-7 flex flex-col gap-3">
-              <strong className="font-display text-[13px] text-[#B91C1C]">01</strong>
-              <div>
-                <h4 className="font-display text-lg font-bold mb-1.5 text-[#0B1623]">
-                  Editorial Publishing Setup
-                </h4>
-                <p className="text-[13.5px] text-[#5C6A64] leading-relaxed">
-                  Structured CMS theme and curated plugin setup tuned for fast publishing and clarity.
-                </p>
-              </div>
-            </div>
-            <div className="bg-[#FAF9F5] border border-[#E4E1D7] rounded-xl p-7 flex flex-col gap-3">
-              <strong className="font-display text-[13px] text-[#B91C1C]">02</strong>
-              <div>
-                <h4 className="font-display text-lg font-bold mb-1.5 text-[#0B1623]">
-                  Category & Content Layout
-                </h4>
-                <p className="text-[13.5px] text-[#5C6A64] leading-relaxed">
-                  Clean section browsing across Fashion, Wellness, Home & Living, and Kitchen.
-                </p>
-              </div>
-            </div>
-            <div className="bg-[#FAF9F5] border border-[#E4E1D7] rounded-xl p-7 flex flex-col gap-3">
-              <strong className="font-display text-[13px] text-[#B91C1C]">03</strong>
-              <div>
-                <h4 className="font-display text-lg font-bold mb-1.5 text-[#0B1623]">
-                  Ongoing Maintenance & Support
-                </h4>
-                <p className="text-[13.5px] text-[#5C6A64] leading-relaxed">
-                  Readable typography hierarchy backed by dependable performance monitoring and care.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex gap-2.5 flex-wrap mt-7">
-            <span className="text-xs font-semibold py-1.5 px-3.5 rounded-full bg-[#FAF9F5] border border-[#E4E1D7] text-[#0B1623]">
-              Web & Software
-            </span>
-            <span className="text-xs font-semibold py-1.5 px-3.5 rounded-full bg-[#FAF9F5] border border-[#E4E1D7] text-[#0B1623]">
-              WordPress Publishing
-            </span>
-            <span className="text-xs font-semibold py-1.5 px-3.5 rounded-full bg-[#FAF9F5] border border-[#E4E1D7] text-[#0B1623]">
-              Curated Plugins
-            </span>
-            <span className="text-xs font-semibold py-1.5 px-3.5 rounded-full bg-[#FAF9F5] border border-[#E4E1D7] text-[#0B1623]">
-              Ongoing Care
-            </span>
-          </div>
-        </section>
-      </div>
-
-      {/* Case CTA Footer */}
-      <footer className="bg-[#091A14] text-[#FAF9F5] py-14 sm:py-20 px-6 sm:px-10 text-center font-sans border-t border-[#E4E1D7]">
-        <div className="max-w-[680px] mx-auto">
-          <h2 className="font-display text-2xl sm:text-3xl leading-[1.2] mb-3 text-[#FAF9F5]">
-            Looking for a custom website or WordPress build?
-          </h2>
-          <p className="text-[#A7B7B0] text-[15px] mb-7 leading-relaxed">
-            Tell us about your website, app, or platform goals and let&apos;s map out the build.
-          </p>
-          <div className="flex justify-center items-center gap-4 flex-wrap">
-            <Link
-              href="/contact?topic=wordpress"
-              className="bg-[#FAF9F5] text-[#091A14] py-3.5 px-7 rounded-full font-semibold text-[13.5px] hover:bg-[#F3F1EA] transition-colors"
-            >
-              Start a Project / Message Us →
-            </Link>
-            <a
-              href="mailto:Aplusdigitalsolutions.tech@gmail.com"
-              className="text-[#FAF9F5] border border-[rgba(250,249,245,0.35)] hover:border-[#FAF9F5] py-3 px-6 rounded-full font-medium text-[13.5px] transition-colors"
-            >
-              Aplusdigitalsolutions.tech@gmail.com
-            </a>
-          </div>
-          <div className="mt-7 flex justify-center gap-5 flex-wrap">
-            <Link
-              href="/#case-studies"
-              className="text-[#7C8A84] hover:text-[#FAF9F5] text-[13px] border-b border-[rgba(124,138,132,0.4)] pb-0.5 transition-colors"
-            >
-              ← Back to Home
-            </Link>
-            <Link
-              href="/case-studies"
-              className="text-[#7C8A84] hover:text-[#FAF9F5] text-[13px] border-b border-[rgba(124,138,132,0.4)] pb-0.5 transition-colors"
-            >
-              All Case Studies ↗
-            </Link>
+          <h1>The Bold Reviews</h1>
+          <p className="hero-sub">Independent editorial publishing platform structured around crisp consumer buying guides, wellness articles, and everyday product comparisons.</p>
+          <div className="hero-actions">
+            <a href="https://theboldreviews.com/" target="_blank" rel="noopener" className="btn-brand">Visit Live Website ↗</a>
+            <Link href="/contact?topic=wordpress-studio" className="btn-outline">Build Something Similar →</Link>
           </div>
         </div>
-      </footer>
-    </main>
+
+        <div className="brand-logo-stage">
+          <img src="/assets/clients/the_bold_reviews/tbr_logo_official.jpg" alt="The Bold Reviews Official Logo" style={{maxWidth: '250px', maxHeight: '155px', objectFit: 'contain', display: 'block'}} />
+        </div>
+      </div>
+
+      <div className="meta-strip">
+        <div className="meta-cell"><small>Client</small><strong>The Bold Reviews</strong></div>
+        <div className="meta-cell"><small>Industry</small><strong>Consumer Media &amp; Reviews</strong></div>
+        <div className="meta-cell"><small>Services</small><strong>WordPress Studio, Editorial UX &amp; Care</strong></div>
+        <div className="meta-cell"><small>Status</small><strong>Live Publication</strong></div>
+      </div>
+    </section>
+
+    <section className="section">
+      <div className="two-col">
+        <div className="info-card">
+          <small>01 / The Challenge</small>
+          <h2>Clarity and editorial authority across multi-category reviews.</h2>
+          <p>Consumer review sites often suffer from cluttered ad-heavy layouts that erode reader trust. The Bold Reviews needed a crisp, high-contrast publication spanning Fashion, Health &amp; Wellness, Home &amp; Living, and Kitchen &amp; Dining where long-form guides remain easy to scan.</p>
+        </div>
+        <div className="info-card">
+          <small>02 / Proposed Solution</small>
+          <h2>A disciplined WordPress publishing architecture.</h2>
+          <p>We delivered a fast, readable WordPress platform combining a curated plugin stack, structured category templates, clear article hierarchy, and ongoing maintenance so the editorial team can publish consistently without technical friction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section className="section">
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '12px'}}>
+        <h2 style={{fontFamily: 'var(--font-sora), sans-serif', fontSize: '30px'}}>Published Interface &amp; Reader Experience</h2>
+        <span style={{fontSize: '12px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1.2px'}}>03 / Real Published Article &amp; Mobile Reader</span>
+      </div>
+      <div className="showcase-grid">
+        <div className="device-frame">
+          <div className="device-bar">
+            <div className="device-dots"><span></span><span></span><span></span></div>
+            <span>theboldreviews.com/rovay-review-dont-spend-a-dime-till-youve-read-this/</span>
+            <span style={{color: '#B91C1C', fontWeight: '600'}}>Live Article</span>
+          </div>
+          <div style={{padding: '22px 26px 26px', flex: '1', display: 'flex', flexDirection: 'column', gap: '18px'}}>
+            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '2px solid #B91C1C', paddingBottom: '12px', flexWrap: 'wrap', gap: '10px'}}>
+              <img src="/assets/clients/the_bold_reviews/tbr_logo_official.jpg" alt="The Bold Reviews masthead" style={{height: '28px', width: 'auto', display: 'block'}} />
+              <div style={{display: 'flex', gap: '12px', fontSize: '10.5px', fontWeight: '600', color: '#4B5563', textTransform: 'uppercase', letterSpacing: '0.6px'}}>
+                <span>Fashion</span><span>Wellness</span><span>Home &amp; Living</span><span>Kitchen</span>
+              </div>
+            </div>
+            <div style={{display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: '20px', alignItems: 'center', flex: '1'}}>
+              <div>
+                <span style={{display: 'inline-block', fontSize: '9.5px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1.2px', color: '#B91C1C', background: '#FEF2F2', padding: '3px 9px', borderRadius: '4px', marginBottom: '10px'}}>Consumer Review</span>
+                <h3 style={{fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: '24px', lineHeight: '1.2', color: '#0B1623', marginBottom: '10px'}}>Rovay Review: Don’t Spend A Dime till you’ve read this</h3>
+                <p style={{fontSize: '12.5px', color: '#4B5563', lineHeight: '1.6', marginBottom: '14px'}}>Structured editorial article layout designed for straightforward buyer research, scannable subheadings, and distraction-free reading.</p>
+                <a href="https://www.theboldreviews.com/rovay-review-dont-spend-a-dime-till-youve-read-this/" target="_blank" rel="noopener" style={{display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: '700', color: '#B91C1C', textDecoration: 'none'}}>Read Published Article ↗</a>
+              </div>
+              <div style={{borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border)', height: '220px'}}>
+                <img src="/assets/clients/the_bold_reviews/tbr_rovay_review.jpg" alt="Rovay Review official featured image on The Bold Reviews" style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} />
+              </div>
+            </div>
+          </div>
+          <div className="device-caption"><span>Desktop Editorial Layout</span><span>WordPress CMS</span></div>
+        </div>
+
+        <div className="device-frame">
+          <div className="device-bar">
+            <div className="device-dots"><span></span><span></span></div>
+            <span>Mobile Reader</span>
+            <span style={{color: '#B91C1C', fontWeight: '600'}}>390px</span>
+          </div>
+          <div style={{padding: '16px 18px', flex: '1', display: 'flex', flexDirection: 'column', gap: '12px'}}>
+            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1.5px solid #B91C1C', paddingBottom: '8px'}}>
+              <img src="/assets/clients/the_bold_reviews/tbr_logo_official.jpg" alt="The Bold Reviews" style={{height: '20px', width: 'auto', display: 'block'}} />
+              <span style={{fontSize: '9px', fontWeight: '700', color: '#4B5563', textTransform: 'uppercase'}}>Menu</span>
+            </div>
+            <div style={{borderRadius: '8px', overflow: 'hidden', height: '130px', border: '1px solid var(--border)'}}>
+              <img src="/assets/clients/the_bold_reviews/tbr_rovay_review.jpg" alt="Rovay Review mobile thumbnail" style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} />
+            </div>
+            <div style={{fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: '16px', lineHeight: '1.25', fontWeight: '700', color: '#0B1623'}}>Rovay Review: Don’t Spend A Dime till you’ve read this</div>
+            <p style={{fontSize: '11.5px', color: '#4B5563', lineHeight: '1.55'}}>Clean vertical typography and fast image loading tailored for mobile search readers.</p>
+          </div>
+          <div className="device-caption"><span>Mobile Article View</span><span>Responsive</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section className="section" style={{borderBottom: 'none'}}>
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '12px'}}>
+        <h2 style={{fontFamily: 'var(--font-sora), sans-serif', fontSize: '30px'}}>Product Experience &amp; Key Features</h2>
+        <span style={{fontSize: '12px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1.2px'}}>04 / End-to-End Execution</span>
+      </div>
+      <div className="deliv-grid">
+        <div className="deliv-item"><strong>01</strong><div><h4>Editorial Publishing Setup</h4><p>Structured CMS theme and curated plugin setup tuned for fast publishing and clarity.</p></div></div><div className="deliv-item"><strong>02</strong><div><h4>Category & Content Layout</h4><p>Clean section browsing across Fashion, Wellness, Home & Living, and Kitchen.</p></div></div><div className="deliv-item"><strong>03</strong><div><h4>Ongoing Maintenance & Support</h4><p>Readable typography hierarchy backed by dependable performance monitoring and care.</p></div></div>
+      </div>
+      <div className="h-pills">
+        <span className="h-pill">Web & Software</span><span className="h-pill">WordPress Publishing</span><span className="h-pill">Curated Plugins</span><span className="h-pill">Ongoing Care</span>
+      </div>
+    </section>
+  </div>
+
+  
+  <footer className="case-cta-footer">
+    <div style={{maxWidth: '680px', margin: '0 auto'}}>
+      <h2 style={{fontFamily: 'var(--font-sora), sans-serif', fontSize: '30px', lineHeight: '1.2', marginBottom: '12px', color: '#FAF9F5'}}>Looking for a custom website or WordPress build?</h2>
+      <p style={{color: '#A7B7B0', fontSize: '15px', marginBottom: '28px'}}>Tell us about your publication, website, or CMS goals and let’s map out the build.</p>
+      <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', flexWrap: 'wrap'}}>
+        <Link href="/contact?topic=wordpress-studio" style={{background: '#FAF9F5', color: '#091A14', padding: '13px 28px', borderRadius: '100px', textDecoration: 'none', fontWeight: '600', fontSize: '13.5px'}}>Start a Project →</Link>
+        <a href="mailto:Aplusdigitalsolutions.tech@gmail.com" style={{color: '#FAF9F5', border: '1px solid rgba(250,249,245,0.35)', padding: '12px 24px', borderRadius: '100px', textDecoration: 'none', fontWeight: '500', fontSize: '13.5px'}}>Email Us</a>
+      </div>
+      <div style={{marginTop: '26px', display: 'flex', justifyContent: 'center', gap: '22px', flexWrap: 'wrap'}}>
+        <Link href="/case-studies" style={{color: '#B7C5BF', fontSize: '13px', textDecoration: 'none', borderBottom: '1px solid rgba(183,197,191,0.4)', paddingBottom: '2px'}}>← Back to Selected Work</Link>
+        <Link href="/" style={{color: '#7C8A84', fontSize: '13px', textDecoration: 'none', borderBottom: '1px solid rgba(124,138,132,0.4)', paddingBottom: '2px'}}>Home</Link>
+      </div>
+    </div>
+  </footer>
+    
+
+    </div>
   );
 }
-

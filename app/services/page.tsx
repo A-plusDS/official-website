@@ -1,245 +1,615 @@
-import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SubpageReturn from "@/components/SubpageReturn";
+import ServiceRevealObserver from "@/components/ServiceRevealObserver";
+import "./services.css";
 
 export const metadata: Metadata = {
-  title: "Services & Studio Capabilities",
+  title: "Services",
   description:
-    "Explore our six studio disciplines: Brand Strategy & Graphic Craft, UI/UX & Design Systems, Web Engineering, Tailored WordPress Studio, Custom Software & Apps, and QA Systems.",
+    "Explore A+ Digital Solutions' six connected capabilities: Brand Strategy & Graphic Design, UI/UX & Product Design, Web Engineering, Dedicated WordPress Studio, Web & Mobile SaaS, and Digital Consulting & QA.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Services & Studio Capabilities | A+ Digital Solutions",
+    title: "Services | A+ Digital Solutions",
     description:
-      "From brand strategy and graphic craft to websites, apps, and QA. Organized cleanly across six specialized capabilities for ambitious teams.",
+      "One connected partner, from brand clarity to shipped software. Explore our six integrated capabilities.",
     url: "/services",
   },
 };
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-[#091A14]">
+    <div id="top" className="services-page">
       <Header />
+      <ServiceRevealObserver />
 
-      {/* Subpage Hero */}
-      <section className="subpage-hero reveal-up">
+      {/* SECTION A: SERVICES INTRODUCTION */}
+      <section className="services-hero">
         <div className="container-wide">
           <SubpageReturn theme="dark" />
 
-          <div className="eyebrow-dark" style={{ color: "#9BB0A8" }}>
-            <svg
-              viewBox="0 0 100 84"
-              style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
-            >
-              <path
-                d="M 10 76 L 42 8 L 74 76"
-                fill="none"
-                stroke="#FAF9F5"
-                strokeWidth="3.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <line x1="24" y1="48" x2="92" y2="48" stroke="#FAF9F5" strokeWidth="3.8" strokeLinecap="round" />
-              <line x1="78" y1="34" x2="78" y2="62" stroke="#FAF9F5" strokeWidth="3.8" strokeLinecap="round" />
-            </svg>
-            <span>Capabilities &amp; Services</span>
-          </div>
-          <h1>From brand strategy and graphic craft to websites, apps, and QA.</h1>
-          <p>
-            Organized cleanly across six specialized capabilities so ambitious businesses and organizations can partner with one coherent team from day one.
-          </p>
+          <div className="services-hero-grid">
+            <div className="services-hero-copy">
+              <div className="eyebrow-dark" style={{ color: "#9BB0A8" }}>
+                <svg
+                  viewBox="0 0 100 84"
+                  style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 10 76 L 42 8 L 74 76"
+                    fill="none"
+                    stroke="#FAF9F5"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <line
+                    x1="24"
+                    y1="48"
+                    x2="92"
+                    y2="48"
+                    stroke="#FAF9F5"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1="78"
+                    y1="34"
+                    x2="78"
+                    y2="62"
+                    stroke="#FAF9F5"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>Capabilities &amp; Services</span>
+              </div>
+              <h1>
+                One connected partner, from <em>brand clarity</em> to shipped software.
+              </h1>
+              <p className="services-hero-lead">
+                Six integrated disciplines spanning strategy, design, engineering, quality assurance, and ongoing care.
+              </p>
+              <div className="services-jump-row" aria-label="Jump to capability">
+                <a href="#branding" className="services-jump-pill">
+                  01 Brand &amp; Graphic
+                </a>
+                <a href="#design" className="services-jump-pill">
+                  02 UI/UX Design
+                </a>
+                <a href="#web" className="services-jump-pill">
+                  03 Web Engineering
+                </a>
+                <a href="#wordpress" className="services-jump-pill">
+                  04 WordPress Studio
+                </a>
+                <a href="#software" className="services-jump-pill">
+                  05 Apps &amp; SaaS
+                </a>
+                <a href="#qa" className="services-jump-pill">
+                  06 Consulting &amp; QA
+                </a>
+              </div>
+            </div>
 
-          {/* Jump Links */}
-          <div className="subpage-jump-row">
-            <a href="#branding" className="jump-pill">01 Brand &amp; Graphic Design</a>
-            <a href="#design" className="jump-pill">02 UI/UX Design</a>
-            <a href="#web" className="jump-pill">03 Web Engineering</a>
-            <a href="#wordpress" className="jump-pill">04 WordPress Studio</a>
-            <a href="#software" className="jump-pill">05 Apps &amp; SaaS</a>
-            <a href="#qa" className="jump-pill">06 Consulting &amp; QA</a>
+            <div
+              className="services-hero-mosaic"
+              aria-label="Overview of A+ Digital Solutions capabilities"
+            >
+              <a
+                href="#branding"
+                className="hero-mosaic-tile"
+                aria-label="Brand and Graphic Design"
+              >
+                <img
+                  src="/assets/services/cap_01_brand.jpg"
+                  alt="Dimensional A+ brand identity book, logo construction grid, colour swatches, and typography specimens"
+                />
+                <span className="hero-mosaic-label">Brand &amp; Graphic</span>
+              </a>
+              <a
+                href="#design"
+                className="hero-mosaic-tile"
+                aria-label="UI/UX Design"
+              >
+                <img
+                  src="/assets/services/cap_02_uiux.jpg"
+                  alt="Layered product design system with wireframes, mobile interfaces, and modular UI components"
+                />
+                <span className="hero-mosaic-label">UI/UX Design</span>
+              </a>
+              <a
+                href="#web"
+                className="hero-mosaic-tile"
+                aria-label="Web Engineering"
+              >
+                <img
+                  src="/assets/services/cap_03_web.jpg"
+                  alt="Dimensional web architecture illustration with responsive desktop, tablet, and mobile browser layers"
+                />
+                <span className="hero-mosaic-label">Web Engineering</span>
+              </a>
+              <a
+                href="#wordpress"
+                className="hero-mosaic-tile"
+                aria-label="WordPress Studio"
+              >
+                <img
+                  src="/assets/services/cap_04_wordpress.jpg"
+                  alt="Editorial publishing system with modular content blocks and structured page grids"
+                />
+                <span className="hero-mosaic-label">WordPress Studio</span>
+              </a>
+              <a
+                href="#software"
+                className="hero-mosaic-tile"
+                aria-label="Apps and SaaS"
+              >
+                <img
+                  src="/assets/services/cap_05_apps.jpg"
+                  alt="Connected digital product ecosystem featuring SaaS dashboard, mobile app, and database modules"
+                />
+                <span className="hero-mosaic-label">Apps &amp; SaaS</span>
+              </a>
+              <a
+                href="#qa"
+                className="hero-mosaic-tile"
+                aria-label="Consulting and QA"
+              >
+                <img
+                  src="/assets/services/cap_06_consulting.jpg"
+                  alt="Structured delivery framework showing roadmap milestones and cross-device QA checkpoints"
+                />
+                <span className="hero-mosaic-label">Consulting &amp; QA</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Services List Sheet - Overlapping Sheet Alabaster */}
-      <section className="sheet-alabaster">
+      {/* SECTION B: SIX VISUAL SERVICE SECTIONS */}
+      <section className="services-showcase-sheet" aria-label="Core Capabilities">
         <div className="container-wide">
-          <div className="service-detail-list">
-            {/* 01 Branding */}
-            <article id="branding" className="service-detail-card reveal-up">
-              <div>
-                <small>01 · Strategy, Brand Identity &amp; Graphic Design</small>
-                <h2>Brand Identity, Strategy &amp; Graphic Design</h2>
-                <p>
-                  We structure graphic design right alongside brand strategy so your visual voice stays consistent everywhere. From positioning and naming to guidelines books, campaign artwork, and social kits.
+          {/* 01. BRAND STRATEGY & GRAPHIC DESIGN */}
+          <article className="service-row reveal-row" id="branding">
+            <div className="service-row-grid">
+              <div className="service-copy-col">
+                <div className="service-index-tag">
+                  <span className="service-index-num">01</span>
+                  <span>/ Brand &amp; Identity</span>
+                </div>
+                <h2>Brand Strategy &amp; Graphic Design</h2>
+                <p className="service-desc">
+                  Cohesive identity systems, packaging, typography, and guidelines designed so your brand carries unmistakable presence across physical goods and digital touchpoints.
                 </p>
-                <Link href="/contact?topic=branding" className="btn-pill-dark">
-                  Bring Your Vision to Life →
-                </Link>
+                <div className="service-scope-tags">
+                  <span className="scope-tag">Positioning &amp; Naming</span>
+                  <span className="scope-tag">Logo &amp; Identity Systems</span>
+                  <span className="scope-tag">Packaging Design</span>
+                  <span className="scope-tag">Guidelines &amp; Collateral</span>
+                </div>
+                <div className="service-actions">
+                  <Link
+                    href="/contact?topic=brand-graphic-design"
+                    className="service-link-primary"
+                  >
+                    <span>Discuss a Brand Project</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                  <Link href="/portfolio/the-last-page" className="service-link-subtle">
+                    <span>Explore Identity Work</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </Link>
+                </div>
               </div>
-              <div className="deliverable-grid">
-                <div className="deliverable-box">Brand Positioning &amp; Naming</div>
-                <div className="deliverable-box">Logo &amp; Identity Systems</div>
-                <div className="deliverable-box">Graphic Design &amp; Collateral</div>
-                <div className="deliverable-box">Social Templates &amp; Decks</div>
-              </div>
-            </article>
 
-            {/* 02 UI/UX Design (card-pine) */}
-            <article id="design" className="service-detail-card card-pine reveal-up">
-              <div>
-                <small>02 · UI/UX &amp; Digital Product Design</small>
+              <div className="service-visual-col">
+                <div className="svc-stage">
+                  <div className="svc-visual-frame">
+                    <img
+                      src="/assets/services/cap_01_brand.jpg"
+                      alt="A+ dimensional brand identity composition with logo construction grid, typography specimens, colour swatches, and linen stationery"
+                      className="svc-visual-img"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="svc-stage-caption">
+                    <span>
+                      <strong>Logo, Typography &amp; Guidelines</strong>
+                    </span>
+                    <span className="svc-stage-badge">Identity Systems</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* 02. UI/UX & PRODUCT DESIGN */}
+          <article className="service-row is-reversed reveal-row" id="design">
+            <div className="service-row-grid">
+              <div className="service-copy-col">
+                <div className="service-index-tag">
+                  <span className="service-index-num">02</span>
+                  <span>/ Interface &amp; Experience</span>
+                </div>
                 <h2>UI/UX &amp; Product Design</h2>
-                <p>
-                  Responsive Figma component libraries and interactive prototypes built for clarity, usability, and smooth developer handoff across desktop and mobile products.
+                <p className="service-desc">
+                  Intuitive user flows, responsive Figma component libraries, and interactive prototypes built for clarity, visual refinement, and clean developer handoff.
                 </p>
-                <Link href="/contact?topic=design" className="btn-pill-light">
-                  Bring Your Vision to Life →
-                </Link>
+                <div className="service-scope-tags">
+                  <span className="scope-tag">User Flows &amp; Architecture</span>
+                  <span className="scope-tag">Figma Design Systems</span>
+                  <span className="scope-tag">Interactive Prototypes</span>
+                  <span className="scope-tag">Interface Audits</span>
+                </div>
+                <div className="service-actions">
+                  <Link
+                    href="/contact?topic=ui-ux-design"
+                    className="service-link-primary"
+                  >
+                    <span>Discuss UI/UX Design</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                  <Link href="/case-studies" className="service-link-subtle">
+                    <span>View Case Studies</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </Link>
+                </div>
               </div>
-              <div className="deliverable-grid">
-                <div className="deliverable-box">UX Research &amp; User Flows</div>
-                <div className="deliverable-box">Figma Component Libraries</div>
-                <div className="deliverable-box">Interactive Prototypes</div>
-                <div className="deliverable-box">Interface Design Audits</div>
-              </div>
-            </article>
 
-            {/* 03 Web Engineering */}
-            <article id="web" className="service-detail-card reveal-up">
-              <div>
-                <small>03 · Web Engineering</small>
-                <h2>Custom Websites Across Every Format</h2>
-                <p>
-                  We engineer tailored websites beyond corporate pages: personal sites, founder portfolios, editorial hubs, landing pages, and custom e-commerce storefronts shaped cleanly around your brief.
+              <div className="service-visual-col">
+                <div className="svc-stage">
+                  <div className="svc-visual-frame is-dark">
+                    <img
+                      src="/assets/services/cap_02_uiux.jpg"
+                      alt="Layered product design system featuring wireframes, mobile screens, component library, and interactive UI flows"
+                      className="svc-visual-img"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="svc-stage-caption">
+                    <span>
+                      <strong>Wireframes, Components &amp; Prototypes</strong>
+                    </span>
+                    <span className="svc-stage-badge">Product Interfaces</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* 03. WEB ENGINEERING */}
+          <article className="service-row reveal-row" id="web">
+            <div className="service-row-grid">
+              <div className="service-copy-col">
+                <div className="service-index-tag">
+                  <span className="service-index-num">03</span>
+                  <span>/ Custom Web</span>
+                </div>
+                <h2>Web Engineering</h2>
+                <p className="service-desc">
+                  Tailored, high-craft websites engineered for speed and clarity, across brand flagships, e-commerce storefronts, editorial hubs, and custom portfolios.
                 </p>
-                <Link href="/contact?topic=web" className="btn-pill-dark">
-                  Bring Your Vision to Life →
-                </Link>
+                <div className="service-scope-tags">
+                  <span className="scope-tag">Brand &amp; Company Sites</span>
+                  <span className="scope-tag">E-Commerce Storefronts</span>
+                  <span className="scope-tag">Responsive Engineering</span>
+                  <span className="scope-tag">Speed &amp; SEO Foundations</span>
+                </div>
+                <div className="service-actions">
+                  <Link
+                    href="/contact?topic=website-development"
+                    className="service-link-primary"
+                  >
+                    <span>Discuss a Website Build</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                  <Link href="/portfolio/breed-perfumes" className="service-link-subtle">
+                    <span>Explore Web Work</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </Link>
+                </div>
               </div>
-              <div className="deliverable-grid">
-                <div className="deliverable-box">Business &amp; Brand Websites</div>
-                <div className="deliverable-box">Personal &amp; Portfolio Sites</div>
-                <div className="deliverable-box">Online Storefronts</div>
-                <div className="deliverable-box">Speed &amp; SEO Foundations</div>
-              </div>
-            </article>
 
-            {/* 04 WordPress Studio (card-pine) */}
-            <article id="wordpress" className="service-detail-card card-pine reveal-up">
-              <div>
-                <small>04 · Dedicated WordPress Department</small>
-                <h2>WordPress Studio</h2>
-                <p>
-                  Bespoke WordPress themes, curated plugin builds, structured editorial publishing workflows, content setup, and dependable ongoing maintenance.
+              <div className="service-visual-col">
+                <div className="svc-stage">
+                  <div className="svc-visual-frame is-dark">
+                    <img
+                      src="/assets/services/cap_03_web.jpg"
+                      alt="Dimensional web architecture illustration featuring floating browser frames, responsive layouts, and connected interface layers"
+                      className="svc-visual-img"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="svc-stage-caption">
+                    <span>
+                      <strong>Responsive Layouts &amp; Front-End Systems</strong>
+                    </span>
+                    <span className="svc-stage-badge">Web Architecture</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* 04. DEDICATED WORDPRESS STUDIO */}
+          <article className="service-row is-reversed reveal-row" id="wordpress">
+            <div className="service-row-grid">
+              <div className="service-copy-col">
+                <div className="service-index-tag">
+                  <span className="service-index-num">04</span>
+                  <span>/ Publishing &amp; CMS</span>
+                </div>
+                <h2>Dedicated WordPress Studio</h2>
+                <p className="service-desc">
+                  Bespoke WordPress themes, clean editorial workflows, curated plugins, and reliable ongoing maintenance engineered for publications and content-driven businesses.
                 </p>
-                <Link href="/contact?topic=wordpress" className="btn-pill-light">
-                  Bring Your Vision to Life →
-                </Link>
+                <div className="service-scope-tags">
+                  <span className="scope-tag">Custom WordPress Themes</span>
+                  <span className="scope-tag">Editorial Publishing</span>
+                  <span className="scope-tag">Curated Plugin Setup</span>
+                  <span className="scope-tag">Ongoing Maintenance</span>
+                </div>
+                <div className="service-actions">
+                  <Link
+                    href="/contact?topic=wordpress-studio"
+                    className="service-link-primary"
+                  >
+                    <span>Discuss a WordPress Build</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                  <Link href="/portfolio/the-bold-reviews" className="service-link-subtle">
+                    <span>Explore Editorial Work</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </Link>
+                </div>
               </div>
-              <div className="deliverable-grid">
-                <div className="deliverable-box">Custom WordPress Themes</div>
-                <div className="deliverable-box">Plugin Configuration</div>
-                <div className="deliverable-box">Content &amp; Publishing Setup</div>
-                <div className="deliverable-box">Updates &amp; Ongoing Care</div>
-              </div>
-            </article>
 
-            {/* 05 Apps & SaaS */}
-            <article id="software" className="service-detail-card reveal-up">
-              <div>
-                <small>05 · Custom Software &amp; Product Engineering</small>
+              <div className="service-visual-col">
+                <div className="svc-stage">
+                  <div className="svc-visual-frame">
+                    <img
+                      src="/assets/services/cap_04_wordpress.jpg"
+                      alt="Editorial publishing system illustration featuring modular content blocks, page structures, and CMS workflow elements"
+                      className="svc-visual-img"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="svc-stage-caption">
+                    <span>
+                      <strong>Modular Blocks &amp; Editorial Workflows</strong>
+                    </span>
+                    <span className="svc-stage-badge">Publishing Systems</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* 05. WEB APPLICATIONS, MOBILE & SAAS */}
+          <article className="service-row reveal-row" id="software">
+            <div className="service-row-grid">
+              <div className="service-copy-col">
+                <div className="service-index-tag">
+                  <span className="service-index-num">05</span>
+                  <span>/ Digital Products</span>
+                </div>
                 <h2>Web Applications, Mobile &amp; SaaS</h2>
-                <p>
-                  Tailored web applications, cross-platform mobile apps, multi-user SaaS platforms, dashboards, and API integrations built cleanly for real-world scale.
+                <p className="service-desc">
+                  End-to-end engineering for full-stack web apps, mobile experiences, AI-assisted platforms, and custom client or internal tools built to grow smoothly.
                 </p>
-                <Link href="/contact?topic=software" className="btn-pill-dark">
-                  Bring Your Vision to Life →
-                </Link>
+                <div className="service-scope-tags">
+                  <span className="scope-tag">SaaS Platforms</span>
+                  <span className="scope-tag">Web &amp; Mobile Apps</span>
+                  <span className="scope-tag">AI-Assisted Workflows</span>
+                  <span className="scope-tag">APIs &amp; Cloud Dashboards</span>
+                </div>
+                <div className="service-actions">
+                  <Link
+                    href="/contact?topic=saas-custom-software"
+                    className="service-link-primary"
+                  >
+                    <span>Discuss a Software Product</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                  <Link href="/portfolio/event-ai" className="service-link-subtle">
+                    <span>Explore Evently AI</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </Link>
+                </div>
               </div>
-              <div className="deliverable-grid">
-                <div className="deliverable-box">Custom Web Applications</div>
-                <div className="deliverable-box">Mobile Apps (iOS / Android)</div>
-                <div className="deliverable-box">SaaS Products &amp; Portals</div>
-                <div className="deliverable-box">Backend &amp; API Engineering</div>
-              </div>
-            </article>
 
-            {/* 06 Consulting & QA (card-pine) */}
-            <article id="qa" className="service-detail-card card-pine reveal-up">
-              <div>
-                <small>06 · Digital Consulting, Ventures &amp; QA</small>
+              <div className="service-visual-col">
+                <div className="svc-stage">
+                  <div className="svc-visual-frame is-dark">
+                    <img
+                      src="/assets/services/cap_05_apps.jpg"
+                      alt="Connected digital product ecosystem featuring dashboard, mobile interface, database modules, and user-flow connections"
+                      className="svc-visual-img"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="svc-stage-caption">
+                    <span>
+                      <strong>Dashboards, Mobile &amp; Cloud APIs</strong>
+                    </span>
+                    <span className="svc-stage-badge">Application Ecosystems</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* 06. DIGITAL CONSULTING & QA SUPPORT */}
+          <article className="service-row is-reversed reveal-row" id="qa">
+            <div className="service-row-grid">
+              <div className="service-copy-col">
+                <div className="service-index-tag">
+                  <span className="service-index-num">06</span>
+                  <span>/ Strategy &amp; Assurance</span>
+                </div>
                 <h2>Digital Consulting &amp; QA Support</h2>
-                <p>
-                  Idea validation, product roadmaps, technical scoping for co-built ventures, cross-device QA testing, bug remediation, and dedicated post-launch support.
+                <p className="service-desc">
+                  Technical scoping, product roadmaps, structured cross-device quality assurance, and dependable post-launch care that keep digital products reliable.
                 </p>
-                <Link href="/contact?topic=partnership" className="btn-pill-light">
-                  Bring Your Vision to Life →
-                </Link>
+                <div className="service-scope-tags">
+                  <span className="scope-tag">Product Roadmaps</span>
+                  <span className="scope-tag">Technical Scoping</span>
+                  <span className="scope-tag">Cross-Device QA</span>
+                  <span className="scope-tag">Post-Launch Care</span>
+                </div>
+                <div className="service-actions">
+                  <Link
+                    href="/contact?topic=consulting-qa"
+                    className="service-link-primary"
+                  >
+                    <span>Discuss Consulting or QA</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </div>
               </div>
-              <div className="deliverable-grid">
-                <div className="deliverable-box">Product &amp; Digital Strategy</div>
-                <div className="deliverable-box">Co-Build &amp; Venture Advisory</div>
-                <div className="deliverable-box">Cross-Device QA Testing</div>
-                <div className="deliverable-box">Long-Term Support</div>
+
+              <div className="service-visual-col">
+                <div className="svc-stage">
+                  <div className="svc-visual-frame">
+                    <img
+                      src="/assets/services/cap_06_consulting.jpg"
+                      alt="Structured delivery framework showing roadmap stages, milestone markers, cross-device testing checkpoints, and process connections"
+                      className="svc-visual-img"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="svc-stage-caption">
+                    <span>
+                      <strong>Roadmaps, Milestones &amp; QA Checkpoints</strong>
+                    </span>
+                    <span className="svc-stage-badge">Delivery Framework</span>
+                  </div>
+                </div>
               </div>
-            </article>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* SECTION C: HOW WE PARTNER (4-STAGE VISUAL PROCESS) */}
+      <section className="partner-process-band">
+        <div className="container-wide">
+          <div className="partner-process-head">
+            <div>
+              <div className="eyebrow-dark">
+                <svg
+                  viewBox="0 0 100 84"
+                  style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 10 76 L 42 8 L 74 76"
+                    fill="none"
+                    stroke="#091A14"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <line
+                    x1="24"
+                    y1="48"
+                    x2="92"
+                    y2="48"
+                    stroke="#091A14"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1="78"
+                    y1="34"
+                    x2="78"
+                    y2="62"
+                    stroke="#091A14"
+                    strokeWidth={3.8}
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>How We Partner</span>
+              </div>
+              <h2>Clarity first. Disciplined execution next.</h2>
+            </div>
+            <p className="partner-process-sub">
+              Four connected stages from initial strategy to verified launch.
+            </p>
+          </div>
+
+          <div className="process-timeline">
+            <div className="process-node-card">
+              <span className="process-node-badge">01</span>
+              <h3>Align</h3>
+              <p>Clarify goals, brand positioning, and technical scope before production starts.</p>
+            </div>
+            <div className="process-node-card">
+              <span className="process-node-badge">02</span>
+              <h3>Craft</h3>
+              <p>Shape identity systems, visual assets, user flows, and responsive prototypes.</p>
+            </div>
+            <div className="process-node-card">
+              <span className="process-node-badge">03</span>
+              <h3>Build</h3>
+              <p>Engineer websites, WordPress platforms, and custom software cleanly.</p>
+            </div>
+            <div className="process-node-card">
+              <span className="process-node-badge">04</span>
+              <h3>Assure</h3>
+              <p>Verify across devices, polish interactions, and support long-term growth.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* How We Partner Process Sheet - Sheet Cream */}
-      <section className="sheet-cream">
+      {/* SECTION D: CLOSING CONVERSION INVITATION */}
+      <section className="services-closing-band">
         <div className="container-wide">
-          <div className="eyebrow-dark">
-            <svg
-              viewBox="0 0 100 84"
-              style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
-            >
-              <path
-                d="M 10 76 L 42 8 L 74 76"
-                fill="none"
-                stroke="#091A14"
-                strokeWidth="3.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <line x1="24" y1="48" x2="92" y2="48" stroke="#091A14" strokeWidth="3.8" strokeLinecap="round" />
-              <line x1="78" y1="34" x2="78" y2="62" stroke="#091A14" strokeWidth="3.8" strokeLinecap="round" />
-            </svg>
-            <span>How We Partner</span>
-          </div>
-          <h2 className="section-heading">Clarity first. Disciplined execution next.</h2>
-          <div className="process-grid">
-            <div className="process-step">
-              <span>01 · Align</span>
-              <h3>Discovery &amp; Strategy</h3>
-              <p>Clarify positioning, visual direction, and technical scope before writing code.</p>
+          <div className="services-closing-card">
+            <div className="services-closing-copy">
+              <h2>Have a project in mind?</h2>
+              <p>
+                Tell us what you&apos;re building. Whether you need a single capability or an end-to-end partner, we&apos;re ready to help.
+              </p>
             </div>
-            <div className="process-step">
-              <span>02 · Craft</span>
-              <h3>Brand, Graphic &amp; UI/UX</h3>
-              <p>Shape visual identities, graphic assets, responsive flows, and Figma systems.</p>
-            </div>
-            <div className="process-step">
-              <span>03 · Build</span>
-              <h3>Web, WordPress &amp; Apps</h3>
-              <p>Develop sites across every format, WordPress builds, and scalable custom software.</p>
-            </div>
-            <div className="process-step">
-              <span>04 · Assure</span>
-              <h3>QA &amp; Partnership</h3>
-              <p>Verify across devices, refine interaction polish, and support long-term product growth.</p>
-            </div>
+            <Link href="/contact" className="services-closing-btn">
+              <span>Start a Conversation</span>
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
 
       <Footer />
-    </main>
+    </div>
   );
 }

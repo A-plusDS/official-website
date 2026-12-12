@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Case Studies & Client Engagements",
+  title: "Case Studies",
   description:
-    "Explore our portfolio of brand identity systems, product design, custom web engineering, and software platforms crafted for ambitious businesses.",
+    "Selected work from A+ Digital Solutions across brand identity, graphic design, web engineering, e-commerce, and digital products.",
   alternates: {
     canonical: "/case-studies",
   },
   openGraph: {
-    title: "Case Studies & Client Engagements | A+ Digital Solutions",
+    title: "Case Studies | A+ Digital Solutions",
     description:
-      "Explore our portfolio of brand identity systems, product design, custom web engineering, and software platforms.",
+      "Selected work from A+ Digital Solutions across brand identity, graphic design, web engineering, e-commerce, and digital products.",
     url: "/case-studies",
   },
 };
@@ -22,4 +22,3 @@ export default function CaseStudiesLayout({
 }) {
   return <>{children}</>;
 }
-

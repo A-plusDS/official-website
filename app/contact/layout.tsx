@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact & Partnership Inquiry",
+  title: "Let’s Talk",
   description:
-    "Start a conversation with A+ Digital Solutions: partner on a new brand, build custom software, schedule a discovery call, or submit a project brief.",
+    "Have something in mind? Start a project enquiry or reach A+ Digital Solutions directly to discuss branding, design, web, or custom software.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact & Partnership Inquiry | A+ Digital Solutions",
+    title: "Let’s Talk | A+ Digital Solutions",
     description:
-      "Start a conversation with A+ Digital Solutions: partner on a new brand, build custom software, or schedule a discovery call.",
+      "Have something in mind? Start a project enquiry or reach A+ Digital Solutions directly to discuss branding, design, web, or custom software.",
     url: "/contact",
   },
 };
@@ -22,4 +22,3 @@ export default function ContactLayout({
 }) {
   return <>{children}</>;
 }
-

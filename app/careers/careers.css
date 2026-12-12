@@ -1,0 +1,318 @@
+/* Scoped layout overrides for Next.js Careers page (Porcelain Light Aesthetic) */
+.careers-page {
+  --porcelain: #FDFBF7;
+}
+
+.careers-page .container-wide {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3.6vw, 40px);
+}
+
+.careers-page .eyebrow-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--slate-light);
+  margin-bottom: 8px;
+}
+
+.careers-page .section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pine);
+  margin-bottom: 10px;
+}
+
+    /* CAREERS EDITORIAL REFINEMENT — PORCELAIN LIGHT AESTHETIC */
+    .careers-porcelain {
+      background-color: #FDFBF7;
+      color: var(--pine);
+    }
+
+    .careers-hero {
+      background: #FDFBF7;
+      color: var(--pine);
+      padding: clamp(24px, 3.2vw, 40px) 0 clamp(28px, 3.4vw, 40px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .careers-return-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: clamp(18px, 2.4vw, 28px);
+    }
+
+    .careers-return-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .careers-crumb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--slate-light);
+      text-decoration: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .careers-crumb-btn:hover {
+      color: var(--pine);
+      border-color: var(--pine);
+    }
+
+    .careers-hero .eyebrow-dark {
+      color: var(--slate-light);
+      margin-bottom: 10px;
+    }
+
+    .careers-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.13;
+      font-weight: 700;
+      letter-spacing: -0.024em;
+      color: var(--pine);
+      max-width: 620px;
+      margin-bottom: 12px;
+    }
+
+    .careers-hero p {
+      font-size: 15px;
+      color: var(--slate-light);
+      max-width: 560px;
+      line-height: 1.66;
+    }
+
+    .careers-sheet {
+      background: #FDFBF7;
+      color: var(--pine);
+      padding: clamp(32px, 4vw, 48px) 0 clamp(44px, 5.5vw, 64px);
+    }
+
+    .careers-section-head {
+      margin-bottom: clamp(22px, 2.8vw, 30px);
+    }
+
+    .careers-section-head .section-heading {
+      margin-bottom: 0;
+    }
+
+    .engagement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .engagement-card {
+      background: var(--cream);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 24px 24px 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .engagement-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--slate-light);
+      margin-bottom: 8px;
+    }
+
+    .engagement-card h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--pine);
+      margin-bottom: 8px;
+    }
+
+    .engagement-card p {
+      font-size: 13.5px;
+      color: var(--slate-light);
+      line-height: 1.6;
+    }
+
+    /* CAREERS ROLE LISTS */
+    .careers-page .role-list {
+      list-style: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .careers-page .role-list li {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--pine);
+      font-weight: 500;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .careers-page .role-list li::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--pine);
+      opacity: 0.45;
+      flex-shrink: 0;
+      transform: translateY(-2px);
+    }
+
+    /* Understated Light Editorial Talent Roster CTA */
+    .careers-roster-cta {
+      margin-top: clamp(36px, 4.5vw, 52px);
+      padding-top: clamp(28px, 3.4vw, 38px);
+      border-top: 1px solid rgba(9, 26, 20, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .careers-roster-copy {
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+
+    .careers-roster-copy small {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--slate-light);
+      margin-bottom: 6px;
+    }
+
+    .careers-roster-copy h3 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.1vw, 25px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--pine);
+      margin-bottom: 6px;
+    }
+
+    .careers-roster-copy p {
+      font-size: 14px;
+      color: var(--slate-light);
+      line-height: 1.6;
+    }
+
+    .careers-roster-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pine);
+      color: var(--alabaster);
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .careers-roster-btn:hover {
+      background: var(--border-dark);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 960px) {
+      .engagement-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .careers-hero {
+        padding: 20px 0 24px;
+      }
+      .careers-hero h1 {
+        font-size: 26px;
+        line-height: 1.16;
+      }
+      .careers-hero p {
+        font-size: 14px;
+        line-height: 1.62;
+      }
+      .careers-sheet {
+        padding: 26px 0 38px;
+      }
+      .engagement-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .engagement-card {
+        padding: 20px 18px 22px;
+        border-radius: 10px;
+      }
+      .engagement-card h3 {
+        font-size: 17px;
+      }
+      .role-list {
+        margin-top: 14px;
+        padding-top: 14px;
+        gap: 8px;
+      }
+      .role-list li {
+        font-size: 13.5px;
+      }
+      .careers-roster-cta {
+        margin-top: 30px;
+        padding-top: 24px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+      }
+      .careers-roster-copy {
+        flex: none;
+      }
+      .careers-roster-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 13px 20px;
+      }
+    }
+

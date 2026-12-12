@@ -23,7 +23,19 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
 .env*.local
+
+# vercel
+.vercel
+
+# handover reference prototype (already ported to app/)
+/handover/
+
+# os & editor clutter
+Thumbs.db
+*.swp
+*.swo
 
 # typescript
 *.tsbuildinfo
