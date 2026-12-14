@@ -39,19 +39,19 @@
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
-  animation: heroCinematicZoom 14s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-  transform-origin: center center;
+  animation: heroCinematicZoom 16s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  transform-origin: 64% 42%;
   z-index: 1;
   will-change: transform;
 }
 
 @keyframes heroCinematicZoom {
   0% {
-    transform: scale(1.035);
-    opacity: 0.9;
+    transform: scale(1.0) translate3d(0, 0, 0);
+    opacity: 0.96;
   }
   100% {
-    transform: scale(1.0);
+    transform: scale(1.15) translate3d(-1.6%, -0.8%, 0);
     opacity: 1;
   }
 }
@@ -66,17 +66,17 @@
   filter: blur(48px);
   pointer-events: none;
   z-index: 2;
-  animation: heroSunlightShift 12s ease-in-out infinite alternate;
+  animation: heroSunlightShift 11s ease-in-out infinite alternate;
 }
 
 @keyframes heroSunlightShift {
   0% {
-    opacity: 0.75;
+    opacity: 0.72;
     transform: translate(0, 0) scale(1);
   }
   100% {
     opacity: 1;
-    transform: translate(12px, 8px) scale(1.04);
+    transform: translate(18px, 12px) scale(1.08);
   }
 }
 
@@ -396,21 +396,30 @@
   .hero-studio {
     min-height: calc(100vh - var(--header-total-height, 84px));
     min-height: calc(100svh - var(--header-total-height, 84px));
-    padding: 16px 0 0;
+    padding: 0;
   }
   .hero-bg-layer {
-    background-position: 86% bottom;
+    background-image:
+      linear-gradient(180deg, rgba(8, 20, 15, 0.14) 0%, rgba(8, 20, 15, 0.22) 32%, rgba(8, 20, 15, 0.72) 56%, rgba(8, 20, 15, 0.94) 100%),
+      url('/assets/hero_architectural_studio.jpg');
+    background-position: 76% 18%;
   }
   .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin: auto 0;
-    padding: 6px 0 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0;
+    margin: 0;
+    padding: clamp(160px, 26vh, 240px) 0 22px;
+    flex: 1;
+  }
+  .hero-headline-wrap {
+    margin-bottom: 14px;
   }
   .hero-headline {
-    font-size: clamp(24px, 6.5vw, 30px);
-    line-height: 1.18;
-    margin-bottom: 12px;
+    font-size: clamp(26px, 6.8vw, 32px);
+    line-height: 1.15;
+    margin-bottom: 0;
   }
   .hero-lead {
     font-size: 13.5px;
@@ -419,7 +428,7 @@
     max-width: 100%;
   }
   .hero-cta-group {
-    gap: 12px;
+    gap: 10px;
     width: 100%;
   }
   .btn-hero-primary {
@@ -433,14 +442,14 @@
     padding: 11px 18px;
   }
   .hero-visual-stage {
-    min-height: 70px;
-    justify-content: center;
+    display: none;
   }
   .hero-strip-bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
-    padding: 12px 0 16px;
+    gap: 9px;
+    padding: 12px 0 18px;
+    margin-top: 0;
   }
   .strip-divider {
     display: none;
@@ -1964,8 +1973,8 @@
   width: 100%;
   overflow: hidden;
   position: relative;
-  padding: 24px 0 28px;
-  margin: -24px 0 -28px;
+  padding: 34px 0 36px;
+  margin: -34px 0 -36px;
   user-select: none;
   touch-action: pan-y;
   cursor: grab;
@@ -2020,15 +2029,18 @@
 }
 
 .canvas-tlp {
-  animation: floatGalleryLeft 7.4s ease-in-out infinite alternate;
+  animation: floatGalleryLeft 4.2s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .canvas-breed {
-  animation: floatGalleryCenter 8.8s ease-in-out infinite 0.7s alternate;
+  animation: floatGalleryCenter 4.8s ease-in-out infinite 0.3s alternate;
+  will-change: transform;
 }
 
 .canvas-tbr {
-  animation: floatGalleryRight 7.0s ease-in-out infinite 1.4s alternate;
+  animation: floatGalleryRight 4.4s ease-in-out infinite 0.65s alternate;
+  will-change: transform;
 }
 
 .floating-canvas:hover {
@@ -2036,18 +2048,18 @@
 }
 
 @keyframes floatGalleryLeft {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-11px); }
+  0% { transform: translate3d(0, 10px, 0) rotate(-0.4deg); }
+  100% { transform: translate3d(0, -16px, 0) rotate(0.45deg); }
 }
 
 @keyframes floatGalleryCenter {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(12px); }
+  0% { transform: translate3d(0, -14px, 0) rotate(0.35deg); }
+  100% { transform: translate3d(0, 14px, 0) rotate(-0.35deg); }
 }
 
 @keyframes floatGalleryRight {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-10px); }
+  0% { transform: translate3d(0, 11px, 0) rotate(0.4deg); }
+  100% { transform: translate3d(0, -15px, 0) rotate(-0.4deg); }
 }
 
 .floating-canvas {
@@ -2820,6 +2832,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-bg-layer,
+  .hero-sunlight-bloom {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
   .carousel-track {
     transition: none !important;
   }
@@ -2863,8 +2881,8 @@
     font-size: clamp(23px, 6vw, 28px);
   }
   .carousel-viewport {
-    padding: 16px 0 20px;
-    margin: -16px 0 -20px;
+    padding: 24px 0 28px;
+    margin: -24px 0 -28px;
   }
   .carousel-track {
     gap: 14px;

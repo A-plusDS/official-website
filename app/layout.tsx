@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora, Playfair_Display, Cormorant_Garamond, Montserrat } from "next/font/google";
 import "./globals.css";
+import GlobalRevealObserver from "@/components/GlobalRevealObserver";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -231,7 +232,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <GlobalRevealObserver />
+        {children}
+      </body>
     </html>
   );
 }

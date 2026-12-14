@@ -6,26 +6,20 @@ import { usePathname } from "next/navigation";
 import BrandLogo from "./BrandLogo";
 
 export default function Header() {
-  const [stripVisible, setStripVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const stripRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
 
   const updateHeaderHeight = useCallback(() => {
-    const stripH =
-      stripVisible && stripRef.current && stripRef.current.offsetHeight
-        ? stripRef.current.offsetHeight
-        : 0;
     const navH =
       navRef.current && navRef.current.offsetHeight
         ? navRef.current.offsetHeight
         : 56;
     document.documentElement.style.setProperty(
       "--header-total-height",
-      `${stripH + navH}px`
+      `${navH}px`
     );
-  }, [stripVisible]);
+  }, []);
 
   useEffect(() => {
     updateHeaderHeight();
@@ -55,28 +49,10 @@ export default function Header() {
 
   return (
     <>
-      {/* ANNOUNCEMENT STRIP */}
-      {stripVisible && (
-        <div className="top-strip-cream" id="strip-main" ref={stripRef}>
-          <span>
-            Your digital product and brand partner · Strategy, Graphic &amp; UI/UX Design, Web &amp; Custom Software
-          </span>
-          <button
-            type="button"
-            className="strip-close"
-            onClick={() => setStripVisible(false)}
-            title="Dismiss"
-            aria-label="Dismiss announcement"
-          >
-            ×
-          </button>
-        </div>
-      )}
-
       {/* STICKY NAVIGATION */}
       <header className="nav-locked-c" id="top" ref={navRef}>
         <Link href="/" className="nav-brand-link" aria-label="A+ Digital Solutions Home">
-          <BrandLogo mode="light" variant="lockup" className="h-[32px] w-auto" />
+          <BrandLogo mode="light" variant="lockup" />
         </Link>
 
         <ul className="nav-links-dark">
@@ -130,37 +106,100 @@ export default function Header() {
           )}
           <button
             type="button"
-            className="mobile-menu-btn"
+            className={`mobile-menu-btn ${mobileMenuOpen ? "is-open" : ""}`}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label="Toggle Menu"
+            aria-label={mobileMenuOpen ? "Close Menu" : "Open Menu"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-drawer"
           >
-            {mobileMenuOpen ? "×" : "☰"}
+            <span className="hamburger-box" aria-hidden="true">
+              <span className="hamburger-line line-top" />
+              <span className="hamburger-line line-mid" />
+              <span className="hamburger-line line-bot" />
+            </span>
           </button>
         </div>
       </header>
 
-      {/* SELF-CONTAINED MOBILE DRAWER */}
-      <div className={`mobile-drawer ${mobileMenuOpen ? "open" : ""}`} id="mobile-drawer">
-        <Link href="/services" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-          Services <span>→</span>
-        </Link>
-        <Link href="/#case-studies" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-          Case Studies <span>→</span>
-        </Link>
-        <Link href="/about" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-          About <span>→</span>
-        </Link>
-        <Link href="/insights" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-          Insights <span>→</span>
-        </Link>
-        <Link href="/careers" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-          Careers <span>→</span>
-        </Link>
-        <Link href="/contact" className="mobile-drawer-cta" onClick={() => setMobileMenuOpen(false)}>
-          Let’s Talk ↗
-        </Link>
-      </div>
+      {/* BACKDROP OVERLAY */}
+      <div
+        className={`mobile-drawer-backdrop ${mobileMenuOpen ? "open" : ""}`}
+        aria-hidden="true"
+        onClick={() => setMobileMenuOpen(false)}
+      />
+
+      {/* SELF-CONTAINED ANIMATED MOBILE DRAWER */}
+      <nav
+        className={`mobile-drawer ${mobileMenuOpen ? "open" : ""}`}
+        id="mobile-drawer"
+        aria-label="Mobile navigation"
+        aria-hidden={!mobileMenuOpen}
+      >
+        <div className="mobile-drawer-inner">
+          <div className="mobile-drawer-content">
+            <Link
+              href="/services"
+              className={`mobile-nav-link ${pathname === "/services" ? "is-current" : ""}`}
+              style={{ transitionDelay: mobileMenuOpen ? "70ms" : "0ms" }}
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span>Services</span>
+              <span className="mobile-nav-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/#case-studies"
+              className={`mobile-nav-link ${pathname === "/case-studies" ? "is-current" : ""}`}
+              style={{ transitionDelay: mobileMenuOpen ? "115ms" : "0ms" }}
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span>Case Studies</span>
+              <span className="mobile-nav-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/about"
+              className={`mobile-nav-link ${pathname === "/about" ? "is-current" : ""}`}
+              style={{ transitionDelay: mobileMenuOpen ? "160ms" : "0ms" }}
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span>About</span>
+              <span className="mobile-nav-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/insights"
+              className={`mobile-nav-link ${pathname?.startsWith("/insights") ? "is-current" : ""}`}
+              style={{ transitionDelay: mobileMenuOpen ? "205ms" : "0ms" }}
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span>Insights</span>
+              <span className="mobile-nav-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/careers"
+              className={`mobile-nav-link ${pathname === "/careers" ? "is-current" : ""}`}
+              style={{ transitionDelay: mobileMenuOpen ? "250ms" : "0ms" }}
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span>Careers</span>
+              <span className="mobile-nav-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/contact"
+              className="mobile-drawer-cta"
+              style={{ transitionDelay: mobileMenuOpen ? "295ms" : "0ms" }}
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span>Let’s Talk</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </div>
+      </nav>
     </>
   );
 }

@@ -25,7 +25,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand-col">
             <Link href="/" className="nav-brand-link" aria-label="A+ Digital Solutions">
-              <BrandLogo mode="light" variant="lockup" className="h-[28px] w-auto" />
+              <BrandLogo mode="light" variant="lockup" />
             </Link>
             <p className="footer-brand-desc">
               A creative digital partner shaping strategy, brand identity, product design, and custom software for ambitious teams.
