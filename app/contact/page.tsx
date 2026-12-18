@@ -11,11 +11,9 @@ import "./contact.css";
 const CONTACT_CONFIG = {
   email: "Aplusdigitalsolutions.tech@gmail.com",
   formEndpoint: "https://formsubmit.co/ajax/Aplusdigitalsolutions.tech@gmail.com",
-  // DEMO PLACEHOLDER ONLY — Replace with verified A+ phone number and set isPhoneDemoPlaceholder: false before launch
-  phoneDisplay: "+234 800 000 0000",
-  phoneTelHref: "tel:+2348000000000",
-  phoneWhatsAppHref: "https://wa.me/2348000000000",
-  isPhoneDemoPlaceholder: true,
+  phoneDisplay: "+234 703 903 4353",
+  phoneTelHref: "tel:+2347039034353",
+  phoneWhatsAppHref: "https://wa.me/2347039034353",
 };
 
 const TOPIC_OPTIONS = [
@@ -77,7 +75,6 @@ function ContactFormContent() {
     text?: string;
     mailtoHref?: string;
   }>({ type: null });
-  const [demoNotice, setDemoNotice] = useState("");
 
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -93,18 +90,6 @@ function ContactFormContent() {
       }
     }
   }, [searchParams]);
-
-  const handleDemoPhoneClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    channel: "call" | "whatsapp"
-  ) => {
-    if (!CONTACT_CONFIG.isPhoneDemoPlaceholder) return;
-    e.preventDefault();
-    const label = channel === "whatsapp" ? "WhatsApp" : "Call";
-    setDemoNotice(
-      `${label} link is inactive while ${CONTACT_CONFIG.phoneDisplay} is a demo placeholder. Please use the enquiry form above or email ${CONTACT_CONFIG.email}.`
-    );
-  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -429,33 +414,25 @@ function ContactFormContent() {
                 </div>
               </div>
 
-              {/* DEMO PLACEHOLDER PHONE: Replace +234 800 000 0000 and set CONTACT_CONFIG.isPhoneDemoPlaceholder = false before launch */}
-              <div className="direct-method-box" data-demo-placeholder="true">
+              <div className="direct-method-box">
                 <div>
                   <div className="direct-method-top">
                     <span className="direct-method-label">
                       Call or WhatsApp
                     </span>
-                    <span className="demo-placeholder-tag">
-                      Demo Placeholder
-                    </span>
                   </div>
-                  <span
+                  <a
+                    href={CONTACT_CONFIG.phoneTelHref}
                     className="direct-method-value"
                     id="direct-phone-display"
                   >
                     {CONTACT_CONFIG.phoneDisplay}
-                  </span>
-                  <p className="demo-phone-caption">
-                    Placeholder number only — replace with verified A+ business number before launch.
-                  </p>
+                  </a>
                 </div>
                 <div className="direct-action-row">
                   <a
                     id="direct-call-link"
                     href={CONTACT_CONFIG.phoneTelHref}
-                    data-placeholder-phone="true"
-                    onClick={(e) => handleDemoPhoneClick(e, "call")}
                     className="direct-action-link"
                   >
                     Call
@@ -465,20 +442,10 @@ function ContactFormContent() {
                     href={CONTACT_CONFIG.phoneWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-placeholder-phone="true"
-                    onClick={(e) => handleDemoPhoneClick(e, "whatsapp")}
                     className="direct-action-link"
                   >
-                    WhatsApp
+                    WhatsApp →
                   </a>
-                </div>
-                <div
-                  className={`demo-phone-notice${demoNotice ? " visible" : ""}`}
-                  id="demo-phone-notice"
-                  role="status"
-                  aria-live="polite"
-                >
-                  {demoNotice}
                 </div>
               </div>
             </div>

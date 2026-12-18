@@ -197,6 +197,15 @@ export default function HomeContactBand() {
                   <strong>Aplusdigitalsolutions.tech@gmail.com</strong>
                   <span>Email Directly →</span>
                 </a>
+                <a
+                  href="https://wa.me/2347039034353"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="channel-row-dark"
+                >
+                  <strong>+234 703 903 4353</strong>
+                  <span>WhatsApp →</span>
+                </a>
               </div>
             </div>
 
