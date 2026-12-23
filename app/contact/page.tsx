@@ -9,7 +9,7 @@ import "./contact.css";
 
 /* --- CONTACT CONFIGURATION (SINGLE SOURCE OF TRUTH) --- */
 const CONTACT_CONFIG = {
-  email: "Aplusdigitalsolutions.tech@gmail.com",
+  email: "otherkindtechnologies@gmail.com",
   formEndpoint: "/api/contact",
   phoneDisplay: "+234 703 903 4353",
   phoneTelHref: "tel:+2347039034353",

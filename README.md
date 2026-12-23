@@ -146,7 +146,7 @@ This project is optimized for deployment on **[Vercel](https://vercel.com)** wit
 
 ## ✦ Contact & Inquiries
 
-- **Email**: [Aplusdigitalsolutions.tech@gmail.com](mailto:Aplusdigitalsolutions.tech@gmail.com)
+- **Email**: [otherkindtechnologies@gmail.com](mailto:otherkindtechnologies@gmail.com)
 - **GitHub**: [@A-plusDS](https://github.com/A-plusDS)
 - **Studio**: A+ Digital Solutions
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const RESEND_API_URL = "https://api.resend.com/emails";
-const DEFAULT_TO_EMAIL = "Aplusdigitalsolutions.tech@gmail.com";
+const DEFAULT_TO_EMAIL = "otherkindtechnologies@gmail.com";
 const DEFAULT_FROM_EMAIL = "A+ Digital Solutions <onboarding@resend.dev>";
 
 function escapeHtml(value: string): string {

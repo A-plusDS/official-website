@@ -78,7 +78,7 @@ function ContactFormInner() {
     const body = encodeURIComponent(
       `Name: ${trimmedName}\nReply Email: ${trimmedEmail}\nEnquiry Type: ${topicText}\n\n${trimmedMsg}`
     );
-    const fallbackHref = `mailto:Aplusdigitalsolutions.tech@gmail.com?subject=${subject}&body=${body}`;
+    const fallbackHref = `mailto:otherkindtechnologies@gmail.com?subject=${subject}&body=${body}`;
 
     setSubmitting(true);
     setStatus({ type: null });
@@ -208,7 +208,7 @@ function ContactFormInner() {
           >
             Open in email app →
           </a>{" "}
-          (Aplusdigitalsolutions.tech@gmail.com)
+          (otherkindtechnologies@gmail.com)
         </div>
       )}
     </form>
@@ -237,10 +237,10 @@ export default function HomeContactBand() {
 
               <div className="direct-channels">
                 <a
-                  href="mailto:Aplusdigitalsolutions.tech@gmail.com"
+                  href="mailto:otherkindtechnologies@gmail.com"
                   className="channel-row-dark"
                 >
-                  <strong>Aplusdigitalsolutions.tech@gmail.com</strong>
+                  <strong>otherkindtechnologies@gmail.com</strong>
                   <span>Email Directly →</span>
                 </a>
                 <a

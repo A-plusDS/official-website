@@ -171,7 +171,7 @@ export default function CareersPage() {
               </p>
             </div>
             <a
-              href="mailto:Aplusdigitalsolutions.tech@gmail.com?subject=Portfolio%20/%20CV%20Submission%20-%20A%2B%20Digital%20Solutions"
+              href="mailto:otherkindtechnologies@gmail.com?subject=Portfolio%20/%20CV%20Submission%20-%20A%2B%20Digital%20Solutions"
               className="careers-roster-btn"
             >
               Submit your details →

@@ -32,10 +32,10 @@ export default function Footer() {
             </p>
             <div className="footer-contact-stack">
               <a
-                href="mailto:Aplusdigitalsolutions.tech@gmail.com"
+                href="mailto:otherkindtechnologies@gmail.com"
                 className="footer-email-pill"
               >
-                <span>Aplusdigitalsolutions.tech@gmail.com</span>
+                <span>otherkindtechnologies@gmail.com</span>
                 <span>↗</span>
               </a>
               <div className="footer-socials" aria-label="Social Media Channels">

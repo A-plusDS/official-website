@@ -130,7 +130,7 @@ const jsonLd = {
       "logo": `${siteUrl}/assets/logos/aplus_mark_dark.svg`,
       "description":
         "A creative digital partner shaping strategy, brand identity, product design, and custom software for ambitious teams.",
-      "email": "Aplusdigitalsolutions.tech@gmail.com",
+      "email": "otherkindtechnologies@gmail.com",
       "sameAs": ["https://github.com/A-plusDS"],
     },
     {
