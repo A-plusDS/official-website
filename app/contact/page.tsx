@@ -10,7 +10,7 @@ import "./contact.css";
 /* --- CONTACT CONFIGURATION (SINGLE SOURCE OF TRUTH) --- */
 const CONTACT_CONFIG = {
   email: "Aplusdigitalsolutions.tech@gmail.com",
-  formEndpoint: "https://formsubmit.co/ajax/Aplusdigitalsolutions.tech@gmail.com",
+  formEndpoint: "/api/contact",
   phoneDisplay: "+234 703 903 4353",
   phoneTelHref: "tel:+2347039034353",
   phoneWhatsAppHref: "https://wa.me/2347039034353",
@@ -134,7 +134,7 @@ function ContactFormContent() {
     const controller =
       typeof AbortController !== "undefined" ? new AbortController() : null;
     const timeoutId = controller
-      ? setTimeout(() => controller.abort(), 8000)
+      ? setTimeout(() => controller.abort(), 12000)
       : null;
 
     try {
@@ -150,20 +150,17 @@ function ContactFormContent() {
           email: cleanEmail,
           service: topicText,
           message: cleanMsg,
-          _subject: subject,
-          _template: "table",
-          _captcha: "false",
         }),
       });
 
-      let data: { success?: boolean | string; message?: string } | null = null;
+      let data: { ok?: boolean; error?: string } | null = null;
       try {
         data = await res.json();
       } catch {
         data = null;
       }
 
-      if (res.ok && data && (data.success === true || data.success === "true")) {
+      if (res.ok && data?.ok) {
         setFeedback({
           type: "success",
           text: `Thank you, ${cleanName}. Your enquiry has been sent to ${CONTACT_CONFIG.email}. Our team will reply shortly.`,
@@ -173,8 +170,9 @@ function ContactFormContent() {
         setTopic("");
         setMessage("");
       } else {
-        const reason = data?.message ? ` (${data.message})` : "";
-        throw new Error(`Delivery endpoint returned status ${res.status}${reason}`);
+        throw new Error(
+          data?.error || `Delivery endpoint returned status ${res.status}`
+        );
       }
     } catch {
       setFeedback({

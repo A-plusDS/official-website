@@ -40,8 +40,12 @@ function ContactFormInner() {
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [mailtoUrl, setMailtoUrl] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{
+    type: "success" | "fallback" | null;
+    text?: string;
+    mailtoUrl?: string;
+  }>({ type: null });
 
   useEffect(() => {
     const rawTopic = searchParams.get("topic");
@@ -53,7 +57,7 @@ function ContactFormInner() {
     }
   }, [searchParams]);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     if (!form.checkValidity()) {
@@ -74,10 +78,44 @@ function ContactFormInner() {
     const body = encodeURIComponent(
       `Name: ${trimmedName}\nReply Email: ${trimmedEmail}\nEnquiry Type: ${topicText}\n\n${trimmedMsg}`
     );
-    setMailtoUrl(
-      `mailto:Aplusdigitalsolutions.tech@gmail.com?subject=${subject}&body=${body}`
-    );
-    setSubmitted(true);
+    const fallbackHref = `mailto:Aplusdigitalsolutions.tech@gmail.com?subject=${subject}&body=${body}`;
+
+    setSubmitting(true);
+    setStatus({ type: null });
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          service: topicText,
+          message: trimmedMsg,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+
+      if (res.ok && data?.ok) {
+        setStatus({
+          type: "success",
+          text: `Thank you, ${trimmedName}. Your enquiry has been sent. Our team will reply shortly.`,
+        });
+        setName("");
+        setEmail("");
+        setTopic("");
+        setMessage("");
+      } else {
+        setStatus({ type: "fallback", mailtoUrl: fallbackHref });
+      }
+    } catch {
+      setStatus({ type: "fallback", mailtoUrl: fallbackHref });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -148,16 +186,24 @@ function ContactFormInner() {
       <button
         type="submit"
         className="btn-pill-dark"
+        disabled={submitting}
+        aria-busy={submitting ? "true" : undefined}
         style={{ width: "100%", justifyContent: "center" }}
       >
-        Send Your Enquiry →
+        {submitting ? "Sending Enquiry…" : "Send Your Enquiry →"}
       </button>
 
-      {submitted && (
+      {status.type === "success" && (
         <div className="form-success" id="c-success" role="status" aria-live="polite">
-          ✓ Ready to send!{" "}
+          ✓ {status.text}
+        </div>
+      )}
+
+      {status.type === "fallback" && status.mailtoUrl && (
+        <div className="form-success" id="c-success" role="status" aria-live="polite">
+          We couldn&apos;t send automatically right now.{" "}
           <a
-            href={mailtoUrl}
+            href={status.mailtoUrl}
             style={{ color: "#091A14", fontWeight: 700, textDecoration: "underline" }}
           >
             Open in email app →
