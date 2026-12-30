@@ -5,6 +5,7 @@ const config: Config = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
@@ -83,17 +84,37 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: [
+          '"Inter"',
+          'var(--font-inter, "Inter")',
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
         display: [
           "Maharlika",
-          "var(--font-cormorant)",
           "'Cormorant Garamond'",
+          'var(--font-cormorant, "Cormorant Garamond")',
           "Garamond",
           "serif",
         ],
-        serif: ["var(--font-playfair)", "'Playfair Display'", "Georgia", "serif"],
-        editorial: ["var(--font-cormorant)", "'Cormorant Garamond'", "Georgia", "serif"],
-        montserrat: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
+        serif: [
+          'var(--font-playfair, "Playfair Display")',
+          "'Playfair Display'",
+          "Georgia",
+          "serif",
+        ],
+        editorial: [
+          'var(--font-cormorant, "Cormorant Garamond")',
+          "'Cormorant Garamond'",
+          "Georgia",
+          "serif",
+        ],
+        montserrat: [
+          'var(--font-montserrat, "Montserrat")',
+          "Montserrat",
+          "sans-serif",
+        ],
       },
       spacing: {
         13: "3.25rem",

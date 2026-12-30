@@ -50,7 +50,7 @@ export default function Header() {
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-[#253830] bg-pine text-soft backdrop-blur-md lg:border-border lg:bg-soft/95 lg:text-pine">
+      <header className="sticky top-0 z-40 border-b border-[#253830] bg-pine font-sans text-soft backdrop-blur-md lg:border-border lg:bg-soft/95 lg:text-pine">
         <div className="page-x flex h-18 items-center justify-between gap-6 lg:h-20">
           <Link
             href="/"
@@ -60,7 +60,7 @@ export default function Header() {
             <OtherkindLogo animateDots className="block h-auto w-34 text-soft lg:w-40 lg:text-pine" />
           </Link>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-8 font-sans lg:flex">
             {NAV_LINKS.map((item) => {
               const isActive =
                 pathname === item.href ||
@@ -71,7 +71,8 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   data-status={isActive ? "active" : undefined}
-                  className="border-b-2 border-transparent py-1 text-sm font-medium tracking-[0.01em] text-pine transition-colors duration-200 hover:border-fresh data-[status=active]:border-fresh"
+                  aria-current={isActive ? "page" : undefined}
+                  className="border-b-2 border-transparent py-1 font-sans text-sm font-medium tracking-[0.01em] text-pine transition-colors duration-200 hover:border-fresh data-[status=active]:border-fresh"
                 >
                   {item.label}
                 </Link>
@@ -80,7 +81,7 @@ export default function Header() {
 
             <Link
               href="/contact"
-              className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 text-sm font-medium tracking-[0.01em] text-primary-foreground transition-colors duration-300 hover:bg-fresh hover:text-pine"
+              className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 font-sans text-sm font-medium tracking-[0.01em] text-primary-foreground transition-colors duration-300 hover:bg-fresh hover:text-pine"
             >
               Let&apos;s Talk
             </Link>
@@ -153,13 +154,11 @@ export default function Header() {
                 style={{
                   transitionDelay: mobileMenuOpen ? `${60 + idx * 45}ms` : "0ms",
                 }}
-                className={`font-display text-4xl font-medium leading-tight tracking-tight transition-all duration-300 ease-soft ${
+                className={`py-2 font-display text-[2.6rem] leading-tight tracking-tight transition-all duration-300 ease-soft ${
                   mobileMenuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
                 } ${
-                  item.href === "/contact"
+                  isActive
                     ? "text-fresh"
-                    : isActive
-                    ? "text-gold"
                     : "text-soft hover:text-fresh"
                 }`}
               >
@@ -170,11 +169,11 @@ export default function Header() {
         </nav>
 
         {/* Bottom Email + Decorative Living Smiley */}
-        <div className="page-x relative z-10 flex items-end justify-between pb-10 pt-4">
+        <div className="page-x relative z-10 flex items-end justify-between pb-10 pt-4 font-sans">
           <a
             href="mailto:otherkindtechnologies@gmail.com"
             tabIndex={mobileMenuOpen ? 0 : -1}
-            className="text-sm font-medium text-muted-foreground underline decoration-fresh/50 underline-offset-4 transition-colors hover:text-soft"
+            className="break-all text-base text-soft transition-colors hover:text-fresh"
           >
             otherkindtechnologies@gmail.com
           </a>

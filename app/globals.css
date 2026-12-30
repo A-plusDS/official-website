@@ -35,8 +35,8 @@
   --border-dark: #1A3328;
   --success-bg: #E2EAE5;
 
-  --font-display: "Maharlika", var(--font-cormorant), "Cormorant Garamond", "Garamond", serif;
-  --font-body: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Maharlika", "Cormorant Garamond", var(--font-cormorant, "Cormorant Garamond"), "Garamond", serif;
+  --font-body: "Inter", var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
 }
 
 .services-page,
@@ -45,8 +45,15 @@
 .careers-page,
 .contact-page,
 .journal-page {
-  --font-display: var(--font-sora), "Sora", sans-serif;
+  --font-display: var(--font-sora, "Sora"), "Sora", sans-serif;
   font-size: 14px;
+}
+
+header,
+#mobile-nav-dialog,
+footer {
+  --font-display: "Maharlika", "Cormorant Garamond", var(--font-cormorant, "Cormorant Garamond"), "Garamond", serif;
+  font-family: "Inter", var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -56,7 +63,7 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Inter", var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -1625,127 +1632,153 @@ html.aplus-motion-ready [data-aplus-reveal="visible"] {
 /* =========================================================== */
 /* OTHERKIND TECHNOLOGIES — DESIGN SYSTEM PRIMITIVES & MOTION  */
 /* =========================================================== */
-.page-x {
-  padding-inline: 1.5rem;
-}
-
-@media (min-width: 48rem) {
+@layer components {
   .page-x {
-    padding-inline: max(3rem, 50% - 37rem);
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .page-x {
+      padding-inline: max(3rem, 50% - 37rem);
+    }
+  }
+
+  .section-y {
+    padding-block: clamp(5rem, 9vw, 8rem);
+  }
+
+  .display-hero {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6.2vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.055;
+    letter-spacing: -0.02em;
+  }
+
+  .display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4.9vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.11;
+    letter-spacing: -0.018em;
+  }
+
+  .display-lg {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.8vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -0.017em;
+  }
+
+  .display-md {
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 2.6vw, 2rem);
+    font-weight: 500;
+    line-height: 1.19;
+    letter-spacing: -0.012em;
+  }
+
+  .display-sm {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.008em;
+  }
+
+  .lede {
+    font-size: 1.125rem;
+    line-height: 1.56;
+  }
+
+  .eyebrow {
+    color: var(--eyebrow);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    display: block;
+  }
+
+  .on-pine {
+    --background: var(--pine);
+    --foreground: var(--soft);
+    --primary: var(--soft);
+    --primary-foreground: var(--pine);
+    --muted: var(--pine-raised);
+    --muted-foreground: #B7CBC1;
+    --border: #394A43;
+    --input: #6F8279;
+    --eyebrow: var(--gold);
+    --index: var(--fresh);
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  .text-tint {
+    color: var(--tint);
+  }
+
+  .bg-pine-raised {
+    background-color: var(--pine-raised);
+  }
+
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    transition: text-decoration-color 0.25s ease, color 0.2s ease;
+  }
+
+  .arrow-link:hover {
+    text-decoration-color: var(--fresh);
+  }
+
+  .link-line {
+    background-image: linear-gradient(var(--fresh), var(--fresh));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 2px;
+    padding-bottom: 0.2em;
+    transition: background-size 0.5s var(--ease-soft);
+  }
+
+  .link-line:hover {
+    background-size: 35% 2px;
+  }
+
+  .ok-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.875rem;
+    border-radius: 9999px;
+    border-width: 1px;
+    border-style: solid;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+  }
+
+  .ok-work-lede {
+    margin-top: 1rem;
+    max-width: 46rem;
+  }
+
+  .ok-work-filters {
+    margin-top: 2.25rem;
   }
 }
 
-.section-y {
-  padding-block: clamp(5rem, 9vw, 8rem);
-}
-
-.display-hero {
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 6.2vw, 4.5rem);
-  font-weight: 500;
-  line-height: 1.055;
-  letter-spacing: -0.02em;
-}
-
-.display-xl {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.9vw, 3.5rem);
-  font-weight: 500;
-  line-height: 1.11;
-  letter-spacing: -0.018em;
-}
-
-.display-lg {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 2.75rem);
-  font-weight: 500;
-  line-height: 1.14;
-  letter-spacing: -0.017em;
-}
-
-.display-md {
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.6vw, 2rem);
-  font-weight: 500;
-  line-height: 1.19;
-  letter-spacing: -0.012em;
-}
-
-.display-sm {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.008em;
-}
-
-.lede {
-  font-size: 1.125rem;
-  line-height: 1.56;
-}
-
-.eyebrow {
-  color: var(--eyebrow);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1rem;
-  display: block;
-}
-
-.on-pine {
-  --background: var(--pine);
-  --foreground: var(--soft);
-  --primary: var(--soft);
-  --primary-foreground: var(--pine);
-  --muted: var(--pine-raised);
-  --muted-foreground: #B7CBC1;
-  --border: #394A43;
-  --input: #6F8279;
-  --eyebrow: var(--gold);
-  --index: var(--fresh);
-  background-color: var(--background);
-  color: var(--foreground);
-}
-
-.text-tint {
-  color: var(--tint);
-}
-
-.bg-pine-raised {
-  background-color: var(--pine-raised);
-}
-
-.arrow-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
-  transition: text-decoration-color 0.25s ease, color 0.2s ease;
-}
-
-.arrow-link:hover {
-  text-decoration-color: var(--fresh);
-}
-
-.ok-tag-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25rem 0.875rem;
-  border-radius: 9999px;
-  border-width: 1px;
-  border-style: solid;
-  font-size: 0.75rem;
-  line-height: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.025em;
-}
+/* Force Tailwind rescan across components and lib data modules */
 
 /* Entrance & Scroll-Triggered Reveal Motion */
 @keyframes fade-rise {
