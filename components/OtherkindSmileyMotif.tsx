@@ -262,7 +262,7 @@ export default function OtherkindSmileyMotif({
         {/* Outer Organic Dark-Green Vessel (Verbatim Lovable Silhouette) */}
         <path
           d="M168 24C236 24 294 74 298 148C302 222 248 286 174 292C100 298 34 246 28 172C22 98 100 24 168 24Z"
-          fill={isAmbient ? "rgba(9, 26, 20, 0.06)" : "#091A14"}
+          fill={isAmbient ? "rgba(9, 26, 20, 0.14)" : "#091A14"}
         />
 
         {/* Inner Irregular Gold Head + Living Face Moving Inside the Dark-Green Space */}
@@ -274,9 +274,9 @@ export default function OtherkindSmileyMotif({
             {/* Inner Irregular Gold Head Outline (Verbatim Lovable Path) */}
             <path
               d="M196 58C242 64 274 108 268 158C262 208 214 252 162 246C110 240 82 192 94 142C106 92 150 52 196 58Z"
-              stroke={isAmbient ? "rgba(197, 160, 75, 0.55)" : "#C5A04B"}
-              strokeWidth={isAmbient ? "2" : "1.5"}
-              strokeOpacity={isAmbient ? "0.9" : "0.8"}
+              stroke="#C5A04B"
+              strokeWidth={isAmbient ? "2.4" : "1.5"}
+              strokeOpacity={isAmbient ? "0.88" : "0.8"}
             />
 
             {/* Left Fresh Green Eye */}
@@ -284,13 +284,13 @@ export default function OtherkindSmileyMotif({
               cx="138"
               cy="128"
               r="14"
-              fill={isAmbient ? "rgba(40, 180, 99, 0.78)" : "#28B463"}
+              fill={isAmbient ? "rgba(40, 180, 99, 0.88)" : "#28B463"}
               style={{ transformOrigin: "138px 128px" }}
               className={`ok-eye-circle ${blinkLeft ? "is-closed" : ""}`}
             />
             <path
               d="M123 129 Q138 117 153 129"
-              stroke={isAmbient ? "rgba(40, 180, 99, 0.85)" : "#28B463"}
+              stroke={isAmbient ? "rgba(40, 180, 99, 0.92)" : "#28B463"}
               strokeWidth="4.2"
               strokeLinecap="round"
               fill="none"
@@ -302,13 +302,13 @@ export default function OtherkindSmileyMotif({
               cx="174"
               cy="128"
               r="14"
-              fill={isAmbient ? "rgba(40, 180, 99, 0.78)" : "#28B463"}
+              fill={isAmbient ? "rgba(40, 180, 99, 0.88)" : "#28B463"}
               style={{ transformOrigin: "174px 128px" }}
               className={`ok-eye-circle ${blinkRight ? "is-closed" : ""}`}
             />
             <path
               d="M159 129 Q174 117 189 129"
-              stroke={isAmbient ? "rgba(40, 180, 99, 0.85)" : "#28B463"}
+              stroke={isAmbient ? "rgba(40, 180, 99, 0.92)" : "#28B463"}
               strokeWidth="4.2"
               strokeLinecap="round"
               fill="none"
@@ -318,8 +318,8 @@ export default function OtherkindSmileyMotif({
             {/* Sleek Clean Crescent Smile */}
             <path
               d="M116 184C136 206 182 206 204 182"
-              stroke={isAmbient ? "rgba(9, 26, 20, 0.45)" : "#FDFDFC"}
-              strokeWidth={isAmbient ? "4.2" : "3"}
+              stroke={isAmbient ? "rgba(9, 26, 20, 0.56)" : "#FDFDFC"}
+              strokeWidth={isAmbient ? "4.6" : "3"}
               strokeLinecap="round"
               style={{ transformOrigin: "160px 186px" }}
               className="ok-smile-path"

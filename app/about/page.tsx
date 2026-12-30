@@ -1,413 +1,294 @@
+import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import SubpageReturn from "@/components/SubpageReturn";
-import "./about.css";
+import OtherkindSmileyMotif from "@/components/OtherkindSmileyMotif";
 
 export const metadata: Metadata = {
-  title: "About & Standards",
+  title: "About us",
   description:
-    "Good ideas deserve more than disconnected solutions. Learn how A+ Digital Solutions brings strategy, creative craft, and engineering under one roof.",
+    "Otherkind Technologies is an independent technology and creative company that brings strategy, creativity and technology together around one idea.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About & Standards | A+ Digital Solutions",
+    title: "About us | Otherkind Technologies",
     description:
-      "Good ideas deserve more than disconnected solutions. Learn how A+ Digital Solutions brings strategy, creative craft, and engineering under one roof.",
+      "Otherkind Technologies is an independent technology and creative company that brings strategy, creativity and technology together around one idea.",
     url: "/about",
   },
 };
 
+const PROCESS_STEPS = [
+  {
+    number: "01",
+    title: "Think",
+    description:
+      "We understand the business, find the real problem and agree what success should look like.",
+  },
+  {
+    number: "02",
+    title: "Create",
+    description:
+      "We bring the right creative and technical people together to shape and build the solution.",
+  },
+  {
+    number: "03",
+    title: "Deliver",
+    description:
+      "We coordinate the work, look after its quality and bring the finished thing to life.",
+  },
+] as const;
+
+const TEAM_STANDARDS = [
+  {
+    title: "A close-knit core team",
+    description:
+      "Strategy, product thinking, design and engineering sit at the centre of everything we take on.",
+  },
+  {
+    title: "A wider network of specialists",
+    description:
+      "We bring in carefully selected professionals according to what each project needs.",
+  },
+  {
+    title: "A shared standard",
+    description:
+      "Whoever is involved, we coordinate the work and remain responsible for its quality.",
+  },
+] as const;
+
+const WHY_WORK_WITH_US = [
+  {
+    term: "Business first",
+    detail:
+      "We start with what you're trying to change. The brand, product or system follows from that, not the other way round.",
+  },
+  {
+    term: "One conversation",
+    detail:
+      "Strategy, design and technology are handled together, so you don't have to translate between separate suppliers.",
+  },
+  {
+    term: "The right people for the work",
+    detail:
+      "Each project gets a team chosen for it, instead of whoever happens to be free.",
+  },
+  {
+    term: "Clear responsibility",
+    detail:
+      "We coordinate everyone involved and stay responsible for the quality of what's delivered.",
+  },
+] as const;
+
 export default function AboutPage() {
   return (
-    <div id="top" className="about-page">
+    <div className="flex min-h-screen flex-col bg-soft text-pine">
       <Header />
 
-      {/* SECTION 1: OPENING / STUDIO POSITIONING */}
-      <section className="about-opening">
-        <div className="container-wide">
-          <SubpageReturn theme="dark" />
-
-          <div className="about-opening-grid">
-            <div className="about-opening-inner">
-              <div
-                className="eyebrow-dark"
-                style={{ color: "#9BB0A8", marginBottom: "16px" }}
-              >
-                <svg
-                  viewBox="0 0 100 84"
-                  style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M 10 76 L 42 8 L 74 76"
-                    fill="none"
-                    stroke="#FAF9F5"
-                    strokeWidth={3.8}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <line
-                    x1="24"
-                    y1="48"
-                    x2="92"
-                    y2="48"
-                    stroke="#FAF9F5"
-                    strokeWidth={3.8}
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1="78"
-                    y1="34"
-                    x2="78"
-                    y2="62"
-                    stroke="#FAF9F5"
-                    strokeWidth={3.8}
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span>About A+ Digital Solutions</span>
-              </div>
-              <h1>Good ideas deserve more than disconnected solutions.</h1>
-              <div className="about-opening-copy">
-                <p>
-                  A+ Digital Solutions is an independent digital studio bringing strategy, creative thinking and technology together.
-                </p>
-                <p>
-                  We help businesses make better decisions, build stronger brands and create digital products that move them forward.
-                </p>
-              </div>
-            </div>
-
-            <aside
-              className="about-opening-aside"
-              aria-label="A+ Studio disciplines"
-            >
-              <div className="about-aside-mark">
-                <span>Independent Digital Studio</span>
-                <svg
-                  viewBox="0 0 100 84"
-                  style={{ height: "22px", width: "auto", display: "block", opacity: 0.78 }}
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M 10 76 L 42 8 L 74 76"
-                    fill="none"
-                    stroke="#FAF9F5"
-                    strokeWidth={3.6}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <line
-                    x1="24"
-                    y1="48"
-                    x2="92"
-                    y2="48"
-                    stroke="#FAF9F5"
-                    strokeWidth={3.6}
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1="78"
-                    y1="34"
-                    x2="78"
-                    y2="62"
-                    stroke="#FAF9F5"
-                    strokeWidth={3.6}
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-              <div className="about-aside-pillars">
-                <div className="about-aside-row">
-                  <small>01 · Strategy</small>
-                  <span>Clarity &amp; Direction</span>
-                </div>
-                <div className="about-aside-row">
-                  <small>02 · Design</small>
-                  <span>Brand &amp; Product Craft</span>
-                </div>
-                <div className="about-aside-row">
-                  <small>03 · Technology</small>
-                  <span>Web &amp; Custom Software</span>
-                </div>
-              </div>
-            </aside>
+      <main
+        id="main"
+        tabIndex={-1}
+        className="relative isolate flex-1 overflow-x-clip outline-none"
+      >
+        {/* 01: Hero */}
+        <section className="page-x section-y grid items-end gap-8 overflow-x-clip lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-8">
+            <p className="eyebrow mb-6">About Otherkind</p>
+            <h1 className="display-hero fade-rise max-w-[11.5em]">
+              An independent company for ambitious ideas.
+            </h1>
           </div>
-        </div>
-      </section>
+          <p
+            className="lede fade-rise max-w-xl text-[#424845] lg:col-span-4"
+            style={{ animationDelay: "140ms" }}
+          >
+            We help businesses turn those ideas into thoughtful brands, digital
+            products and technological solutions.
+          </p>
+        </section>
 
-      {/* SECTION 2: WHY WE EXIST */}
-      <section className="about-section about-sheet-top">
-        <div className="container-wide">
-          <div className="about-gap-grid">
-            <div>
-              <div className="eyebrow-dark" style={{ marginBottom: "12px" }}>
-                <svg
-                  viewBox="0 0 100 84"
-                  style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M 10 76 L 42 8 L 74 76"
-                    fill="none"
-                    stroke="#091A14"
-                    strokeWidth={3.8}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <line
-                    x1="24"
-                    y1="48"
-                    x2="92"
-                    y2="48"
-                    stroke="#091A14"
-                    strokeWidth={3.8}
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1="78"
-                    y1="34"
-                    x2="78"
-                    y2="62"
-                    stroke="#091A14"
-                    strokeWidth={3.8}
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span>Why We Exist</span>
-              </div>
-              <h2 className="about-h2">
-                We saw a gap. We decided to build differently.
-              </h2>
-              <div className="about-prose">
-                <p>
-                  Working across different organisations and projects, we recognised a recurring problem: the people shaping a business’s brand, designing its digital experience and building its technology often worked in isolation.
-                </p>
-                <p className="about-disconnect-callout">
-                  The result was a disconnect between the original idea and the final solution.
-                </p>
-                <p>
-                  We started A+ to bring those disciplines closer together — creating a more considered, connected approach to building digital solutions.
-                </p>
-              </div>
-            </div>
-            <div
-              className="about-work-collage"
-              aria-label="Selected A+ Digital Solutions work across brand identity and digital products"
-            >
-              <figure className="about-collage-figure is-primary">
-                <img
-                  src="/assets/clients/native_crate/jars_turmeric_ginger_approved.jpg"
-                  alt="Native Crate brand identity and spice packaging designed by A+ Digital Solutions"
-                />
-                <figcaption className="about-collage-cap">
-                  Brand Identity · Native Crate
-                </figcaption>
-              </figure>
-              <figure className="about-collage-figure is-secondary">
-                <img
-                  src="/assets/clients/tlp/tlp_reading_scene.jpg"
-                  alt="The Last Page literary brand identity by A+ Digital Solutions"
-                />
-                <figcaption className="about-collage-cap">
-                  The Last Page
-                </figcaption>
-              </figure>
-              <figure className="about-collage-figure is-secondary">
-                <img
-                  src="/assets/clients/breed/breed_perfume_bottle.jpg"
-                  alt="Breed Perfumes e-commerce storefront experience by A+ Digital Solutions"
-                />
-                <figcaption className="about-collage-cap">
-                  Breed Perfumes
-                </figcaption>
-              </figure>
-            </div>
+        {/* 02: Story */}
+        <section className="page-x section-y grid gap-10 overflow-x-clip border-t border-[#C2C8C3] md:grid-cols-12">
+          <h2
+            className="display-lg md:col-span-5"
+            data-reveal="left"
+            style={{ "--reveal-stagger": "0ms" } as React.CSSProperties}
+          >
+            We saw a gap, and decided to build differently.
+          </h2>
+          <div
+            className="space-y-6 md:col-span-6 md:col-start-7"
+            data-reveal="right"
+            style={{ "--reveal-stagger": "90ms" } as React.CSSProperties}
+          >
+            <p className="lede">
+              Working across different organisations, we kept meeting the same
+              problem. The people shaping a business&apos;s brand, designing its
+              digital experience and building its technology often worked apart
+              from one another.
+            </p>
+            <p>
+              The result was a disconnect between the original idea and what
+              finally reached customers. We started this company to bring those
+              disciplines closer together, and to take a more considered,
+              connected approach to solving problems.
+            </p>
+            <p>
+              That makes us part strategist, part studio and part technology
+              team. We help clients recognise opportunities, make better
+              decisions and move ideas forward, whatever form the answer takes.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* SECTION 3: HOW WE WORK */}
-      <section className="about-section about-section-cream">
-        <div className="container-wide">
-          <div className="about-work-head">
-            <div className="eyebrow-dark" style={{ marginBottom: "12px" }}>
-              <svg
-                viewBox="0 0 100 84"
-                style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
-                aria-hidden="true"
-              >
-                <path
-                  d="M 10 76 L 42 8 L 74 76"
-                  fill="none"
-                  stroke="#091A14"
-                  strokeWidth={3.8}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <line
-                  x1="24"
-                  y1="48"
-                  x2="92"
-                  y2="48"
-                  stroke="#091A14"
-                  strokeWidth={3.8}
-                  strokeLinecap="round"
-                />
-                <line
-                  x1="78"
-                  y1="34"
-                  x2="78"
-                  y2="62"
-                  stroke="#091A14"
-                  strokeWidth={3.8}
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span>How We Work</span>
-            </div>
-            <h2 className="about-h2">
-              One partner. From the first idea to the finished product.
+        {/* 03: Our Perspective Dark Band + Animated Outline Smiley */}
+        <section className="on-pine page-x section-y grid items-center gap-14 overflow-hidden lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p
+              className="eyebrow mb-6"
+              data-reveal="left"
+              style={{ "--reveal-stagger": "0ms" } as React.CSSProperties}
+            >
+              Our Perspective
+            </p>
+            <h2
+              className="display-hero max-w-[10em]"
+              data-reveal="left"
+              style={{ "--reveal-stagger": "90ms" } as React.CSSProperties}
+            >
+              Good ideas deserve more than the obvious.
             </h2>
-          </div>
-
-          <div className="about-stages">
-            <div className="about-stage-item">
-              <span className="about-stage-num">01 — THINK</span>
-              <h3>Think</h3>
-              <p>
-                We understand the business, identify the real problem and establish what success should look like.
-              </p>
-            </div>
-            <div className="about-stage-item">
-              <span className="about-stage-num">02 — CREATE</span>
-              <h3>Create</h3>
-              <p>
-                We bring the right creative and technical disciplines together to shape and build the solution.
-              </p>
-            </div>
-            <div className="about-stage-item">
-              <span className="about-stage-num">03 — DELIVER</span>
-              <h3>Deliver</h3>
-              <p>
-                We coordinate the work, manage quality and bring the finished solution to life.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: OUR STUDIO MODEL */}
-      <section className="about-section about-section-alabaster">
-        <div className="container-wide">
-          <div className="about-model-header">
-            <div>
-              <div className="eyebrow-dark" style={{ marginBottom: "12px" }}>
-                <svg
-                  viewBox="0 0 100 84"
-                  style={{ height: "12px", width: "auto", display: "block", flexShrink: 0 }}
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M 10 76 L 42 8 L 74 76"
-                    fill="none"
-                    stroke="#091A14"
-                    strokeWidth={3.8}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <line
-                    x1="24"
-                    y1="48"
-                    x2="92"
-                    y2="48"
-                    stroke="#091A14"
-                    strokeWidth={3.8}
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1="78"
-                    y1="34"
-                    x2="78"
-                    y2="62"
-                    stroke="#091A14"
-                    strokeWidth={3.8}
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span>Our Studio Model</span>
-              </div>
-              <h2 className="about-h2">
-                Focused minds. Complementary expertise.
-              </h2>
-            </div>
-            <div className="about-prose">
-              <p>
-                A+ is built around a close-knit core team and a wider network of carefully selected professionals. From product and design to engineering and specialist disciplines, we bring the right people together around the work.
-              </p>
-              <p className="about-lead-emphasis">
-                One connected approach. A shared standard of quality. A clear sense of responsibility.
-              </p>
-            </div>
+            <p
+              className="lede mt-7 max-w-xl text-tint"
+              data-reveal="up"
+              style={{ "--reveal-stagger": "160ms" } as React.CSSProperties}
+            >
+              We look beyond what&apos;s immediately in front of us to
+              understand the bigger picture, uncover opportunities and find
+              thoughtful ways to move ideas forward.
+            </p>
           </div>
 
           <div
-            className="about-model-connected"
-            aria-label="How A+ brings its core studio and specialist network together under one shared standard"
+            data-reveal="scale"
+            style={{ "--reveal-stagger": "120ms" } as React.CSSProperties}
+            className="mx-auto aspect-square w-56 select-none md:w-72 lg:col-span-4 lg:mr-0"
           >
-            <div className="about-model-node">
-              <small>01 — CORE STUDIO</small>
-              <strong>Core Studio</strong>
-              <span>Strategy, product thinking, design and engineering.</span>
-            </div>
-            <div className="about-model-connector" aria-hidden="true">
-              +
-            </div>
-            <div className="about-model-node">
-              <small>02 — SPECIALIST NETWORK</small>
-              <strong>Specialist Network</strong>
-              <span>
-                Carefully selected professionals brought in according to project needs.
-              </span>
-            </div>
-            <div className="about-model-connector" aria-hidden="true">
-              →
-            </div>
-            <div className="about-model-node is-anchor">
-              <small>03 — SHARED STANDARD</small>
-              <strong>Shared Standard</strong>
-              <span>
-                A+ coordinates the work and remains responsible for quality and delivery.
-              </span>
-            </div>
+            <OtherkindSmileyMotif variant="outline" interactive />
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* SECTION 5: CLOSING CTA */}
-      <section className="about-cta-wrap">
-        <div className="container-wide">
-          <div className="about-cta-panel">
-            <div className="about-cta-copy">
-              <h2>Have something worth building?</h2>
-              <p>
-                Let’s bring the right thinking, creativity and expertise together to make it happen.
-              </p>
-            </div>
-            <div className="about-cta-actions">
-              <Link href="/contact" className="btn-pill-light">
-                Partner With Us →
-              </Link>
-              <Link href="/case-studies" className="btn-pill-outline-light">
-                Explore Case Studies ↗
-              </Link>
+        {/* 04: Process (01 Think, 02 Create, 03 Deliver) */}
+        <section className="page-x section-y overflow-x-clip">
+          <h2
+            className="display-lg mb-14 max-w-[16em]"
+            data-reveal="left"
+            style={{ "--reveal-stagger": "0ms" } as React.CSSProperties}
+          >
+            One partner, from the first idea to the finished product.
+          </h2>
+          <ol className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+            {PROCESS_STEPS.map((step, idx) => (
+              <li
+                key={step.number}
+                data-reveal="up"
+                style={{ "--reveal-stagger": `${idx * 100}ms` } as React.CSSProperties}
+                className="rounded-2xl border border-[#C2C8C3] bg-mist p-6 md:last:col-span-2 lg:last:col-span-1"
+              >
+                <span className="text-xs font-medium tracking-wide tabular-nums text-index">
+                  {step.number}
+                </span>
+                <h3 className="mt-1.5 font-sans text-xl font-medium leading-7 text-pine">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 text-[0.95rem] leading-6 text-[#424845]">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* 05: Focused Minds, Complementary Expertise */}
+        <section className="overflow-x-clip bg-mist">
+          <div className="page-x section-y grid gap-12 md:grid-cols-12">
+            <h2
+              className="display-lg md:col-span-5"
+              data-reveal="left"
+              style={{ "--reveal-stagger": "0ms" } as React.CSSProperties}
+            >
+              Focused minds, complementary expertise.
+            </h2>
+            <div className="space-y-10 md:col-span-6 md:col-start-7">
+              {TEAM_STANDARDS.map((item, idx) => (
+                <div
+                  key={item.title}
+                  data-reveal="right"
+                  style={{ "--reveal-stagger": `${idx * 110}ms` } as React.CSSProperties}
+                >
+                  <h3 className="display-md text-pine">{item.title}</h3>
+                  <p className="mt-3 max-w-lg">{item.description}</p>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* 06: Why Work With Us */}
+        <section className="page-x section-y overflow-x-clip">
+          <h2
+            className="display-lg mb-12"
+            data-reveal="left"
+            style={{ "--reveal-stagger": "0ms" } as React.CSSProperties}
+          >
+            Why work with us
+          </h2>
+          <dl className="border-t border-[#C2C8C3]">
+            {WHY_WORK_WITH_US.map((item, idx) => (
+              <div
+                key={item.term}
+                data-reveal="up"
+                style={{ "--reveal-stagger": `${idx * 85}ms` } as React.CSSProperties}
+                className="grid gap-3 border-b border-[#C2C8C3] py-8 md:grid-cols-12 md:gap-8 md:py-10"
+              >
+                <dt className="display-md md:col-span-5">{item.term}</dt>
+                <dd className="max-w-xl text-[#424845] md:col-span-6 md:col-start-7">
+                  {item.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* 07: Final CTA Banner */}
+        <section className="on-pine page-x flex flex-col items-start gap-8 overflow-x-clip py-20 md:flex-row md:items-center md:justify-between md:py-24">
+          <h2
+            className="display-xl max-w-[12em]"
+            data-reveal="left"
+            style={{ "--reveal-stagger": "0ms" } as React.CSSProperties}
+          >
+            Have something in mind? Let&apos;s explore what&apos;s possible.
+          </h2>
+          <div
+            data-reveal="right"
+            style={{ "--reveal-stagger": "90ms" } as React.CSSProperties}
+          >
+            <Link
+              href="/contact"
+              className="group inline-flex h-13 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-fresh px-7 text-sm font-medium tracking-[0.01em] text-pine transition-colors duration-300 hover:bg-soft"
+            >
+              <span>Start a conversation</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </Link>
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </div>

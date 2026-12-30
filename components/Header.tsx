@@ -50,14 +50,14 @@ export default function Header() {
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-border bg-soft/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#253830] bg-pine text-soft backdrop-blur-md lg:border-border lg:bg-soft/95 lg:text-pine">
         <div className="page-x flex h-18 items-center justify-between gap-6 lg:h-20">
           <Link
             href="/"
             className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fresh"
             aria-label="Otherkind Technologies, home"
           >
-            <OtherkindLogo className="block h-auto w-34 text-pine lg:w-40" />
+            <OtherkindLogo className="block h-auto w-34 text-soft lg:w-40 lg:text-pine" />
           </Link>
 
           <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
@@ -86,7 +86,7 @@ export default function Header() {
             </Link>
           </nav>
 
-          {/* Mobile Menu Trigger (Circular Outline Button) */}
+          {/* Mobile Menu Trigger (Circular Outline Button on Mobile Obsidian Pine) */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
@@ -94,7 +94,7 @@ export default function Header() {
             aria-haspopup="dialog"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-dialog"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-input text-pine transition-colors duration-200 hover:border-pine hover:bg-mist lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-soft/30 text-soft transition-colors duration-200 hover:border-fresh hover:text-fresh lg:hidden"
           >
             <span className="flex flex-col items-end gap-[4.5px]" aria-hidden="true">
               <span className="block h-[1.5px] w-4 rounded-full bg-current" />

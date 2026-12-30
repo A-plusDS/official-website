@@ -26,33 +26,38 @@ const PERSPECTIVE_PILLARS = [
 
 export function HeroSection() {
   return (
-    <section className="page-x relative grid min-h-[calc(100svh-4.5rem)] content-center items-center gap-12 overflow-hidden bg-soft py-12 text-pine lg:min-h-[calc(100svh-5rem)] lg:grid-cols-12 lg:py-16">
-      {/* Mobile-only ambient smiling/winking motif sitting behind hero typography */}
+    <section className="page-x relative grid min-h-[calc(100svh-4.5rem)] content-end items-center gap-12 overflow-hidden bg-soft pb-12 pt-10 text-pine lg:min-h-[calc(100svh-5rem)] lg:content-center lg:grid-cols-12 lg:py-16">
+      {/* Mobile-only ambient smiling/winking motif anchored in the upper canvas above the bottom-veiled copy */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden lg:hidden"
+        className="pointer-events-none absolute inset-0 z-0 flex items-start justify-center overflow-hidden pt-4 sm:pt-8 lg:hidden"
       >
-        <div className="w-[min(86vw,25rem)] opacity-[0.42]">
-          <OtherkindSmileyMotif variant="ambient" interactive={false} />
+        <div className="flex aspect-square w-[min(116vw,34rem)] items-center justify-center opacity-90">
+          <OtherkindSmileyMotif
+            variant="ambient"
+            interactive={false}
+            className="w-full"
+          />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-soft/75 via-soft/45 to-soft/90" />
+        {/* Smooth bottom veil keeps upper face unobstructed while cradling lower typography */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-soft/55 via-[48%] to-soft/95" />
       </div>
 
-      {/* Left Column: Exact Lovable 8-col text block */}
-      <div className="relative z-10 lg:col-span-8">
-        <h1 className="display-hero fade-rise text-pine">
+      {/* Left Column: 7-col text block keeping 2-line hero headline & comfortable breathing room */}
+      <div className="relative z-10 lg:col-span-7">
+        <h1 className="display-hero fade-rise text-pine [text-shadow:0_1px_18px_rgba(253,253,252,0.92)] lg:[text-shadow:none]">
           Different thinking,
           <br /> better possibilities.
         </h1>
 
         <div className="fade-rise" style={{ animationDelay: "200ms" }}>
-          <p className="lede mt-7 max-w-[42rem] text-[#424845]">
+          <p className="lede mt-6 max-w-[42rem] font-medium text-pine/90 [text-shadow:0_1px_14px_rgba(253,253,252,0.95)] lg:mt-7 lg:font-normal lg:text-[#424845] lg:[text-shadow:none]">
             We help businesses turn ambitious ideas into thoughtful brands,
             products and solutions through a blend of strategy, creativity and
             technology.
           </p>
 
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3 lg:mt-9">
             <Link
               href="/work"
               className="group inline-flex h-13 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-pine px-7 text-sm font-medium tracking-[0.01em] text-soft transition-colors duration-300 hover:bg-fresh hover:text-pine"
@@ -63,7 +68,7 @@ export function HeroSection() {
 
             <Link
               href="/#what-we-do"
-              className="inline-flex h-13 items-center justify-center whitespace-nowrap rounded-full border border-[#7F8681] bg-soft/75 px-7 text-sm font-medium tracking-[0.01em] text-pine transition-colors duration-300 hover:border-pine hover:bg-mist lg:bg-transparent"
+              className="inline-flex h-13 items-center justify-center whitespace-nowrap rounded-full border border-[#7F8681] bg-soft/85 px-7 text-sm font-medium tracking-[0.01em] text-pine backdrop-blur-sm transition-colors duration-300 hover:border-pine hover:bg-mist lg:bg-transparent lg:backdrop-blur-none"
             >
               What we do
             </Link>
@@ -71,8 +76,8 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Right Column Desktop: Bigger Lovable organic Hero Smiley */}
-      <div className="relative z-10 hidden aspect-square select-none lg:col-span-4 lg:mr-0 lg:block lg:w-[21.5rem] lg:justify-self-end xl:w-[25rem]">
+      {/* Right Column Desktop: Commanding Lovable organic Hero Smiley matching mobile presence */}
+      <div className="relative z-10 hidden aspect-square select-none lg:col-span-5 lg:mr-0 lg:block lg:w-[23.5rem] lg:justify-self-end xl:w-[30rem]">
         <OtherkindSmileyMotif variant="solid" interactive />
       </div>
     </section>
