@@ -57,7 +57,7 @@ export default function Header() {
             className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fresh"
             aria-label="Otherkind Technologies, home"
           >
-            <OtherkindLogo className="block h-auto w-34 text-soft lg:w-40 lg:text-pine" />
+            <OtherkindLogo animateDots className="block h-auto w-34 text-soft lg:w-40 lg:text-pine" />
           </Link>
 
           <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
@@ -125,7 +125,7 @@ export default function Header() {
             aria-label="Otherkind Technologies, home"
             className="inline-block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fresh"
           >
-            <OtherkindLogo className="block h-auto w-34 text-soft" />
+            <OtherkindLogo animateDots className="block h-auto w-34 text-soft" />
           </Link>
 
           <button
