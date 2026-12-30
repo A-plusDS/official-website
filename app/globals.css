@@ -3,8 +3,28 @@
 @tailwind utilities;
 
 :root {
+  /* Otherkind Technologies Design System Tokens */
   --pine: #091A14;
   --pine-deep: #06130E;
+  --pine-raised: #0E1F19;
+  --soft: #FDFDFC;
+  --fresh: #28B463;
+  --gold: #C5A04B;
+  --mist: #F1F1F0;
+  --tint: #E1F5EB;
+  --eyebrow: #424845;
+  --index: #17733E;
+  --background: var(--soft);
+  --foreground: var(--pine);
+  --primary: var(--pine);
+  --primary-foreground: var(--soft);
+  --muted: var(--mist);
+  --muted-foreground: #424845;
+  --border: #C2C8C3;
+  --input: #7F8681;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Legacy tokens retained temporarily while subpages migrate step by step */
   --alabaster: #FAF9F5;
   --cream: #F3F1EA;
   --slate-dark: #7C8A84;
@@ -14,8 +34,19 @@
   --border-light: #E4E1D7;
   --border-dark: #1A3328;
   --success-bg: #E2EAE5;
-  --font-display: var(--font-sora), 'Sora', sans-serif;
-  --font-body: var(--font-inter), 'Inter', sans-serif;
+
+  --font-display: "Maharlika", var(--font-cormorant), "Cormorant Garamond", "Garamond", serif;
+  --font-body: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+.services-page,
+.case-studies-page,
+.about-page,
+.careers-page,
+.contact-page,
+.journal-page {
+  --font-display: var(--font-sora), "Sora", sans-serif;
+  font-size: 14px;
 }
 
 html {
@@ -23,10 +54,10 @@ html {
 }
 
 body {
-  background-color: var(--pine);
-  color: var(--pine);
-  font-family: var(--font-inter), 'Inter', sans-serif;
-  font-size: 14px;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -1587,6 +1618,481 @@ html.aplus-motion-ready [data-aplus-reveal="visible"] {
   html.aplus-motion-ready [data-aplus-reveal] {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================== */
+/* OTHERKIND TECHNOLOGIES — DESIGN SYSTEM PRIMITIVES & MOTION  */
+/* =========================================================== */
+.page-x {
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .page-x {
+    padding-inline: max(3rem, 50% - 37rem);
+  }
+}
+
+.section-y {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6.2vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.055;
+  letter-spacing: -0.02em;
+}
+
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.9vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.11;
+  letter-spacing: -0.018em;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.017em;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.6vw, 2rem);
+  font-weight: 500;
+  line-height: 1.19;
+  letter-spacing: -0.012em;
+}
+
+.display-sm {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.008em;
+}
+
+.lede {
+  font-size: 1.125rem;
+  line-height: 1.56;
+}
+
+.eyebrow {
+  color: var(--eyebrow);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  display: block;
+}
+
+.on-pine {
+  --background: var(--pine);
+  --foreground: var(--soft);
+  --primary: var(--soft);
+  --primary-foreground: var(--pine);
+  --muted: var(--pine-raised);
+  --muted-foreground: #B7CBC1;
+  --border: #394A43;
+  --input: #6F8279;
+  --eyebrow: var(--gold);
+  --index: var(--fresh);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.text-tint {
+  color: var(--tint);
+}
+
+.bg-pine-raised {
+  background-color: var(--pine-raised);
+}
+
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+  transition: text-decoration-color 0.25s ease, color 0.2s ease;
+}
+
+.arrow-link:hover {
+  text-decoration-color: var(--fresh);
+}
+
+/* Entrance & Scroll-Triggered Reveal Motion */
+@keyframes fade-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-rise {
+  animation: fade-rise 1s var(--ease-soft) both;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+.float-slow {
+  animation: 7s ease-in-out infinite float-slow;
+}
+
+/* Bidirectional State-of-the-Art Scroll Choreography */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 3.25rem, 0) scale(0.97);
+  filter: blur(6px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0ms;
+}
+
+/* Reverse exit direction upward when user scrolls down past the element */
+[data-reveal][data-reveal-exit="top"] {
+  transform: translate3d(0, -2.75rem, 0) scale(0.97);
+}
+
+/* Directional X-sweeps on desktop; balanced vertical-diagonal on mobile */
+[data-reveal="left"] {
+  transform: translate3d(-1.25rem, 2.25rem, 0) scale(0.98);
+}
+
+[data-reveal="right"] {
+  transform: translate3d(1.25rem, 2.25rem, 0) scale(0.98);
+}
+
+@media (min-width: 768px) {
+  [data-reveal="left"] {
+    transform: translate3d(-3.5rem, 0.75rem, 0) scale(0.98);
+  }
+  [data-reveal="right"] {
+    transform: translate3d(3.5rem, 0.75rem, 0) scale(0.98);
+  }
+  [data-reveal="left"][data-reveal-exit="top"] {
+    transform: translate3d(-2.25rem, -1.75rem, 0) scale(0.98);
+  }
+  [data-reveal="right"][data-reveal-exit="top"] {
+    transform: translate3d(2.25rem, -1.75rem, 0) scale(0.98);
+  }
+}
+
+/* Rich Showcase Media Rise + Scale Settle */
+[data-reveal="image"] {
+  transform: translate3d(0, 4rem, 0) scale(0.92);
+  filter: blur(8px);
+}
+
+[data-reveal="image"][data-reveal-exit="top"] {
+  transform: translate3d(0, -3rem, 0) scale(0.94);
+}
+
+/* Emblem / Crest Spring Scale */
+[data-reveal="scale"] {
+  transform: translate3d(0, 2.25rem, 0) scale(0.84) rotate(-4deg);
+  filter: blur(6px);
+}
+
+[data-reveal="scale"][data-reveal-exit="top"] {
+  transform: translate3d(0, -2.25rem, 0) scale(0.86) rotate(4deg);
+}
+
+/* Gallery Panels: preserve flex-grow transition alongside reveal opacity/transform/filter */
+[data-reveal="panel"] {
+  opacity: 0;
+  transform: translate3d(0, 3rem, 0) scale(0.95);
+  filter: blur(6px);
+  transition:
+    flex-grow 450ms var(--ease-soft),
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.19, 1, 0.22, 1),
+    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0ms;
+}
+
+[data-reveal="panel"][data-reveal-exit="top"] {
+  transform: translate3d(0, -2.5rem, 0) scale(0.96);
+}
+
+/* Sweeping Hairline Divider */
+[data-reveal="line"] {
+  position: relative;
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+[data-reveal="line"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, #394a43 0%, #28b463 50%, #394a43 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+[data-reveal="line"][data-revealed="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Wave SVG Stroke Draw + Dot Bloom */
+[data-reveal="wave"] {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  filter: blur(3px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.75s var(--ease-soft),
+    filter 0.55s ease;
+}
+
+[data-reveal="wave"] .ok-wave-stroke {
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+  transition: stroke-dashoffset 1.05s cubic-bezier(0.19, 1, 0.22, 1) 0.12s;
+}
+
+[data-reveal="wave"] .ok-wave-dot {
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-reveal="wave"][data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+[data-reveal="wave"][data-revealed="true"] .ok-wave-stroke {
+  stroke-dashoffset: 0;
+}
+
+[data-reveal="wave"][data-revealed="true"] .ok-wave-dot {
+  transform: scale(1);
+}
+
+/* Settled Visible State (Applies Stagger + Smooth Ease) */
+[data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  filter: blur(0);
+  transition-duration: 0.9s;
+  transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+  transition-delay: var(--reveal-stagger, 0ms);
+}
+
+[data-reveal="panel"][data-revealed="true"] {
+  transition-duration: 450ms, 0.78s, 0.88s, 0.65s;
+  transition-delay: 0ms, var(--reveal-stagger, 0ms), var(--reveal-stagger, 0ms), var(--reveal-stagger, 0ms);
+}
+
+/* Animated Bouncing Outer Shape + Wobbling, Blinking & Winking Inner Head */
+@keyframes okWholeBounce {
+  0%, 100% {
+    transform: translateY(0) scaleX(1.015) scaleY(0.985);
+  }
+  45% {
+    transform: translateY(-15px) scaleX(0.99) scaleY(1.015);
+  }
+}
+
+@keyframes okInnerHeadWobble {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: translate(-5px, -3px) rotate(-3.2deg);
+  }
+  50% {
+    transform: translate(2px, 3px) rotate(1.4deg);
+  }
+  75% {
+    transform: translate(5px, -2px) rotate(3.4deg);
+  }
+}
+
+@keyframes okSmileGentle {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: scaleX(1.06) scaleY(1.16);
+  }
+}
+
+.ok-smiley-wrap {
+  user-select: none;
+}
+
+.ok-smiley-wrap.is-solid {
+  transform-origin: center bottom;
+  animation: okWholeBounce 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.ok-smiley-wrap.is-outline {
+  transform-origin: center bottom;
+  animation: okWholeBounce 3.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.ok-smiley-wrap.is-ambient {
+  animation: okWholeBounce 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.ok-inner-head {
+  animation: okInnerHeadWobble 4.4s ease-in-out infinite;
+  transition: transform 0.35s var(--ease-soft);
+}
+
+.ok-smiley-wrap.is-winking .ok-inner-head {
+  transform: rotate(3.8deg) translate(3px, -2px);
+}
+
+.ok-eye-circle {
+  opacity: 1;
+  transform: scaleY(1);
+  transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.06s ease;
+}
+
+.ok-eye-circle.is-closed {
+  opacity: 0;
+  transform: scaleY(0.12);
+}
+
+.ok-eye-wink {
+  opacity: 0;
+  transform: scaleY(0.7);
+  transform-origin: center;
+  transition: opacity 0.06s ease, transform 0.09s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ok-eye-wink.is-visible {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.ok-smile-path {
+  animation: okSmileGentle 4.2s ease-in-out infinite;
+  transition: transform 0.3s var(--ease-soft);
+}
+
+.ok-smiley-wrap.is-smiling-deep .ok-smile-path,
+.ok-smiley-wrap.is-hovered .ok-smile-path {
+  transform: scaleX(1.09) scaleY(1.24) translateY(1px);
+}
+
+/* Custom Two-Dot Fresh Green Cursor (Desktop Only) */
+html[data-cursor="dots"],
+html[data-cursor="dots"] :is(a, button, label, summary, [role="option"], [role="combobox"], [role="button"]) {
+  cursor: none;
+}
+
+.ok-dot-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+  margin: -4.5px 0 0 -11px;
+  transition: opacity 0.22s ease;
+  will-change: transform;
+}
+
+.ok-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background-color: #28B463;
+  box-shadow: 0 0 0 1px rgba(9, 26, 20, 0.14);
+  transition: transform 0.22s var(--ease-soft), background-color 0.2s ease;
+}
+
+.ok-dot-cursor.is-pointer .ok-dot:first-child {
+  transform: translateX(-3px) scale(1.25);
+}
+
+.ok-dot-cursor.is-pointer .ok-dot:last-child {
+  transform: translateX(3px) scale(1.25);
+}
+
+.ok-dot-cursor.is-pressed .ok-dot {
+  transform: scale(0.75);
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
+  .ok-dot-cursor {
+    display: none !important;
+  }
+}
+
+[data-reveal="wave"][data-revealed="false"] .ok-wave-dot,
+[data-reveal="wave"][data-revealed="false"] .ok-wave-stroke {
+  transition-delay: 0ms !important;
+  transition-duration: 0.4s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-rise,
+  .float-slow,
+  .ok-smiley-wrap.is-solid,
+  .ok-smiley-wrap.is-outline,
+  .ok-smiley-wrap.is-ambient,
+  .ok-inner-head,
+  .ok-smile-path {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  [data-reveal="line"]::after {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+  [data-reveal="wave"] .ok-wave-stroke {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  [data-reveal="wave"] .ok-wave-dot {
+    transform: scale(1) !important;
     transition: none !important;
   }
 }

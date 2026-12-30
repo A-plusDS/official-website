@@ -1,179 +1,208 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import BrandLogo from "./BrandLogo";
+import OtherkindLogo from "@/components/OtherkindLogo";
+
+const EXPLORE_LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/work", label: "Work" },
+  { href: "/careers", label: "Careers" },
+  { href: "/contact", label: "Let's Talk" },
+];
+
+const SERVICE_LINKS = [
+  {
+    href: "/services/brand-strategy-creative",
+    label: "Brand Strategy & Creative",
+  },
+  {
+    href: "/services/ui-ux-product-design",
+    label: "UI/UX & Product Design",
+  },
+  {
+    href: "/services/websites-digital-experiences",
+    label: "Websites & Digital Experiences",
+  },
+  {
+    href: "/services/software-product-development",
+    label: "Software & Product Development",
+  },
+  {
+    href: "/services/ai-automation-intelligent-systems",
+    label: "AI Automation & Intelligent Systems",
+  },
+  {
+    href: "/services/digital-consulting-quality-assurance",
+    label: "Digital Consulting & Quality Assurance",
+  },
+];
 
 export default function Footer() {
-  const [servicesOpen, setServicesOpen] = useState(true);
-  const [studioOpen, setStudioOpen] = useState(false);
-
-  const toggleGroup = (which: "services" | "studio") => {
-    if (typeof window !== "undefined" && window.innerWidth > 640) return;
-    if (which === "services") setServicesOpen((prev) => !prev);
-    if (which === "studio") setStudioOpen((prev) => !prev);
-  };
-
-  const scrollToTop = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <footer className="site-footer">
-      <div className="container-wide">
-        <div className="footer-grid">
-          <div className="footer-brand-col">
-            <Link href="/" className="nav-brand-link" aria-label="A+ Digital Solutions">
-              <BrandLogo mode="light" variant="lockup" />
-            </Link>
-            <p className="footer-brand-desc">
-              A creative digital partner shaping strategy, brand identity, product design, and custom software for ambitious teams.
-            </p>
-            <div className="footer-contact-stack">
+    <footer className="on-pine page-x overflow-x-clip border-t border-[#394A43] pb-10 pt-16">
+      <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        {/* Brand Column */}
+        <div
+          className="lg:col-span-4"
+          data-reveal="up"
+          style={{ "--reveal-stagger": "0ms" } as React.CSSProperties}
+        >
+          <Link
+            href="/"
+            aria-label="Otherkind Technologies, home"
+            className="inline-block rounded-md transition-opacity duration-300 ease-soft hover:opacity-90"
+          >
+            <OtherkindLogo className="block h-auto w-40 text-soft" />
+          </Link>
+          <p className="display-sm mt-5 max-w-xs text-soft">
+            Different thinking, better possibilities.
+          </p>
+        </div>
+
+        {/* Explore Column */}
+        <nav
+          aria-label="Footer"
+          className="lg:col-span-2"
+          data-reveal="up"
+          style={{ "--reveal-stagger": "80ms" } as React.CSSProperties}
+        >
+          <h2 className="eyebrow mb-2">Explore</h2>
+          <ul>
+            {EXPLORE_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-block py-1.5 text-sm text-soft transition-colors duration-200 hover:text-fresh"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Our Services Column */}
+        <nav
+          aria-label="Services"
+          className="lg:col-span-3"
+          data-reveal="up"
+          style={{ "--reveal-stagger": "160ms" } as React.CSSProperties}
+        >
+          <h2 className="eyebrow mb-2">Our Services</h2>
+          <ul>
+            {SERVICE_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-block py-1.5 text-sm text-soft transition-colors duration-200 hover:text-fresh"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Connect Column */}
+        <div
+          className="lg:col-span-3"
+          data-reveal="up"
+          style={{ "--reveal-stagger": "240ms" } as React.CSSProperties}
+        >
+          <h2 className="eyebrow mb-2">Connect</h2>
+          <ul>
+            <li>
               <a
                 href="mailto:otherkindtechnologies@gmail.com"
-                className="footer-email-pill"
+                className="inline-block py-1.5 text-sm text-soft transition-colors duration-200 hover:text-fresh"
               >
-                <span>otherkindtechnologies@gmail.com</span>
-                <span>↗</span>
+                otherkindtechnologies<wbr />@gmail.com
               </a>
-              <div className="footer-socials" aria-label="Social Media Channels">
-                <a
-                  href="#instagram-url"
-                  className="social-slot-pill"
-                  title="Instagram URL slot ready"
-                >
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                  </svg>
-                  <span>Instagram</span>
-                </a>
-                <a
-                  href="#linkedin-url"
-                  className="social-slot-pill"
-                  title="LinkedIn URL slot ready"
-                >
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect x="2" y="9" width="4" height="12" />
-                    <circle cx="4" cy="4" r="2" />
-                  </svg>
-                  <span>LinkedIn</span>
-                </a>
-                <a
-                  href="#x-url"
-                  className="social-slot-pill"
-                  title="X URL slot ready"
-                >
-                  <svg
-                    width="11"
-                    height="11"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
-                    <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
-                  </svg>
-                  <span>X</span>
-                </a>
-              </div>
-            </div>
-          </div>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/2347039034353"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block py-1.5 text-sm text-soft transition-colors duration-200 hover:text-fresh"
+              >
+                WhatsApp +234 703 903 4353
+              </a>
+            </li>
+          </ul>
 
-          <div className={`footer-group ${servicesOpen ? "open" : ""}`}>
-            <button
-              type="button"
-              className="footer-col-title"
-              onClick={() => toggleGroup("services")}
-            >
-              <span>Services</span>
-              <span className="footer-col-plus">{servicesOpen ? "−" : "+"}</span>
-            </button>
-            <ul className="footer-links-list">
-              <li>
-                <Link href="/services#branding">Brand, Strategy &amp; Graphic Design</Link>
-              </li>
-              <li>
-                <Link href="/services#design">UI/UX &amp; Product Design</Link>
-              </li>
-              <li>
-                <Link href="/services#web">Web Engineering</Link>
-              </li>
-              <li>
-                <Link href="/services#wordpress">WordPress Studio</Link>
-              </li>
-              <li>
-                <Link href="/services#software">Web Apps, Mobile &amp; SaaS</Link>
-              </li>
-              <li>
-                <Link href="/services#qa">Consulting &amp; QA Support</Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className={`footer-group ${studioOpen ? "open" : ""}`}>
-            <button
-              type="button"
-              className="footer-col-title"
-              onClick={() => toggleGroup("studio")}
-            >
-              <span>Studio</span>
-              <span className="footer-col-plus">{studioOpen ? "−" : "+"}</span>
-            </button>
-            <ul className="footer-links-list">
-              <li>
-                <Link href="/">Home</Link>
-              </li>
-              <li>
-                <Link href="/case-studies">Case Studies</Link>
-              </li>
-              <li>
-                <Link href="/about">About</Link>
-              </li>
-              <li>
-                <Link href="/insights">Insights</Link>
-              </li>
-              <li>
-                <Link href="/careers">Careers</Link>
-              </li>
-              <li>
-                <Link href="/contact">Contact</Link>
-              </li>
-            </ul>
-          </div>
+          <ul className="mt-3 flex gap-2">
+            <li>
+              <a
+                href="https://www.linkedin.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="grid size-10 place-items-center rounded-full border border-[#394A43] text-tint transition-colors duration-200 hover:border-fresh hover:text-fresh"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="size-[1.1rem]"
+                >
+                  <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.86V21h-4v-5.1c0-1.27-.03-2.9-1.8-2.9-1.82 0-2.1 1.38-2.1 2.8V21h-4.5V9.75Z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="grid size-10 place-items-center rounded-full border border-[#394A43] text-tint transition-colors duration-200 hover:border-fresh hover:text-fresh"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                  className="size-[1.1rem]"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.2"
+                    cy="6.8"
+                    r="1.1"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+              </a>
+            </li>
+          </ul>
         </div>
+      </div>
 
-        <div className="footer-bottom">
-          <span>© 2026 A+ Digital Solutions. Strategy · Brand Craft · Technology.</span>
-          <button type="button" onClick={scrollToTop} className="footer-top-link">
-            Back to top ↑
-          </button>
-        </div>
+      {/* Legal Bottom Row */}
+      <div className="mt-14 flex flex-col gap-3 border-t border-[#394A43] pt-6 text-sm text-[#B7CBC1] sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 Otherkind Technologies. All rights reserved.</p>
+        <ul className="flex gap-6">
+          <li>
+            <Link
+              href="/privacy"
+              className="inline-block py-1.5 text-sm transition-colors duration-200 hover:text-fresh"
+            >
+              Privacy Policy
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/terms"
+              className="inline-block py-1.5 text-sm transition-colors duration-200 hover:text-fresh"
+            >
+              Terms of Service
+            </Link>
+          </li>
+        </ul>
       </div>
     </footer>
   );

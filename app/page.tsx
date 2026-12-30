@@ -1,22 +1,27 @@
-import "./home.css";
 import Header from "@/components/Header";
-import HomeHero from "@/components/HomeHero";
-import HomeServicesStage from "@/components/HomeServicesStage";
-import HomeCaseStudies from "@/components/HomeCaseStudies";
-import HomePartnerStage from "@/components/HomePartnerStage";
-import HomeContactBand from "@/components/HomeContactBand";
 import Footer from "@/components/Footer";
+import {
+  HeroSection,
+  PerspectiveSection,
+  WhatWeDoSection,
+  SelectedWorkSection,
+  AboutOtherkindSection,
+  FinalCtaSection,
+} from "@/components/home/HomepageSections";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#091A14] handover-home">
+    <div className="flex min-h-screen flex-col bg-soft text-pine">
       <Header />
-      <HomeHero />
-      <HomeServicesStage />
-      <HomeCaseStudies />
-      <HomePartnerStage />
-      <HomeContactBand />
+      <main id="main" className="flex-1">
+        <HeroSection />
+        <PerspectiveSection />
+        <WhatWeDoSection />
+        <SelectedWorkSection />
+        <AboutOtherkindSection />
+        <FinalCtaSection />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

@@ -1,12 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora, Playfair_Display, Cormorant_Garamond, Montserrat } from "next/font/google";
+import {
+  Inter,
+  Sora,
+  Playfair_Display,
+  Cormorant_Garamond,
+  Montserrat,
+} from "next/font/google";
 import "./globals.css";
 import GlobalRevealObserver from "@/components/GlobalRevealObserver";
+import OtherkindDotCursor from "@/components/OtherkindDotCursor";
 import { getSiteUrl } from "@/lib/site-url";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -49,24 +56,24 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "A+ Digital Solutions | Strategy, Brand Design & Software Studio",
-    template: "%s | A+ Digital Solutions",
+    default: "Otherkind Technologies | Different thinking, better possibilities.",
+    template: "%s | Otherkind Technologies",
   },
   description:
-    "A+ Digital Solutions is an independent digital studio bringing strategy, brand identity, product design, web engineering, and custom software together.",
+    "We help businesses turn ambitious ideas into thoughtful brands, products and solutions through a blend of strategy, creativity and technology.",
   keywords: [
-    "A+ Digital Solutions",
+    "Otherkind Technologies",
     "brand strategy",
     "brand identity design",
     "UI/UX product design",
-    "custom software development",
-    "WordPress development studio",
+    "software product development",
+    "AI automation workflows",
+    "digital consulting",
     "web engineering",
-    "digital design studio",
   ],
-  authors: [{ name: "A+ Digital Solutions", url: siteUrl }],
-  creator: "A+ Digital Solutions",
-  publisher: "A+ Digital Solutions",
+  authors: [{ name: "Otherkind Technologies", url: siteUrl }],
+  creator: "Otherkind Technologies",
+  publisher: "Otherkind Technologies",
   formatDetection: {
     email: false,
     address: false,
@@ -76,30 +83,30 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "A+ Digital Solutions | Strategy, Brand Design & Software Studio",
+    title: "Otherkind Technologies | Different thinking, better possibilities.",
     description:
-      "A+ Digital Solutions is an independent digital studio bringing strategy, brand identity, product design, web engineering, and custom software together.",
+      "We help businesses turn ambitious ideas into thoughtful brands, products and solutions through a blend of strategy, creativity and technology.",
     url: siteUrl,
-    siteName: "A+ Digital Solutions",
+    siteName: "Otherkind Technologies",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/assets/hero_architectural_courtyard.jpg",
-        secureUrl: `${siteUrl}/assets/hero_architectural_courtyard.jpg`,
-        width: 1376,
-        height: 768,
-        type: "image/jpeg",
-        alt: "A+ Digital Solutions architectural courtyard studio",
+        url: "/assets/otherkind/otherkind-logo.png",
+        secureUrl: `${siteUrl}/assets/otherkind/otherkind-logo.png`,
+        width: 1184,
+        height: 336,
+        type: "image/png",
+        alt: "Otherkind Technologies",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "A+ Digital Solutions | Strategy, Brand Design & Software Studio",
+    title: "Otherkind Technologies | Different thinking, better possibilities.",
     description:
-      "A+ Digital Solutions is an independent digital studio bringing strategy, brand identity, product design, web engineering, and custom software together.",
-    images: ["/assets/hero_architectural_courtyard.jpg"],
+      "We help businesses turn ambitious ideas into thoughtful brands, products and solutions through a blend of strategy, creativity and technology.",
+    images: ["/assets/otherkind/otherkind-logo.png"],
   },
   robots: {
     index: true,
@@ -113,9 +120,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/assets/favicon.svg",
-    shortcut: "/assets/favicon.svg",
-    apple: "/assets/favicon.svg",
+    icon: "/assets/otherkind/favicon.svg",
+    shortcut: "/assets/otherkind/favicon.svg",
+    apple: "/assets/otherkind/favicon.svg",
   },
 };
 
@@ -125,18 +132,17 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      "name": "A+ Digital Solutions",
+      "name": "Otherkind Technologies",
       "url": siteUrl,
-      "logo": `${siteUrl}/assets/logos/aplus_mark_dark.svg`,
+      "logo": `${siteUrl}/assets/otherkind/favicon.svg`,
       "description":
-        "A creative digital partner shaping strategy, brand identity, product design, and custom software for ambitious teams.",
+        "We help businesses turn ambitious ideas into thoughtful brands, products and solutions through a blend of strategy, creativity and technology.",
       "email": "otherkindtechnologies@gmail.com",
-      "sameAs": ["https://github.com/A-plusDS"],
     },
     {
       "@type": "ProfessionalService",
       "@id": `${siteUrl}/#service`,
-      "name": "A+ Digital Solutions",
+      "name": "Otherkind Technologies",
       "url": siteUrl,
       "parentOrganization": {
         "@id": `${siteUrl}/#organization`,
@@ -144,49 +150,31 @@ const jsonLd = {
       "areaServed": "Global",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Studio Services",
+        "name": "Disciplines & Services",
         "itemListElement": [
           {
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Brand Strategy & Graphic Craft",
-            },
+            "itemOffered": { "@type": "Service", "name": "Brand Strategy & Creative" },
           },
           {
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "UI/UX & Product Design",
-            },
+            "itemOffered": { "@type": "Service", "name": "UI/UX & Product Design" },
           },
           {
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Web Engineering & Bespoke Portfolios",
-            },
+            "itemOffered": { "@type": "Service", "name": "Websites & Digital Experiences" },
           },
           {
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Tailored WordPress Studio",
-            },
+            "itemOffered": { "@type": "Service", "name": "Software & Product Development" },
           },
           {
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Custom Software & Web Applications",
-            },
+            "itemOffered": { "@type": "Service", "name": "AI Automation & Intelligent Systems" },
           },
           {
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Quality Assurance & Systems Auditing",
-            },
+            "itemOffered": { "@type": "Service", "name": "Digital Consulting & Quality Assurance" },
           },
         ],
       },
@@ -195,7 +183,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       "url": siteUrl,
-      "name": "A+ Digital Solutions",
+      "name": "Otherkind Technologies",
       "publisher": {
         "@id": `${siteUrl}/#organization`,
       },
@@ -220,10 +208,10 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <OtherkindDotCursor />
         <GlobalRevealObserver />
         {children}
       </body>
     </html>
   );
 }
-

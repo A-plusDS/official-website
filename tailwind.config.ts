@@ -12,20 +12,38 @@ const config: Config = {
         pine: {
           DEFAULT: "#091A14",
           deep: "#06130E",
+          raised: "#0E1F19",
         },
+        soft: "#FDFDFC",
+        fresh: "#28B463",
+        gold: "#C5A04B",
+        mist: "#F1F1F0",
+        tint: "#E1F5EB",
+        eyebrow: "#424845",
+        index: "#17733E",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
+        primary: {
+          DEFAULT: "var(--primary)",
+          foreground: "var(--primary-foreground)",
+        },
+        muted: {
+          DEFAULT: "var(--muted)",
+          foreground: "var(--muted-foreground)",
+          dark: "#B7C5BF",
+          card: "#C4D0CB",
+        },
+        border: {
+          DEFAULT: "var(--border)",
+          light: "#E4E1D7",
+          dark: "#1A3328",
+        },
+        input: "var(--input)",
         alabaster: "#FAF9F5",
         cream: "#F3F1EA",
         slate: {
           dark: "#7C8A84",
           light: "#5C6A64",
-        },
-        muted: {
-          dark: "#B7C5BF",
-          card: "#C4D0CB",
-        },
-        border: {
-          light: "#E4E1D7",
-          dark: "#1A3328",
         },
         success: {
           surface: "#E2EAE5",
@@ -65,11 +83,22 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "sans-serif"],
-        display: ["var(--font-sora)", "Sora", "sans-serif"],
+        sans: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: [
+          "Maharlika",
+          "var(--font-cormorant)",
+          "'Cormorant Garamond'",
+          "Garamond",
+          "serif",
+        ],
         serif: ["var(--font-playfair)", "'Playfair Display'", "Georgia", "serif"],
         editorial: ["var(--font-cormorant)", "'Cormorant Garamond'", "Georgia", "serif"],
         montserrat: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
+      },
+      spacing: {
+        13: "3.25rem",
+        18: "4.5rem",
+        34: "8.5rem",
       },
       maxWidth: {
         container: "1100px",
@@ -79,10 +108,12 @@ const config: Config = {
         sheet: "24px",
         feature: "20px",
       },
+      transitionTimingFunction: {
+        soft: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
     },
   },
   plugins: [],
 };
 
 export default config;
-

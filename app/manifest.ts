@@ -2,21 +2,20 @@ import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "A+ Digital Solutions",
-    short_name: "A+ DS",
+    name: "Otherkind Technologies",
+    short_name: "Otherkind",
     description:
-      "A creative digital partner shaping strategy, brand identity, product design, and custom software for ambitious teams.",
+      "We help businesses turn ambitious ideas into thoughtful brands, products and solutions through a blend of strategy, creativity and technology.",
     start_url: "/",
     display: "standalone",
-    background_color: "#091A14",
+    background_color: "#FDFDFC",
     theme_color: "#091A14",
     icons: [
       {
-        src: "/assets/favicon.svg",
+        src: "/assets/otherkind/favicon.svg",
         sizes: "any",
         type: "image/svg+xml",
       },
     ],
   };
 }
-
