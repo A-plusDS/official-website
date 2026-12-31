@@ -139,6 +139,10 @@ const jsonLd = {
         "We help businesses turn ambitious ideas into thoughtful brands, products and solutions through a blend of strategy, creativity and technology.",
       "email": "otherkindtechnologies@gmail.com",
       "telephone": "+2347039034353",
+      "sameAs": [
+        "https://www.linkedin.com/in/otherkind-technologies-376967459",
+        "https://www.instagram.com/otherkindtechnologies",
+      ],
     },
     {
       "@type": "ProfessionalService",

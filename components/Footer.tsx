@@ -134,7 +134,7 @@ export default function Footer() {
           <ul className="mt-3 flex gap-2">
             <li>
               <a
-                href="https://www.linkedin.com"
+                href="https://www.linkedin.com/in/otherkind-technologies-376967459"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
@@ -152,7 +152,7 @@ export default function Footer() {
             </li>
             <li>
               <a
-                href="https://www.instagram.com"
+                href="https://www.instagram.com/otherkindtechnologies"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
