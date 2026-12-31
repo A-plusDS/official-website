@@ -537,7 +537,7 @@ export default function ContactEnquiryForm() {
           Your message wasn&apos;t sent. Please try again, or email us at{" "}
           <a
             href="mailto:otherkindtechnologies@gmail.com"
-            className="break-all underline underline-offset-4"
+            className="underline underline-offset-4"
           >
             otherkindtechnologies@gmail.com
           </a>
