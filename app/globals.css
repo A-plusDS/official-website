@@ -2211,6 +2211,68 @@ html[data-cursor="dots"] :is(a, button, label, summary, [role="option"], [role="
   transition-duration: 0.4s !important;
 }
 
+/* Obsidian Green Paint Brush Stroke Under "Otherkind" Copy Mentions */
+@keyframes okBrushSweep {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.25;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+.ok-brand-brush {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ok-brand-brush-svg {
+  position: absolute;
+  left: -0.08em;
+  right: -0.08em;
+  bottom: -0.24em;
+  width: calc(100% + 0.16em);
+  height: 0.42em;
+  pointer-events: none;
+  color: #091A14;
+  transform-origin: center center;
+  transition:
+    clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    opacity 0.45s ease 0.1s,
+    transform 0.35s var(--ease-soft);
+}
+
+.on-pine .ok-brand-brush-svg {
+  color: var(--fresh);
+}
+
+[data-reveal="brush"] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+[data-reveal="brush"] .ok-brand-brush-svg {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.25;
+}
+
+[data-reveal="brush"][data-revealed="true"] .ok-brand-brush-svg {
+  clip-path: inset(0 0% 0 0);
+  opacity: 1;
+}
+
+.ok-brand-brush.is-immediate .ok-brand-brush-svg {
+  animation: okBrushSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+}
+
+.ok-brand-brush:hover .ok-brand-brush-svg {
+  transform: scaleX(1.03) scaleY(1.12);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fade-rise,
   .float-slow,
@@ -2220,8 +2282,15 @@ html[data-cursor="dots"] :is(a, button, label, summary, [role="option"], [role="
   .ok-inner-head,
   .ok-smile-path,
   .ok-logo-dot-l,
-  .ok-logo-dot-r {
+  .ok-logo-dot-r,
+  .ok-brand-brush.is-immediate .ok-brand-brush-svg {
     animation: none !important;
+  }
+  .ok-brand-brush-svg,
+  [data-reveal="brush"] .ok-brand-brush-svg {
+    clip-path: inset(0 0% 0 0) !important;
+    opacity: 1 !important;
+    transition: none !important;
   }
   [data-reveal] {
     opacity: 1 !important;

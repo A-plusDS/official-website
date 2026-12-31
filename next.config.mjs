@@ -40,6 +40,65 @@ const nextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/case-studies",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/portfolio",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/breed-perfumes",
+        destination: "/work/breed-perfumes",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/event-ai",
+        destination: "/work/evently-ai",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/griggs-hospital",
+        destination: "/work/griggs-specialist-hospital",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/the-bold-reviews",
+        destination: "/work/the-bold-reviews",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/the-last-page",
+        destination: "/work/the-last-page",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/vd-autos",
+        destination: "/work/vd-autos",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/:path*",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/insights",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/insights/:path*",
+        destination: "/",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

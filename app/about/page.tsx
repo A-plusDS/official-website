@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import OtherkindSmileyMotif from "@/components/OtherkindSmileyMotif";
+import { OtherkindBrandMark } from "@/components/OtherkindBrandMark";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -96,7 +97,9 @@ export default function AboutPage() {
         {/* 01: Hero */}
         <section className="page-x section-y grid items-end gap-8 overflow-x-clip lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-8">
-            <p className="eyebrow mb-6">About Otherkind</p>
+            <p className="eyebrow mb-6">
+              About <OtherkindBrandMark alwaysDraw>Otherkind</OtherkindBrandMark>
+            </p>
             <h1 className="display-hero fade-rise max-w-[11.5em]">
               An independent company for ambitious ideas.
             </h1>

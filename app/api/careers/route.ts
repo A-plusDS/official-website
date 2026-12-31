@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
-
-const RESEND_API_URL = "https://api.resend.com/emails";
-const DEFAULT_TO_EMAIL = "otherkindtechnologies@gmail.com";
-const DEFAULT_FROM_EMAIL = "Otherkind Technologies <onboarding@resend.dev>";
+import {
+  buildVisitorConfirmationEmail,
+  escapeHtml,
+  getMailConfig,
+  sendWithRateGuard,
+} from "@/lib/resend-mail";
 
 const ALLOWED_DISCIPLINES = new Set([
   "Brand Strategy & Creative",
@@ -11,15 +13,6 @@ const ALLOWED_DISCIPLINES = new Set([
   "Software & AI Systems",
   "Strategy & Consulting",
 ]);
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 function normalizeUrl(raw: string): string | null {
   const trimmed = raw.trim();
@@ -89,7 +82,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const { apiKey, toEmail, fromEmail, siteUrl } = getMailConfig();
   if (!apiKey) {
     return NextResponse.json(
       { ok: false, error: "Resend API key is not configured on the server." },
@@ -97,17 +90,13 @@ export async function POST(request: Request) {
     );
   }
 
-  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || DEFAULT_TO_EMAIL;
-  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
-  const subject = `Open Application (${discipline}) | ${name}`;
-
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safeDiscipline = escapeHtml(discipline);
   const safePortfolio = normalizedPortfolio ? escapeHtml(normalizedPortfolio) : "";
   const safeNote = escapeHtml(note).replace(/\n/g, "<br />");
 
-  const html = `
+  const studioHtml = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FDFDFC; padding: 28px 18px; color: #091A14;">
       <div style="max-width: 580px; margin: 0 auto; background: #FFFFFF; border: 1px solid #C2C8C3; border-radius: 16px; overflow: hidden;">
         <div style="background: #091A14; color: #FDFDFC; padding: 22px 26px;">
@@ -146,7 +135,7 @@ export async function POST(request: Request) {
     </div>
   `.trim();
 
-  const text = [
+  const studioText = [
     "Open Application",
     "",
     `Full name: ${name}`,
@@ -157,43 +146,53 @@ export async function POST(request: Request) {
     note,
   ].join("\n");
 
-  try {
-    const resendRes = await fetch(RESEND_API_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: email,
-        subject,
-        html,
-        text,
-      }),
-    });
+  const visitorConfirmation = buildVisitorConfirmationEmail({
+    name,
+    email,
+    eyebrow: "Application Received",
+    heading: "Thank you for introducing yourself, {firstName}.",
+    leadCopy:
+      "We've received your open application at Otherkind Technologies. We review thoughtful introductions carefully and will reach out to this email if there's a strong fit.",
+    summaryRows: [
+      { label: "Discipline", value: discipline },
+      ...(normalizedPortfolio
+        ? [{ label: "Portfolio link", value: normalizedPortfolio }]
+        : []),
+      { label: "Email", value: email },
+    ],
+    messageLabel: "Your note",
+    messageBody: note,
+    ctaLabel: "See how we work",
+    ctaHref: `${siteUrl}/about`,
+    studioEmail: toEmail,
+  });
 
-    const data = (await resendRes.json().catch(() => null)) as {
-      id?: string;
-      message?: string;
-    } | null;
-
-    if (!resendRes.ok) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: data?.message || "Failed to send email via Resend.",
-        },
-        { status: 502 }
-      );
+  const result = await sendWithRateGuard(
+    apiKey,
+    {
+      from: fromEmail,
+      to: [toEmail],
+      reply_to: email,
+      subject: `Open Application (${discipline}) | ${name}`,
+      html: studioHtml,
+      text: studioText,
+    },
+    {
+      from: fromEmail,
+      to: [email],
+      reply_to: toEmail,
+      subject: visitorConfirmation.subject,
+      html: visitorConfirmation.html,
+      text: visitorConfirmation.text,
     }
+  );
 
-    return NextResponse.json({ ok: true, id: data?.id });
-  } catch {
+  if (!result.ok) {
     return NextResponse.json(
-      { ok: false, error: "Network error while contacting email service." },
+      { ok: false, error: result.error },
       { status: 502 }
     );
   }
+
+  return NextResponse.json({ ok: true, id: result.id });
 }

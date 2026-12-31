@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import OtherkindSmileyMotif from "@/components/OtherkindSmileyMotif";
+import { OtherkindBrandMark } from "@/components/OtherkindBrandMark";
 import WhatWeDoGallery from "@/components/home/WhatWeDoGallery";
 
 const PERSPECTIVE_PILLARS = [
@@ -443,7 +444,9 @@ export function AboutOtherkindSection() {
           data-reveal="left"
           style={{ "--reveal-stagger": "0ms" } as React.CSSProperties}
         >
-          <p className="eyebrow mb-4">About Otherkind</p>
+          <p className="eyebrow mb-4">
+            About <OtherkindBrandMark>Otherkind</OtherkindBrandMark>
+          </p>
           <h2 className="display-xl max-w-[7em]">
             We see the bigger picture.
           </h2>
@@ -504,10 +507,10 @@ export function AboutOtherkindSection() {
           problem or recognise an opportunity they&apos;ve overlooked.
         </p>
         <p className="lede text-[#424845]">
-          At Otherkind, we help businesses navigate those possibilities. We
-          bring together strategy, creativity and technology, working
-          collaboratively to develop thoughtful solutions that move businesses
-          forward.
+          At <OtherkindBrandMark>Otherkind</OtherkindBrandMark>, we help
+          businesses navigate those possibilities. We bring together strategy,
+          creativity and technology, working collaboratively to develop
+          thoughtful solutions that move businesses forward.
         </p>
         <p className="lede text-[#424845]">
           We believe meaningful work comes from understanding the bigger

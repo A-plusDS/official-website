@@ -1,17 +1,10 @@
 import { NextResponse } from "next/server";
-
-const RESEND_API_URL = "https://api.resend.com/emails";
-const DEFAULT_TO_EMAIL = "otherkindtechnologies@gmail.com";
-const DEFAULT_FROM_EMAIL = "Otherkind Technologies <onboarding@resend.dev>";
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
+import {
+  buildVisitorConfirmationEmail,
+  escapeHtml,
+  getMailConfig,
+  sendWithRateGuard,
+} from "@/lib/resend-mail";
 
 export async function POST(request: Request) {
   let body: {
@@ -76,7 +69,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const { apiKey, toEmail, fromEmail, siteUrl } = getMailConfig();
   if (!apiKey) {
     return NextResponse.json(
       { ok: false, error: "Resend API key is not configured on the server." },
@@ -84,17 +77,13 @@ export async function POST(request: Request) {
     );
   }
 
-  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || DEFAULT_TO_EMAIL;
-  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
-  const subject = `New Enquiry (${enquiryType}) | ${name}`;
-
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safeOrganisation = organisation ? escapeHtml(organisation) : "";
   const safeType = escapeHtml(enquiryType);
   const safeMessage = escapeHtml(message).replace(/\n/g, "<br />");
 
-  const html = `
+  const studioHtml = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FDFDFC; padding: 28px 18px; color: #091A14;">
       <div style="max-width: 580px; margin: 0 auto; background: #FFFFFF; border: 1px solid #C2C8C3; border-radius: 16px; overflow: hidden;">
         <div style="background: #091A14; color: #FDFDFC; padding: 22px 26px;">
@@ -133,7 +122,7 @@ export async function POST(request: Request) {
     </div>
   `.trim();
 
-  const text = [
+  const studioText = [
     "Website Enquiry",
     "",
     `Name: ${name}`,
@@ -144,43 +133,51 @@ export async function POST(request: Request) {
     message,
   ].join("\n");
 
-  try {
-    const resendRes = await fetch(RESEND_API_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: email,
-        subject,
-        html,
-        text,
-      }),
-    });
+  const visitorConfirmation = buildVisitorConfirmationEmail({
+    name,
+    email,
+    eyebrow: "Confirmation",
+    heading: "Thank you, {firstName}. Your message is with us.",
+    leadCopy:
+      "We've received your note at Otherkind Technologies. Someone from our team will read it properly and reply directly to this email address.",
+    summaryRows: [
+      { label: "Enquiry type", value: enquiryType },
+      ...(organisation ? [{ label: "Organisation", value: organisation }] : []),
+      { label: "Reply email", value: email },
+    ],
+    messageLabel: "Your message",
+    messageBody: message,
+    ctaLabel: "Explore our work",
+    ctaHref: `${siteUrl}/work`,
+    studioEmail: toEmail,
+  });
 
-    const data = (await resendRes.json().catch(() => null)) as {
-      id?: string;
-      message?: string;
-    } | null;
-
-    if (!resendRes.ok) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: data?.message || "Failed to send email via Resend.",
-        },
-        { status: 502 }
-      );
+  const result = await sendWithRateGuard(
+    apiKey,
+    {
+      from: fromEmail,
+      to: [toEmail],
+      reply_to: email,
+      subject: `New Enquiry (${enquiryType}) | ${name}`,
+      html: studioHtml,
+      text: studioText,
+    },
+    {
+      from: fromEmail,
+      to: [email],
+      reply_to: toEmail,
+      subject: visitorConfirmation.subject,
+      html: visitorConfirmation.html,
+      text: visitorConfirmation.text,
     }
+  );
 
-    return NextResponse.json({ ok: true, id: data?.id });
-  } catch {
+  if (!result.ok) {
     return NextResponse.json(
-      { ok: false, error: "Network error while contacting email service." },
+      { ok: false, error: result.error },
       { status: 502 }
     );
   }
+
+  return NextResponse.json({ ok: true, id: result.id });
 }
