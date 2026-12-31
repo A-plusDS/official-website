@@ -6,21 +6,15 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import OtherkindSmileyMotif from "@/components/OtherkindSmileyMotif";
 import { OtherkindBrandMark } from "@/components/OtherkindBrandMark";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About us",
   description:
     "Otherkind Technologies is an independent technology and creative company that brings strategy, creativity and technology together around one idea.",
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: "About us | Otherkind Technologies",
-    description:
-      "Otherkind Technologies is an independent technology and creative company that brings strategy, creativity and technology together around one idea.",
-    url: "/about",
-  },
-};
+  path: "/about",
+});
 
 const PROCESS_STEPS = [
   {
@@ -87,6 +81,12 @@ const WHY_WORK_WITH_US = [
 export default function AboutPage() {
   return (
     <div className="flex min-h-screen flex-col bg-soft text-pine">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ]}
+      />
       <Header />
 
       <main

@@ -4,21 +4,15 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CareersApplicationForm from "@/components/careers/CareersApplicationForm";
 import { OtherkindBrandMark } from "@/components/OtherkindBrandMark";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Careers",
   description:
     "Work with Otherkind Technologies. How we work with designers, strategists, creatives and engineers, and how to introduce yourself.",
-  alternates: {
-    canonical: "/careers",
-  },
-  openGraph: {
-    title: "Careers | Otherkind Technologies",
-    description:
-      "Work with Otherkind Technologies. How we work with designers, strategists, creatives and engineers, and how to introduce yourself.",
-    url: "/careers",
-  },
-};
+  path: "/careers",
+});
 
 interface OpenRole {
   title: string;
@@ -59,6 +53,12 @@ const CULTURE_VALUES = [
 export default function CareersPage() {
   return (
     <div className="flex min-h-screen flex-col bg-soft text-pine">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Careers", path: "/careers" },
+        ]}
+      />
       <Header />
 
       <main

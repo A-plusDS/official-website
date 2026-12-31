@@ -4,25 +4,25 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import OtherkindSmileyMotif from "@/components/OtherkindSmileyMotif";
 import ContactEnquiryForm from "@/components/contact/ContactEnquiryForm";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Let's talk",
   description:
     "Start a project, explore a partnership or ask a question. Contact Otherkind Technologies by form, email or WhatsApp.",
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    title: "Let's talk | Otherkind Technologies",
-    description:
-      "Start a project, explore a partnership or ask a question. Contact Otherkind Technologies by form, email or WhatsApp.",
-    url: "/contact",
-  },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <div className="flex min-h-screen flex-col bg-soft text-pine">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Let's talk", path: "/contact" },
+        ]}
+      />
       <Header />
 
       <main

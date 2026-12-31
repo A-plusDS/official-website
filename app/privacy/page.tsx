@@ -1,21 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
 import LegalPageShell, { type LegalSection } from "@/components/LegalPageShell";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
     "How Otherkind Technologies handles enquiries, applications and personal information sent through this website.",
-  alternates: {
-    canonical: "/privacy",
-  },
-  openGraph: {
-    title: "Privacy Policy | Otherkind Technologies",
-    description:
-      "How Otherkind Technologies handles enquiries, applications and personal information sent through this website.",
-    url: "/privacy",
-  },
-};
+  path: "/privacy",
+});
 
 const EMAIL = "otherkindtechnologies@gmail.com";
 
@@ -98,10 +92,18 @@ const SECTIONS: LegalSection[] = [
 
 export default function PrivacyPage() {
   return (
-    <LegalPageShell
-      title="Privacy Policy"
-      intro="This page explains what information this website collects, what we use it for and how you can ask us about it."
-      sections={SECTIONS}
-    />
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy" },
+        ]}
+      />
+      <LegalPageShell
+        title="Privacy Policy"
+        intro="This page explains what information this website collects, what we use it for and how you can ask us about it."
+        sections={SECTIONS}
+      />
+    </>
   );
 }

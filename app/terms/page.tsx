@@ -2,19 +2,14 @@ import React from "react";
 import type { Metadata } from "next";
 import LegalPageShell, { type LegalSection } from "@/components/LegalPageShell";
 import { OtherkindBrandMark } from "@/components/OtherkindBrandMark";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
   description: "Terms for using the Otherkind Technologies website.",
-  alternates: {
-    canonical: "/terms",
-  },
-  openGraph: {
-    title: "Terms of Service | Otherkind Technologies",
-    description: "Terms for using the Otherkind Technologies website.",
-    url: "/terms",
-  },
-};
+  path: "/terms",
+});
 
 const EMAIL = "otherkindtechnologies@gmail.com";
 
@@ -86,10 +81,18 @@ const SECTIONS: LegalSection[] = [
 
 export default function TermsPage() {
   return (
-    <LegalPageShell
-      title="Terms of Service"
-      intro="These terms cover your use of this website. Any project we take on together is covered by its own written agreement."
-      sections={SECTIONS}
-    />
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Terms of Service", path: "/terms" },
+        ]}
+      />
+      <LegalPageShell
+        title="Terms of Service"
+        intro="These terms cover your use of this website. Any project we take on together is covered by its own written agreement."
+        sections={SECTIONS}
+      />
+    </>
   );
 }

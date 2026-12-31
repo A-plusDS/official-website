@@ -6,7 +6,44 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { WorkMediaFrame } from "@/components/work/WorkMediaFrame";
-import { WORK_CASE_STUDIES, getWorkCaseStudy } from "@/lib/work-data";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import {
+  WORK_CASE_STUDIES,
+  getWorkCaseStudy,
+  type WorkMediaConfig,
+} from "@/lib/work-data";
+import { buildPageMetadata } from "@/lib/seo";
+
+function getCaseStudyOgImage(
+  media: WorkMediaConfig,
+  fallbackTitle: string
+) {
+  if (media.kind === "desktop-mobile") {
+    return {
+      url: media.desktopSrc,
+      width: media.desktopWidth,
+      height: media.desktopHeight,
+      alt: media.desktopAlt || fallbackTitle,
+      type: "image/webp",
+    };
+  }
+  if (media.kind === "twin-mobile") {
+    return {
+      url: media.leftSrc,
+      width: media.width,
+      height: media.height,
+      alt: media.leftAlt || fallbackTitle,
+      type: "image/webp",
+    };
+  }
+  return {
+    url: media.src,
+    width: media.width,
+    height: media.height,
+    alt: media.alt || fallbackTitle,
+    type: "image/webp",
+  };
+}
 
 export function generateStaticParams() {
   return WORK_CASE_STUDIES.map((project) => ({ slug: project.slug }));
@@ -21,18 +58,12 @@ export function generateMetadata({
   if (!project) {
     return { title: "Project Not Found" };
   }
-  return {
+  return buildPageMetadata({
     title: project.metaTitle,
     description: project.metaDescription,
-    alternates: {
-      canonical: `/work/${project.slug}`,
-    },
-    openGraph: {
-      title: `${project.metaTitle} | Otherkind Technologies`,
-      description: project.metaDescription,
-      url: `/work/${project.slug}`,
-    },
-  };
+    path: `/work/${project.slug}`,
+    image: getCaseStudyOgImage(project.heroFigureMedia, project.title),
+  });
 }
 
 export default function WorkCaseStudyPage({
@@ -51,6 +82,13 @@ export default function WorkCaseStudyPage({
 
   return (
     <div className="flex min-h-screen flex-col bg-soft text-pine">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Work", path: "/work" },
+          { name: project.title, path: `/work/${project.slug}` },
+        ]}
+      />
       <Header />
 
       <main

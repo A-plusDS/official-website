@@ -5,25 +5,25 @@ import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WorkIndexClient from "@/components/work/WorkIndexClient";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Work",
   description:
     "Brands, websites and digital products by Otherkind Technologies, including Pristine Fashion Closet, The Last Page, Breed Perfumes and VD Autos.",
-  alternates: {
-    canonical: "/work",
-  },
-  openGraph: {
-    title: "Work | Otherkind Technologies",
-    description:
-      "Brands, websites and digital products by Otherkind Technologies, including Pristine Fashion Closet, The Last Page, Breed Perfumes and VD Autos.",
-    url: "/work",
-  },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
     <div className="flex min-h-screen flex-col bg-soft text-pine">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Work", path: "/work" },
+        ]}
+      />
       <Header />
 
       <main

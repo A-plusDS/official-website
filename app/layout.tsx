@@ -91,12 +91,12 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/assets/otherkind/otherkind-logo.png",
-        secureUrl: `${siteUrl}/assets/otherkind/otherkind-logo.png`,
-        width: 1184,
-        height: 336,
+        url: "/assets/otherkind/og-otherkind.png",
+        secureUrl: `${siteUrl}/assets/otherkind/og-otherkind.png`,
+        width: 1200,
+        height: 630,
         type: "image/png",
-        alt: "Otherkind Technologies",
+        alt: "Otherkind Technologies | Different thinking, better possibilities.",
       },
     ],
   },
@@ -105,7 +105,7 @@ export const metadata: Metadata = {
     title: "Otherkind Technologies | Different thinking, better possibilities.",
     description:
       "We help businesses turn ambitious ideas into thoughtful brands, products and solutions through a blend of strategy, creativity and technology.",
-    images: ["/assets/otherkind/otherkind-logo.png"],
+    images: ["/assets/otherkind/og-otherkind.png"],
   },
   robots: {
     index: true,
@@ -132,11 +132,13 @@ const jsonLd = {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       "name": "Otherkind Technologies",
+      "slogan": "Different thinking, better possibilities.",
       "url": siteUrl,
-      "logo": `${siteUrl}/assets/otherkind/favicon.svg`,
+      "logo": `${siteUrl}/assets/otherkind/otherkind-logo.png`,
       "description":
         "We help businesses turn ambitious ideas into thoughtful brands, products and solutions through a blend of strategy, creativity and technology.",
       "email": "otherkindtechnologies@gmail.com",
+      "telephone": "+2347039034353",
     },
     {
       "@type": "ProfessionalService",

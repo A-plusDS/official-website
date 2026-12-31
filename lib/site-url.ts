@@ -20,5 +20,5 @@ export function getSiteUrl(): string {
     return `https://${process.env.VERCEL_URL}`;
   }
 
-  return "https://aplusdigitalsolutions.com";
+  return "https://www.otherkindtechnologies.com";
 }

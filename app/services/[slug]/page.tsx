@@ -6,7 +6,9 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { RelatedWorkCard } from "@/components/services/RelatedWorkCard";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { getServiceBySlug, SERVICES_DATA } from "@/lib/services-data";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return SERVICES_DATA.map((service) => ({ slug: service.slug }));
@@ -21,18 +23,18 @@ export function generateMetadata({
   if (!service) {
     return { title: "Service Not Found" };
   }
-  return {
+  return buildPageMetadata({
     title: service.title,
     description: service.metaDescription,
-    alternates: {
-      canonical: `/services/${service.slug}`,
+    path: `/services/${service.slug}`,
+    image: {
+      url: service.image,
+      width: 896,
+      height: 1200,
+      alt: service.imageAlt || service.title,
+      type: "image/webp",
     },
-    openGraph: {
-      title: `${service.title} | Otherkind Technologies`,
-      description: service.metaDescription,
-      url: `/services/${service.slug}`,
-    },
-  };
+  });
 }
 
 export default function ServiceDetailPage({
@@ -47,6 +49,13 @@ export default function ServiceDetailPage({
 
   return (
     <div className="flex min-h-screen flex-col bg-soft text-pine">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: service.title, path: `/services/${service.slug}` },
+        ]}
+      />
       <Header />
 
       <main

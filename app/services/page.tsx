@@ -4,22 +4,16 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { SERVICES_DATA } from "@/lib/services-data";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Services",
   description:
     "Brand strategy, UI/UX and product design, websites, software development, AI automation, and digital consulting and quality assurance.",
-  alternates: {
-    canonical: "/services",
-  },
-  openGraph: {
-    title: "Services | Otherkind Technologies",
-    description:
-      "Brand strategy, UI/UX and product design, websites, software development, AI automation, and digital consulting and quality assurance.",
-    url: "/services",
-  },
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   const featuredServices = SERVICES_DATA.slice(0, 3);
@@ -27,6 +21,12 @@ export default function ServicesPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-soft text-pine">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ]}
+      />
       <Header />
 
       <main
